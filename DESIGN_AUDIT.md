@@ -1,0 +1,15 @@
+# FormFit V2.8 design audit
+
+Baseline is the current worktree snapshot, including earlier uncommitted features. The isolated Git checkpoint is commit `63ee234b35491db6adcfd22ddb9c9e91f05a7904` at `/tmp/formfit-v28-checkpoint.RSnCG0`. It includes tracked and nonignored untracked files. No `AGENTS.md` was present. Screens and flows are inventoried in [NAVIGATION_MAP.md](NAVIGATION_MAP.md) with their preservation evidence in [FEATURE_PRESERVATION.md](FEATURE_PRESERVATION.md).
+
+| Primary area | Baseline issue | Change and pending QA |
+| --- | --- | --- |
+| Shell and Today | Multiple competing calls to action, repeated card surfaces, small date arrows. | An editorial greeting leads to the training or recovery action. Date targets increased, weekly days wrap, recovery and optional hubs expand. Long names and translated labels need device checks. |
+| Train and active session | Programme, routine and session concepts share visual hierarchy. Dense set editing changes with experience level. | Next workout and weekly activity sit above routine management. The existing set controls and rest dock use shared themes. Supported exercises open a focused Studio. One-handed set buttons and keyboard insets need device checks. |
+| Exercise library | Category pictograms gave no indication of visual availability. Detail showed many unrelated controls at once. | Pilot cards show offline model previews. Guide and live workout open a dedicated player. Search, filter and guide content are retained. The remaining catalog requires accurate visual assets. |
+| Fuel | The diary and meal management contain several different tools and information levels. | Diary, Planner, Groceries, Trends and Pantry retain their own routes. Shared typography, actions and surfaces tie together the diary and recipe overlays. Food imagery, detailed content hierarchy and a search performance profile remain open. |
+| Progress and health | Dense selectable analytics and overlapping color meanings. | Reused chart and muscle-region text controls with shared themes. Connected Health moved to subdued activity accent colors and kept source, grant, and no-data states. Small chart selectors, photo treatments and legacy graph colors need separate QA. |
+| Coach and Adventure | Dense evidence, feedback and rewards compete with the main message. | Coaching evidence expands per suggestion. Existing game emblems and progress share the new theme. Reward art, tree canvas ergonomics, and review visibility need further iteration. |
+| Profile and onboarding | A long profile form and continuous settings stack. | New profiles use three revisitable steps. Existing profile editing remains a full form. Appearance, health/reminders, privacy and app updates are grouped by intent. |
+
+Priority order after this pass is device QA for the live workout and recovery flows, focused refinement of nested analytics and dark fixed-color panels, then production media and independent technique review. Before/after comparisons are based on source walkthroughs. Android screenshots and visual device tests were not run for V2.8.

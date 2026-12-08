@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Alert, Share, Text, View } from 'react-native';
-import { Button, Field, Sheet, s } from '../workouts/ui';
+import { useWorkoutTheme, Button, Field, Sheet, s } from '../workouts/ui';
 import { amountText } from './FoodPicker';
 
 const E=require('../engine');
@@ -13,6 +13,8 @@ const money=(currency,value)=>value==null?'Unpriced':`${currency} ${value.toFixe
 const toggle=(items,value)=>items.includes(value)?items.filter(item=>item!==value):[...items,value];
 
 function PlannerForm({ initial, blocked, onSave }) {
+  const { s } = useWorkoutTheme();
+
   const [values,setValues]=useState(initial);
   const [exclusions,setExclusions]=useState(initial.exclusions.join(', '));
   const [error,setError]=useState('');
@@ -49,6 +51,8 @@ function PlannerForm({ initial, blocked, onSave }) {
 }
 
 function PlanMeal({meal,plan,date,prices,onChange,onLog}) {
+  const { s } = useWorkoutTheme();
+
   const [expanded,setExpanded]=useState(false);
   const [servings,setServings]=useState('1');
   const totals=F.totals(meal.items);
@@ -86,6 +90,8 @@ function PlanMeal({meal,plan,date,prices,onChange,onLog}) {
 }
 
 export function Planning({user,date,target,update,onLog}) {
+  const { s } = useWorkoutTheme();
+
   const n=D.nutrition(user);
   const [showSettings,setShowSettings]=useState(false);
   const [review,setReview]=useState(null);
@@ -172,6 +178,8 @@ export function Planning({user,date,target,update,onLog}) {
 }
 
 export function Groceries({ user,update }) {
+  const { s } = useWorkoutTheme();
+
   const n=D.nutrition(user);
   const start=n.activeWeek;
   const plan=n.plans?.[start];
@@ -244,6 +252,8 @@ export function Groceries({ user,update }) {
 }
 
 export function Pantry({user,update}) {
+  const { s } = useWorkoutTheme();
+
   const n=D.nutrition(user);
   const [query,setQuery]=useState('');
   const [selected,setSelected]=useState(null);

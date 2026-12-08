@@ -207,6 +207,7 @@ function progression(user, entry, now) {
     return { action: 'stop', message: 'Pain was reported. Stop this exercise. Seek qualified advice if pain persists or is concerning.' };
   }
   const day = E.getDay(user, E.dateKey(new Date(now)));
+  if(day.recovery?.pain) return {action:'stop',message:'Today’s check-in reported pain or concerning symptoms. Avoid increasing effort and stop any painful movement.'};
   const poorRecovery = day.energy === 1 || day.soreness >= 4 || (day.sleep > 0 && day.sleep < 6) ||
     latest?.session.energy === 'Low' || latest?.session.difficulty === 'Very hard';
   if (!E.usesExternalLoad(movement) || movement.kind !== 'reps' || entry.id === 'pullup') {
@@ -290,14 +291,18 @@ function planWorkout(user, routineId, date) {
   if (!user.plan.some(routine => routine.id === routineId) || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return user;
   const day = new Date(`${date}T12:00:00`);
   if (!Number.isFinite(day.getTime()) || E.dateKey(day) !== date) return user;
-  return { ...user, workoutSchedule: { routineId, date } };
+  const old=user.workoutSchedule;
+  const missed=old && old.date < E.dateKey() && (old.date!==date || old.routineId!==routineId);
+  return { ...user, workoutSchedule: { routineId, date },
+    ...(missed?{workoutPlans:[...(user.workoutPlans||[]),old]}:{}) };
 }
 
 function saveWorkout(user, sessionId, review, now) {
   const active = user.active;
   if (active?.id !== sessionId) return user;
   const next = E.finishSession(user, sessionId, now, { ...review, durationMs: T.elapsed(active, now) });
-  return next !== user && next.workoutSchedule?.routineId === active.routineId ? { ...next, workoutSchedule: null } : next;
+  if(next===user || !next.workoutSchedule || next.workoutSchedule.routineId!==active.routineId)return next;
+  return { ...next, workoutSchedule:null, workoutPlans:[...(next.workoutPlans||[]),{...next.workoutSchedule,completedDate:active.date,completedSessionId:active.id}] };
 }
 
 module.exports = { types, homeEquipment, numeric, valueOf, restoreWorkoutData, validateSet, move, changeSession,

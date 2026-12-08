@@ -2,7 +2,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, FlatList, Image, Linking, Modal, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { CameraView, useCameraPermissions } from 'expo-camera';
-import { Button, Field, s, palette } from '../workouts/ui';
+import { useWorkoutTheme, Button, Field, s, palette } from '../workouts/ui';
 
 const E = require('../engine');
 const F = require('./foods');
@@ -12,6 +12,8 @@ const O = require('./online');
 export const amountText = value => Number.isFinite(value) ? String(Math.round(value * 10) / 10) : '—';
 
 function Source({ food }) {
+  const { s } = useWorkoutTheme();
+
   if (food.source !== 'Open Food Facts') return food.source ? <Text style={s.muted}>{food.source}</Text> : null;
   return <View style={s.wrap}>
     <Button compact label="Open Food Facts · ODbL" onPress={() => Linking.openURL(`https://world.openfoodfacts.org/product/${food.code || food.id?.replace('off-','')}`).catch(()=>{})} />
@@ -20,6 +22,8 @@ function Source({ food }) {
 }
 
 export function FoodForm({ draft, edit, categories, custom, onSave, onBack, onFavourite, favourite, onSaveCustom }) {
+  const { s } = useWorkoutTheme();
+
   const [food,setFood]=useState(draft.food || {});
   const [meal,setMeal]=useState(draft.meal);
   const [quantity,setQuantity]=useState(String(draft.quantity ?? draft.food?.portionInfo?.amount ?? draft.food?.qty ?? 1));
@@ -82,12 +86,14 @@ export function FoodForm({ draft, edit, categories, custom, onSave, onBack, onFa
   </ScrollView>;
 }
 
-export function FoodPicker({ user, categories, initialMeal, initial, dismiss, update, onLog }) {
+export function FoodPicker({ user, categories, initialMeal, initial, initialScan = false, dismiss, update, onLog }) {
+  const { s, palette } = useWorkoutTheme();
+
   const n=D.nutrition(user);
   const [query,setQuery]=useState('');
   const [view,setView]=useState('All foods');
   const [editor,setEditor]=useState(initial || null);
-  const [scan,setScan]=useState(false);
+  const [scan,setScan]=useState(initialScan);
   const [code,setCode]=useState('');
   const [australia,setAustralia]=useState(true);
   const [results,setResults]=useState([]);

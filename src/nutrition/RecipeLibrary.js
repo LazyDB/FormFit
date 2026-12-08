@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Alert, FlatList, Modal, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Button, Field, s } from '../workouts/ui';
+import { useWorkoutTheme, palette, Button, Field, s } from '../workouts/ui';
 import { amountText } from './FoodPicker';
 
 const E=require('../engine');
@@ -12,13 +12,15 @@ const R=require('./recipes');
 const P=require('./planner');
 
 export function RecipeDetail({ recipe, onLog, onFavourite, favourite, onDuplicate, onEdit, onRemove, categories, initialMeal }) {
+  const { s, palette } = useWorkoutTheme();
+
   const [servings,setServings]=useState('1');
   const [meal,setMeal]=useState(initialMeal || categories[0]);
   const info=R.recipeInfo(recipe);
   const {totals}=info;
   const items=R.recipeItems(recipe,servings);
   return <View style={s.stack}>
-    <LinearGradient colors={['#224B48','#162B3B','#151E2D']} style={s.hero}>
+    <LinearGradient colors={[palette.hero,palette.heroEnd]} style={s.hero}>
       <Text style={s.kicker}>{recipe.cuisine} · {info.diet}</Text>
       <Text style={s.title}>{recipe.name}</Text>
       <Text style={s.body}>{recipe.prep} min prep · {recipe.cook} min cook · {recipe.equipment}</Text>
@@ -54,6 +56,8 @@ export function RecipeDetail({ recipe, onLog, onFavourite, favourite, onDuplicat
 }
 
 function Builder({ draft,onSave,customFoods }) {
+  const { s } = useWorkoutTheme();
+
   const [recipe,setRecipe]=useState(draft);
   const [query,setQuery]=useState('');
   const [error,setError]=useState('');
@@ -97,11 +101,13 @@ function Builder({ draft,onSave,customFoods }) {
 }
 
 const blank={name:'',cuisine:'Western',equipment:'No cook',meal:'Main',prep:5,cook:0,servings:1,items:[],instructions:''};
-export function RecipeLibrary({user,update,close,onLog,categories,initialMeal}) {
+export function RecipeLibrary({user,update,close,onLog,categories,initialMeal,initialRecipeId}) {
+  const { s } = useWorkoutTheme();
+
   const n=D.nutrition(user);
   const [query,setQuery]=useState('');
   const [view,setView]=useState('All');
-  const [selected,setSelected]=useState(null);
+  const [selected,setSelected]=useState(()=>R.recipeIndex.get(initialRecipeId)||n.customRecipes?.find(item=>item.id===initialRecipeId)||null);
   const [draft,setDraft]=useState(null);
   const recipes=useMemo(()=>[...R.recipes,...(n.customRecipes||[])].filter(item=>{
     const text=`${item.name} ${item.cuisine} ${item.meal}`.toLowerCase();

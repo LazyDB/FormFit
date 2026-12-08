@@ -25,4 +25,4 @@ function exerciseVideo(id, documentUri) {
   return resolveVideo(videos[id], documentUri);
 }
 
-module.exports = { exerciseVideo, resolveVideo };
+module.exports = { exerciseVideo, resolveVideo, videos };

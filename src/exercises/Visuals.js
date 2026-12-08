@@ -1,5 +1,6 @@
+import { themedStyles } from '../design/theme';
 import React, { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, ActivityIndicator, Animated, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Animated, AppState, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { File, Paths } from 'expo-file-system';
 import Svg, { Circle, Line, Path, Polyline, Rect } from 'react-native-svg';
 
@@ -8,41 +9,8 @@ const { exerciseVideo } = require('./media');
 const volt = '#D1FF63';
 const aqua = '#6EE9E4';
 
-const push = {
-  wallpush: { surface: '20,20 20,151 245,151', poses: [
-    { head: [111, 50], body: '106,62 139,100 181,148', arms: '106,65 61,77 20,75', legs: '139,100 162,124 181,148 163,148' },
-    { head: [72, 56], body: '76,69 129,103 181,148', arms: '79,72 71,100 20,75', legs: '129,103 155,126 181,148 163,148' },
-  ] },
-  inclinepush: { surface: '12,104 74,104 74,151 244,151', poses: [
-    { head: [103, 45], body: '106,59 153,92 218,147', arms: '109,62 92,83 70,103', legs: '153,92 184,118 218,147 204,147' },
-    { head: [73, 78], body: '84,89 144,108 218,147', arms: '94,92 113,111 70,103', legs: '144,108 178,127 218,147 204,147' },
-  ] },
-  pushup: { surface: '12,151 245,151', poses: [
-    { head: [60, 75], body: '74,87 141,112 221,147', arms: '79,89 72,116 63,149', legs: '141,112 178,129 221,147 207,148' },
-    { head: [59, 119], body: '74,127 142,135 221,147', arms: '79,128 107,137 63,149', legs: '142,135 182,140 221,147 207,148' },
-  ] },
-  kneepush: { surface: '12,151 245,151', poses: [
-    { head: [60, 74], body: '74,86 119,112 171,147', arms: '78,89 72,119 63,149', legs: '171,147 212,147' },
-    { head: [56, 115], body: '71,124 117,133 171,147', arms: '77,126 104,135 63,149', legs: '171,147 212,147' },
-  ] },
-};
-const chair = {
-  surface: '12,151 245,151 32,151 32,96 84,96 84,151',
-  poses: [
-    { head: [125, 34], body: '124,49 117,81 115,103', arms: '124,51 139,66 155,69', legs: '115,103 119,122 111,148 133,148' },
-    { head: [119, 49], body: '113,61 95,79 84,97', arms: '110,64 142,74 160,75', legs: '84,97 128,108 111,148 133,148' },
-  ],
-};
-const examples = {
-  ...push,
-  'wall-push-hold': push.wallpush,
-  chairsquat: chair,
-  'counter-sit-to-stand': chair,
-  bridge: { surface: '12,151 245,151', poses: [
-    { head: [53, 136], body: '70,144 101,146 135,146', arms: '76,145 114,148', legs: '135,146 171,101 199,148 218,148' },
-    { head: [53, 136], body: '70,144 101,124 135,109', arms: '76,144 114,148', legs: '135,109 171,90 199,148 218,148' },
-  ] },
-};
+const { definitions } = require('./studio/movements');
+const { examples } = require('./studio/illustrations');
 
 function interpolatePoints(start, end, progress) {
   const targets = end.split(/[, ]+/).map(Number);
@@ -59,10 +27,13 @@ function poseAt(diagram, progress) {
     body: interpolatePoints(start.body, end.body, progress),
     arms: interpolatePoints(start.arms, end.arms, progress),
     legs: interpolatePoints(start.legs, end.legs, progress),
+    equipment: start.equipment?.map((points, index) => interpolatePoints(points, end.equipment[index], progress)),
   };
 }
 
 export function Demonstration({ exercise }) {
+  const styles = useLocalStyles();
+
   const diagram = examples[exercise.id];
   const video = exerciseVideo(exercise.id, Paths.document.uri);
   const [phase, setPhase] = useState(0);
@@ -96,12 +67,14 @@ export function Demonstration({ exercise }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const captionStart = 'Setup';
-  const captionEnd = exercise.id === 'wall-push-hold' ? 'Hold' : 'Movement';
+  const hold = exercise.id === 'wall-push-hold';
+  const captionEnd = hold ? 'Hold' : 'Movement';
 
   useEffect(() => {
     if (!playing) return;
+    const subscription = AppState.addEventListener('change', state => { if (state !== 'active') setPlaying(false); });
     const timer = setInterval(() => setPhase(current => 1 - current), 1100);
-    return () => clearInterval(timer);
+    return () => { clearInterval(timer); subscription.remove(); };
   }, [playing]);
 
   async function openVideo() {
@@ -127,6 +100,9 @@ export function Demonstration({ exercise }) {
           <Svg width="100%" height={182} viewBox="0 0 250 166">
             {[30, 60, 90, 120, 150].map(y => <Line key={y} x1={0} x2={250} y1={y} y2={y} stroke="#20344B" />)}
             <Polyline points={diagram.surface} fill="none" stroke="#6A8198" strokeWidth={3} strokeLinejoin="round" />
+            {[...(diagram.equipment || []), ...(pose.equipment || [])].map((points, index) =>
+              <Polyline key={index} points={points} fill="none" stroke={index < (diagram.equipment?.length || 0) ? '#6A8198' : '#F2AD79'}
+                strokeWidth={index < (diagram.equipment?.length || 0) ? 3 : 5} strokeLinejoin="round" />)}
             <Polyline points={pose.body} fill="none" stroke={volt} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
             <Polyline points={pose.arms} fill="none" stroke={aqua} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
             <Polyline points={pose.legs} fill="none" stroke={aqua} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
@@ -140,12 +116,12 @@ export function Demonstration({ exercise }) {
               <Text style={styles.controlText}>{label}</Text>
             </Pressable>
           ))}
-          <Pressable accessibilityRole="button" style={styles.control} onPress={() => setPlaying(value => !value)}>
+          {!hold && <Pressable accessibilityRole="button" style={styles.control} onPress={() => setPlaying(value => !value)}>
             <Text style={styles.controlText}>{playing ? 'Pause' : 'Play loop'}</Text>
-          </Pressable>
+          </Pressable>}
         </View>
         <Text style={styles.muted}>Original movement illustration</Text>
-      </> : !video && <Text style={styles.empty}>No demonstration media yet. Follow the setup and movement guide below.</Text>}
+      </> : definitions[exercise.id] ? <Text style={styles.muted}>Interactive 3D is available in the exercise guide.</Text> : !video && <Text style={styles.empty}>No demonstration media yet. Follow the setup and movement guide below.</Text>}
       {!!video && <>
         <Pressable accessibilityRole="button" accessibilityState={{ disabled: busy, busy }} disabled={busy} style={styles.control} onPress={openVideo}>
           {busy ? <ActivityIndicator color={volt} /> : <Text style={styles.controlText}>Open demonstration video</Text>}
@@ -191,6 +167,8 @@ function Body({ back, primary, secondary, selected, onSelect }) {
 }
 
 export function MuscleDiagram({ primary, secondary }) {
+  const styles = useLocalStyles();
+
   const [selected, setSelected] = useState('');
   const select = muscle => setSelected(current => current === muscle ? '' : muscle);
   const muscles = [...new Set([...primary, ...secondary])];
@@ -211,17 +189,17 @@ export function MuscleDiagram({ primary, secondary }) {
   </View>;
 }
 
-const styles = StyleSheet.create({
-  demo: { backgroundColor: '#14253B', borderColor: '#29435C', borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 },
-  label: { color: aqua, fontSize: 12, fontWeight: '800', letterSpacing: 1.2 },
-  muted: { color: '#ADBDD0', fontSize: 13 },
-  empty: { color: '#DCE7F3', paddingVertical: 24, lineHeight: 22 },
+const useLocalStyles = themedStyles(colors => StyleSheet.create({
+  demo: { backgroundColor: colors.surface, borderColor: colors.line, borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 },
+  label: { color: colors.cyan, fontSize: 12, fontWeight: '800', letterSpacing: 1.2 },
+  muted: { color: colors.secondary, fontSize: 13 },
+  empty: { color: colors.text, paddingVertical: 24, lineHeight: 22 },
   controls: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  control: { borderWidth: 1, borderColor: '#496078', borderRadius: 14, paddingVertical: 10, paddingHorizontal: 12, minHeight: 44, justifyContent: 'center' },
-  selected: { backgroundColor: '#25444A', borderColor: aqua },
-  controlText: { color: '#F5F7FC', fontWeight: '700' },
+  control: { borderWidth: 1, borderColor: colors.line, borderRadius: 14, paddingVertical: 10, paddingHorizontal: 12, minHeight: 48, justifyContent: 'center' },
+  selected: { backgroundColor: colors.selected, borderColor: colors.cyan },
+  controlText: { color: colors.text, fontWeight: '700' },
   bodies: { flexDirection: 'row', justifyContent: 'space-evenly', marginBottom: 12, flexWrap: 'wrap' },
   figure: { alignItems: 'center' },
-  primary: { color: volt, fontWeight: '700', marginBottom: 4 },
-  secondary: { color: aqua, fontWeight: '700' },
-});
+  primary: { color: colors.lime, fontWeight: '700', marginBottom: 4 },
+  secondary: { color: colors.cyan, fontWeight: '700' },
+}));

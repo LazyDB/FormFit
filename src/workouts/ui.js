@@ -1,17 +1,23 @@
+import { KeyboardScrollView } from '../design/KeyboardScrollView';
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, AppState, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, KeyboardAvoidingView } from 'react-native';
+import { AccessibilityInfo, Animated, AppState, Modal, Platform, Pressable, StyleSheet, Text, TextInput, View, KeyboardAvoidingView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 
+import { themedStyles, useTheme } from '../design/theme';
+const { dark, spacing, typography, minimumTarget } = require('../design/tokens');
 const T = require('./timing');
 
-export const palette = { bg: '#0B101B', panel: '#151E2D', line: '#293B52', ink: '#101A10', text: '#F5F7FC', muted: '#ADBBD0', volt: '#D1FF63', aqua: '#6EE9E4', red: '#FF9E9E' };
+const workoutPalette = colors => ({ ...colors, panel: colors.card, volt: colors.lime, aqua: colors.cyan });
+export const palette = workoutPalette(dark);
 export function feedback(success = false) {
   (success ? Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success) : Haptics.selectionAsync()).catch(() => {});
 }
 
 export function Button({ label, onPress, icon, primary, selected, disabled, danger, compact, accessibilityLabel }) {
+  const { s, palette } = useWorkoutTheme();
+
   return <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel || label} accessibilityState={{ disabled: !!disabled, selected }}
     disabled={disabled} onPress={() => { feedback(); onPress(); }}
     style={({ pressed }) => [s.button, compact && s.compact, primary && s.primary, selected && s.selected, (disabled || pressed) && s.dim]}>
@@ -21,6 +27,8 @@ export function Button({ label, onPress, icon, primary, selected, disabled, dang
 }
 
 export function Field({ label, value, onChange, number, multiline, maxLength, editable = true }) {
+  const { s } = useWorkoutTheme();
+
   return <View style={s.field}>
     <Text style={s.muted}>{label}</Text>
     <TextInput accessibilityLabel={label} value={String(value ?? '')} onChangeText={onChange} multiline={multiline}
@@ -30,21 +38,29 @@ export function Field({ label, value, onChange, number, multiline, maxLength, ed
 
 export const WorkoutOverlay = createContext(null);
 
-export function Sheet({ title, close, children }) {
+export function Sheet({ title, close, children, bottom = false }) {
+  const { s } = useWorkoutTheme();
+
   const footer = useContext(WorkoutOverlay);
-  return <Modal visible onRequestClose={close} presentationStyle="fullScreen">
-    <SafeAreaView style={s.full}>
-      <View style={s.sheetHeader}><Text accessibilityRole="header" style={[s.heading, s.flex]}>{title}</Text>
-        <Button icon="close" compact accessibilityLabel="Close" onPress={close} /></View>
-      <KeyboardAvoidingView style={s.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.sheet}>{children}</ScrollView>
-      </KeyboardAvoidingView>
-      {footer}
-    </SafeAreaView>
+  const panel = <SafeAreaView style={bottom ? s.bottomSheet : s.full} accessibilityViewIsModal>
+    <View style={s.sheetHeader}><Text accessibilityRole="header" style={[s.heading, s.flex]}>{title}</Text>
+      <Button icon="close" compact accessibilityLabel="Close" onPress={close} /></View>
+    <KeyboardAvoidingView style={s.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardScrollView style={s.scroll} keyboardShouldPersistTaps="handled" contentContainerStyle={s.sheet}>{children}</KeyboardScrollView>
+    </KeyboardAvoidingView>
+    {footer}
+  </SafeAreaView>;
+  return <Modal visible onRequestClose={close} transparent={bottom} presentationStyle={bottom ? 'overFullScreen' : 'fullScreen'}>
+    {bottom ? <View style={s.sheetBackdrop}>
+      <Pressable style={StyleSheet.absoluteFill} onPress={close} accessible={false} />
+      {panel}
+    </View> : panel}
   </Modal>;
 }
 
 export function Enter({ children }) {
+  const { s } = useWorkoutTheme();
+
   const opacity = useRef(new Animated.Value(1)).current;
   useEffect(() => {
     let mounted = true;
@@ -76,12 +92,17 @@ function useClock(running, identity, deadline, interval = 1000) {
   return now;
 }
 
-export function WorkoutClock({ session, compact }) {
+export function WorkoutClock({ session, compact, render }) {
+  const { s } = useWorkoutTheme();
+
   const now = useClock(session.pausedAt == null, session.id);
-  return <Text style={compact ? [s.muted, s.dark] : s.timer}>{session.pausedAt != null ? 'Paused · ' : ''}{T.formatTime(T.elapsed(session, now))}</Text>;
+  const label = (session.pausedAt != null ? 'Paused · ' : '') + T.formatTime(T.elapsed(session, now));
+  return render ? render(label) : <Text style={compact ? s.clock : s.timer}>{label}</Text>;
 }
 
 export function RestDock({ session, preferences, onAction, monitor = true, show = true }) {
+  const { s } = useWorkoutTheme();
+
   const until = session?.restUntil || 0;
   const frozen = session?.restRemaining;
   const now = useClock(until > 0 && frozen == null, until, until, 250);
@@ -99,29 +120,28 @@ export function RestDock({ session, preferences, onAction, monitor = true, show 
   }, [identity, left, monitor, preferences, until]);
   if (!show || !left) return null;
   return <View style={s.dock}>
-    <View style={s.row}>
-      <View style={s.flex}><Text style={s.kicker}>{frozen != null ? 'REST PAUSED' : 'REST'}</Text><Text style={s.clock}>{T.formatTime(Math.ceil(left / 1000) * 1000)}</Text></View>
+    <View style={s.wrap}>
+      <View style={s.restClock}><Text style={s.kicker}>{frozen != null ? 'REST PAUSED' : 'REST'}</Text><Text style={s.clock}>{T.formatTime(Math.ceil(left / 1000) * 1000)}</Text></View>
       {frozen != null ? <Button compact icon="play" accessibilityLabel="Resume rest" disabled={session.pausedAt != null} onPress={() => onAction('resume')} /> :
         <Button compact icon="pause" accessibilityLabel="Pause rest" onPress={() => onAction('pause')} />}
       <Button compact label="Skip" onPress={() => onAction('skip')} />
-    </View>
-    <View style={s.wrap}>
-      <Button compact label="−15 s" onPress={() => onAction('adjust', -15)} />
-      <Button compact label="+15 s" onPress={() => onAction('adjust', 15)} />
+      <Button compact label="−15" accessibilityLabel="Subtract 15 seconds from rest" onPress={() => onAction('adjust', -15)} />
+      <Button compact label="+15" accessibilityLabel="Add 15 seconds to rest" onPress={() => onAction('adjust', 15)} />
     </View>
   </View>;
 }
 
-export const s = StyleSheet.create({
+function createStyles(palette) { return StyleSheet.create({
   full: { flex: 1, backgroundColor: palette.bg },
-  flex: { flex: 1 },
+  flex: { flex: 1, minWidth: 0 },
+  scroll: { flex: 1, minHeight: 0 },
   stack: { gap: 14 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 9 },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'center' },
   panel: { backgroundColor: palette.panel, borderColor: palette.line, borderWidth: 1, borderRadius: 18, padding: 14, gap: 10 },
-  hero: { borderRadius: 23, padding: 20, gap: 12, backgroundColor: '#172935' },
-  title: { color: palette.text, fontSize: 34, fontWeight: '900', letterSpacing: -1.1 },
-  heading: { color: palette.text, fontSize: 19, fontWeight: '800' },
+  hero: { borderRadius: 23, padding: 20, gap: 12, backgroundColor: palette.hero },
+  title: { color: palette.text, fontSize: typography.display, fontWeight: '900', letterSpacing: -1.1 },
+  heading: { color: palette.text, fontSize: typography.heading, fontWeight: '800' },
   body: { color: palette.text, fontSize: 15, lineHeight: 21 },
   muted: { color: palette.muted, fontSize: 13, lineHeight: 19 },
   kicker: { color: palette.aqua, fontSize: 12, fontWeight: '900', letterSpacing: 1.2 },
@@ -130,17 +150,28 @@ export const s = StyleSheet.create({
   timer: { color: palette.volt, fontSize: 26, fontWeight: '900', fontVariant: ['tabular-nums'] },
   clock: { color: palette.volt, fontSize: 20, fontWeight: '900', fontVariant: ['tabular-nums'] },
   button: { flexDirection: 'row', gap: 7, minHeight: 49, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 14, paddingVertical: 7,
-    backgroundColor: '#1B293C', borderRadius: 12, borderWidth: 1, borderColor: palette.line, flexShrink: 1 },
-  compact: { paddingHorizontal: 9, minHeight: 44, minWidth: 44 },
+    backgroundColor: palette.interactive, borderRadius: 12, borderWidth: 1, borderColor: palette.line, flexShrink: 1 },
+  compact: { paddingHorizontal: 9, minHeight: minimumTarget, minWidth: minimumTarget },
   primary: { backgroundColor: palette.volt, borderColor: palette.volt },
-  selected: { backgroundColor: '#24424A', borderColor: palette.aqua },
+  selected: { backgroundColor: palette.selected, borderColor: palette.aqua },
   dim: { opacity: 0.5 },
   buttonText: { color: palette.text, fontWeight: '800', fontSize: 14, flexShrink: 1, textAlign: 'center' },
   field: { gap: 3, flexGrow: 1, flexShrink: 1, minWidth: 80 },
-  input: { backgroundColor: palette.bg, borderColor: palette.line, borderWidth: 1, borderRadius: 10, minHeight: 46, color: palette.text, padding: 9, fontSize: 17 },
+  input: { backgroundColor: palette.bg, borderColor: palette.line, borderWidth: 1, borderRadius: 10, minHeight: minimumTarget, color: palette.text, padding: 9, fontSize: 17 },
   multiline: { minHeight: 85, textAlignVertical: 'top' },
-  sheet: { padding: 16, paddingBottom: 36, gap: 13 },
+  sheetBackdrop: { flex: 1, justifyContent: 'flex-end', backgroundColor: '#03080CAE' },
+  bottomSheet: { height: '80%', minHeight: 0, backgroundColor: palette.bg, borderTopLeftRadius: 24, borderTopRightRadius: 24 },
+  sheet: { padding: spacing.screen, paddingBottom: spacing.feature, gap: spacing.lg },
   sheetHeader: { flexDirection: 'row', alignItems: 'center', padding: 12, borderBottomWidth: 1, borderColor: palette.line, gap: 8 },
-  dock: { paddingHorizontal: 14, paddingVertical: 6, backgroundColor: '#122535', borderTopWidth: 1, borderColor: palette.line, gap: 4 },
+  restClock: { flexGrow: 1, minWidth: 55 },
+  dock: { paddingHorizontal: 14, paddingVertical: 6, backgroundColor: palette.surface, borderTopWidth: 1, borderColor: palette.line, gap: 4 },
   rule: { borderTopWidth: 1, borderColor: palette.line, paddingTop: 10, gap: 8 },
-});
+}); }
+export const s = createStyles(palette);
+const useWorkoutStyles = themedStyles(colors => createStyles(workoutPalette(colors)));
+export function useWorkoutTheme() {
+  const { colors } = useTheme();
+  const s = useWorkoutStyles();
+  const palette = React.useMemo(() => workoutPalette(colors), [colors]);
+  return { s, palette };
+}

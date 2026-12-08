@@ -15,7 +15,7 @@ function estimate(profile, context = {}) {
   const minutes = Math.min(90, Math.max(0, Number(profile.minutes) || 0));
   const training = activity <= 1.375 ? Math.min(150, 3 * Number(weight) * sessions * minutes / 420) : 0;
   const maintenance = resting * activity + training;
-  const adjustment = profile.goal === 'Fat loss' && bmi >= 20 ? -Math.min(250, maintenance * 0.10) : profile.goal === 'Muscle gain' ? 150 : 0;
+  const adjustment = profile.goal === 'Fat loss' && bmi >= 20 ? -Math.min(250, maintenance * 0.10) : ['Muscle gain','Weight gain'].includes(profile.goal) ? 150 : 0;
   const kcal = Math.max(1600, Math.round((maintenance + adjustment) / 50) * 50);
   const gramsPerKg = ['Intermediate', 'Advanced'].includes(profile.level) ? 1.8 : 1.6;
   const protein = Math.round(Math.min(200, weight * gramsPerKg) / 5) * 5;

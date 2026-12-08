@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Alert, Share, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Button, Enter, Field, Sheet, s } from './ui';
+import { useWorkoutTheme, palette, Button, Enter, Field, Sheet, s } from './ui';
 
 const E = require('../engine');
 const W = require('./model');
@@ -13,6 +13,8 @@ function offsetDate(days) {
 }
 
 export function Tools() {
+  const { s } = useWorkoutTheme();
+
   const [total, setTotal] = useState('60');
   const [bar, setBar] = useState('20');
   const plate = E.plateCalc(total, bar);
@@ -31,6 +33,8 @@ export function Tools() {
 }
 
 function RoutineFields({ entry, patch, advanced }) {
+  const { s } = useWorkoutTheme();
+
   return <View style={s.wrap}>
     <Field label="Sets" number value={entry.sets} onChange={value => patch('sets', value)} />
     <Field label={E.exercise(entry.id)?.kind || 'Target'} number value={entry.reps} onChange={value => patch('reps', value)} />
@@ -41,6 +45,8 @@ function RoutineFields({ entry, patch, advanced }) {
 }
 
 export function Preferences({ user, update }) {
+  const { s } = useWorkoutTheme();
+
   const prefs = user.workoutPrefs || {};
   function patch(values) { update(current => ({ ...current, workoutPrefs: { ...current.workoutPrefs, ...values } })); }
   const advanced = prefs.advanced ?? ['Intermediate', 'Advanced'].includes(user.profile.level);
@@ -65,7 +71,9 @@ export function Preferences({ user, update }) {
   </View>;
 }
 
-export function Dashboard({ user, update, openLibrary, openExercise, onStart, onReview }) {
+export function Dashboard({ user, update, openLibrary, openExercise, onStart, onReview, openSkills }) {
+  const { s, palette } = useWorkoutTheme();
+
   const [panel, setPanel] = useState('');
   const [editId, setEditId] = useState(null);
   const [draft, setDraft] = useState(null);
@@ -78,6 +86,9 @@ export function Dashboard({ user, update, openLibrary, openExercise, onStart, on
   const schedule = user.workoutSchedule;
   const scheduled = routines.find(routine => routine.id === schedule?.routineId);
   const next = scheduled || routines[user.history.length % routines.length];
+  const recentDates = Array.from({ length: 7 }, (_, index) => offsetDate(index - 6));
+  const completed = new Set(user.history.map(session => session.date));
+  const trainingDays = recentDates.filter(day => completed.has(day)).length;
   function edit(routine) {
     setEditId(routine?.id || null);
     setDraft(routine ? { ...routine, exercises: routine.exercises.map(entry => ({ ...entry })) } : { name: '', exercises: [] });
@@ -108,18 +119,23 @@ export function Dashboard({ user, update, openLibrary, openExercise, onStart, on
   }
 
   return <Enter>
-    <LinearGradient colors={['#233C42', '#172B3B', '#151E2D']} style={s.hero}>
-      <Text style={s.kicker}>TRAINING</Text>
-      <Text accessibilityRole="header" style={s.title}>Ready to train?</Text>
+    <LinearGradient colors={[palette.hero,palette.heroEnd]} style={s.hero}>
+      <Text accessibilityRole="header" style={s.title}>Next workout</Text>
       {next ? <><Text style={s.heading}>{next.name}</Text><Text style={s.muted}>{next.exercises.length} exercises
         {scheduled ? ` · ${schedule.date < offsetDate(0) ? 'Missed' : 'Scheduled'} ${schedule.date}` : ''}</Text>
         <Button primary label="Start workout" icon="play" disabled={!next.exercises.length} onPress={() => onStart(next)} />
         {!!scheduled && <Button label="Reschedule" icon="calendar-outline" onPress={() => scheduling(scheduled)} />}
       </> : <><Text style={s.muted}>Build a routine or find a movement to start with.</Text><Button primary label="Build a routine" onPress={() => edit()} /></>}
     </LinearGradient>
+    <View style={s.rule}>
+      <Text accessibilityRole="header" style={s.heading}>Training week</Text>
+      <Text style={s.body}>{trainingDays} training days in the last 7 days · {user.profile.days} sessions per week planned</Text>
+      <Text style={s.muted}>{schedule ? `Next calendar slot · ${schedule.date}` : 'No routine scheduled. Pick Schedule on a saved routine.'}</Text>
+    </View>
     <View style={s.wrap}>
       <Button label="Exercise library" icon="library-outline" onPress={() => openLibrary()} />
       <Button label="Calculators" icon="calculator-outline" onPress={() => setPanel('tools')} />
+      {!!openSkills && <Button label="Fitness skills" icon="git-branch-outline" onPress={openSkills} />}
       <Button label="Logging settings" icon="options-outline" onPress={() => setPanel('preferences')} />
     </View>
     <View style={s.row}><Text style={[s.heading, s.flex]}>Saved routines</Text><Button compact label="New" icon="add" onPress={() => edit()} /></View>

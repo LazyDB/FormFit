@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, Alert, Animated, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Svg, { Circle } from 'react-native-svg';
-import { Button, Enter, Field, Sheet, feedback, palette, s } from '../workouts/ui';
+import { useWorkoutTheme, Button, Enter, Field, Sheet, feedback, palette, s } from '../workouts/ui';
 import { FoodPicker, amountText } from './FoodPicker';
 import { RecipeLibrary } from './RecipeLibrary';
 import { Groceries, Pantry, Planning } from './Planning';
@@ -19,6 +19,8 @@ const tabs=['Diary','Planner','Groceries','Trends','Pantry'];
 const macroColors={kcal:palette.volt,protein:palette.volt,carbs:palette.aqua,fat:'#B7A4FF'};
 
 function Ring({value,max,color,unit,label,incomplete,onPress}) {
+  const { s } = useWorkoutTheme();
+
   const radius=50, circumference=2*Math.PI*radius;
   const fraction=max?Math.min(1,Math.max(0,value/max)):0;
   const progress=useRef(new Animated.Value(fraction)).current;
@@ -48,6 +50,8 @@ function Ring({value,max,color,unit,label,incomplete,onPress}) {
 }
 
 function TargetsSheet({ user,target,close,update }) {
+  const { s } = useWorkoutTheme();
+
   const stored=D.nutrition(user);
   const [values,setValues]=useState(Object.fromEntries(F.macroKeys.map(key=>[key,target[key]??''])));
   const [context,setContext]=useState(stored.context||{});
@@ -77,6 +81,8 @@ function TargetsSheet({ user,target,close,update }) {
 }
 
 function Calendar({user,date,setDate,close}) {
+  const { s } = useWorkoutTheme();
+
   const [month,setMonth]=useState(date.slice(0,7));
   const first=new Date(month+'-01T12:00:00');
   const today=E.dateKey();
@@ -97,6 +103,8 @@ function Calendar({user,date,setDate,close}) {
 }
 
 function CopySheet({ user,date,categories,defaultMeal,onCopy,onCombo,close }) {
+  const { s } = useWorkoutTheme();
+
   const [source,setSource]=useState(D.dateShift(date,-1));
   const [meal,setMeal]=useState(defaultMeal||'');
   const [error,setError]=useState('');
@@ -116,6 +124,8 @@ function CopySheet({ user,date,categories,defaultMeal,onCopy,onCombo,close }) {
 }
 
 function TrendScreen({ user,date,target }) {
+  const { s, palette } = useWorkoutTheme();
+
   const [range,setRange]=useState(7);
   const [metric,setMetric]=useState('kcal');
   const [selected,setSelected]=useState('');
@@ -162,6 +172,8 @@ function TrendScreen({ user,date,target }) {
 }
 
 function DiaryNote({user,date,update,announce}) {
+  const { s } = useWorkoutTheme();
+
   const [note,setNote]=useState(E.getDay(user,date).nutritionNote || '');
   return <View style={s.panel}>
     <Field label="Daily nutrition note" value={note} multiline maxLength={1500} onChange={setNote} />
@@ -169,10 +181,12 @@ function DiaryNote({user,date,update,announce}) {
   </View>;
 }
 
-export function Fuel({ user,update,date,setDate }) {
+export function Fuel({ user,update,date,setDate,initialRoute }) {
+  const { s, palette } = useWorkoutTheme();
+
   const n=D.nutrition(user);
-  const [tab,setTab]=useState('Diary');
-  const [panel,setPanel]=useState(null);
+  const [tab,setTab]=useState(tabs.includes(initialRoute?.section)?initialRoute.section:'Diary');
+  const [panel,setPanel]=useState(initialRoute?.section==='Recipes'?'recipes':initialRoute?.scanBarcode?'scan':initialRoute?.logFood?'picker':null);
   const [meal,setMeal]=useState('Lunch');
   const [entry,setEntry]=useState(null);
   const [metric,setMetric]=useState('kcal');
@@ -209,6 +223,11 @@ export function Fuel({ user,update,date,setDate }) {
     update(current=>D.patchNutrition(current,state=>({...state,categories:[...(state.categories||[]),name]})));
     setNewCategory('');setPanel(null);announce('Meal category added.');
   }
+  const hydration = (<View style={s.panel}>
+        <View style={s.row}><View style={s.flex}><Text style={s.kicker}>HYDRATION</Text><Text style={s.heading}>{round(Number(day.water)||0)} ml logged</Text></View>
+          <Button compact label="−250" accessibilityLabel="Remove 250 millilitres" onPress={()=>update(current=>D.hydrate(current,date,-250))} />
+          <Button compact primary label="+250" accessibilityLabel="Add 250 millilitres" onPress={()=>update(current=>D.hydrate(current,date,250))} /></View>
+      </View>);
   return <Enter>
     <View style={s.row}>
       <Button compact icon="chevron-back" accessibilityLabel="Previous nutrition day" onPress={()=>{setDate(D.dateShift(date,-1));setNotice('');}} />
@@ -218,7 +237,8 @@ export function Fuel({ user,update,date,setDate }) {
     <View style={s.wrap}>{tabs.map(option=><Button compact key={option} label={option} selected={tab===option} onPress={()=>{setTab(option);setNotice('');}} />)}</View>
     {!!notice&&<Text accessibilityLiveRegion="polite" style={local.notice}>{notice}</Text>}
     {tab==='Diary'&&<>
-      <LinearGradient colors={['#284945','#192E3F','#151E2D']} style={s.hero}>
+      {initialRoute?.hydration&&hydration}
+      <LinearGradient colors={[palette.hero,palette.heroEnd]} style={s.hero}>
         <Text style={s.kicker}>FUEL</Text><Text accessibilityRole="header" style={s.title}>Daily nutrition</Text>
         <View style={local.heroStats}>
           <Ring value={consumed[metric]} max={target[metric]} color={macroColors[metric]} unit={F.nutrientUnit(metric)}
@@ -242,11 +262,7 @@ export function Fuel({ user,update,date,setDate }) {
       <View style={s.wrap}><Button compact label="Recipes" icon="book-outline" onPress={()=>setPanel('recipes')} />
         <Button compact label="Copy meals" icon="copy-outline" onPress={()=>setPanel('copy')} />
         <Button compact label="Targets" icon="options-outline" onPress={()=>setPanel('targets')} /></View>
-      <View style={s.panel}>
-        <View style={s.row}><View style={s.flex}><Text style={s.kicker}>HYDRATION</Text><Text style={s.heading}>{round(Number(day.water)||0)} ml logged</Text></View>
-          <Button compact label="−250" accessibilityLabel="Remove 250 millilitres" onPress={()=>update(current=>D.hydrate(current,date,-250))} />
-          <Button compact primary label="+250" accessibilityLabel="Add 250 millilitres" onPress={()=>update(current=>D.hydrate(current,date,250))} /></View>
-      </View>
+      {!initialRoute?.hydration&&hydration}
       {!!spending&&<View style={s.panel}><Text style={s.kicker}>WEEKLY BUDGET</Text>
         <Text style={s.heading}>{week.currency} {spending.purchase.toFixed(2)} / {week.budget}</Text>
         <Text style={s.muted}>Known package estimates · {spending.unpriced} unpriced items</Text>
@@ -287,9 +303,9 @@ export function Fuel({ user,update,date,setDate }) {
     {tab==='Trends'&&<TrendScreen user={user} date={date} target={target} />}
     {panel==='calendar'&&<Calendar user={user} date={date} setDate={key=>{setDate(key);setNotice('');}} close={()=>setPanel(null)} />}
     {panel==='targets'&&<TargetsSheet user={user} target={target} update={update} close={()=>setPanel(null)} />}
-    {panel==='picker'&&<FoodPicker user={user} update={update} categories={categories} initialMeal={meal}
-      initial={entry?{food:entry,meal,edit:true}:null} dismiss={()=>setPanel(null)} onLog={logFood} />}
-    {panel==='recipes'&&<RecipeLibrary user={user} update={update} categories={categories} initialMeal={meal} close={()=>setPanel(null)} onLog={(items,name,category)=>logMeal(items,category,name)} />}
+    {(panel==='picker'||panel==='scan')&&<FoodPicker user={user} update={update} categories={categories} initialMeal={meal}
+      initial={entry?{food:entry,meal,edit:true}:null} initialScan={panel==='scan'} dismiss={()=>setPanel(null)} onLog={logFood} />}
+    {panel==='recipes'&&<RecipeLibrary initialRecipeId={initialRoute?.recipeId} user={user} update={update} categories={categories} initialMeal={meal} close={()=>setPanel(null)} onLog={(items,name,category)=>logMeal(items,category,name)} />}
     {panel==='copy'&&<CopySheet user={user} date={date} categories={categories} close={()=>setPanel(null)}
       onCopy={(source,category)=>{update(current=>D.copyEntries(current,source,date,category));setPanel(null);announce('Food logs copied.');}}
       onCombo={(combo,category)=>{update(current=>D.addEntries(current,date,combo.entries.map(item=>({...item,entryId:E.uid(),meal:category||D.mealOf(item)}))));setPanel(null);announce('Favourite combination logged.');}} />}

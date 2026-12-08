@@ -1,7 +1,8 @@
+import { StudioEntry } from '../exercises/studio/Player';
 import React, { memo, useMemo, useState } from 'react';
 import { Alert, Pressable, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Button, Enter, feedback, Field, Sheet, WorkoutClock, s } from './ui';
+import { useWorkoutTheme, palette, Button, Enter, feedback, Field, Sheet, WorkoutClock, s } from './ui';
 import { Preferences, Tools } from './Dashboard';
 
 const E = require('../engine');
@@ -20,6 +21,8 @@ function formatSet(set, movement) {
 }
 
 function HistoryChart({ movement, history }) {
+  const { s } = useWorkoutTheme();
+
   const points = W.performanceSeries(history, movement.id);
   const max = Math.max(1, ...points.map(point => point.value));
   const unit = E.usesExternalLoad(movement) ? movement.id === 'pullup' ? 'kg assistance' : 'kg' : movement.kind;
@@ -32,6 +35,8 @@ function HistoryChart({ movement, history }) {
 }
 
 const SetRow = memo(function SetRow({ index, count, set, movement, previous, advanced, blocked, patch, onDone, onDelete, onMove }) {
+  const { s } = useWorkoutTheme();
+
   const canLogDistance = movement.category === 'Cardio' || movement.pattern === 'Carry';
   return <View style={s.rule}>
     <View style={s.row}>
@@ -59,6 +64,8 @@ const SetRow = memo(function SetRow({ index, count, set, movement, previous, adv
 });
 
 function Adjustments({ apply, session }) {
+  const { s } = useWorkoutTheme();
+
   const [minutes, setMinutes] = useState(String(session.targetMinutes || 25));
   const [equipment, setEquipment] = useState(['Machine']);
   const [home, setHome] = useState('bodyweight');
@@ -84,7 +91,9 @@ function Adjustments({ apply, session }) {
   </View>;
 }
 
-export function Live({ user, update, openLibrary, openExercise, onFeedback }) {
+export function Live({ user, update, openLibrary, openExercise, onFeedback, onFinish }) {
+  const { s, palette } = useWorkoutTheme();
+
   const session = user.active;
   const [expandedId, setExpandedId] = useState(null);
   const [panel, setPanel] = useState('');
@@ -119,16 +128,17 @@ export function Live({ user, update, openLibrary, openExercise, onFeedback }) {
   }
 
   return <Enter>
-    <LinearGradient colors={['#243B42', '#182D3C', '#151E2D']} style={s.hero}>
+    <LinearGradient colors={[palette.hero,palette.heroEnd]} style={s.hero}>
       <Text style={s.kicker}>{paused ? 'WORKOUT PAUSED' : 'LIVE WORKOUT'}</Text>
       <Text accessibilityRole="header" style={s.title}>{session.name}</Text>
       <View style={s.wrap}><WorkoutClock session={session} /><Text style={s.body}>{completedSets}/{totalSets} sets · {Math.round(E.volume(session))} kg volume</Text></View>
-      <View style={{ height: 6, borderRadius: 4, backgroundColor: '#30495A' }}><View style={{
-        height: 6, width: `${totalSets ? completedSets * 100 / totalSets : 0}%`, borderRadius: 4, backgroundColor: '#D1FF63',
+      <View style={{ height: 6, borderRadius: 4, backgroundColor: palette.interactive }}><View style={{
+        height: 6, width: `${totalSets ? completedSets * 100 / totalSets : 0}%`, borderRadius: 4, backgroundColor: palette.volt,
       }} /></View>
       <View style={s.wrap}>
         <Button compact label={paused ? 'Resume workout' : 'Pause workout'} icon={paused ? 'play' : 'pause'} onPress={() => change(current => T.togglePause(current, Date.now()))} />
         <Button compact label="Adjust" icon="options-outline" onPress={() => setPanel('adjust')} />
+        {!!onFinish && <Button compact label="Finish workout" icon="checkmark" onPress={onFinish} />}
       </View>
     </LinearGradient>
     {!session.entries.length && <View style={s.panel}><Text style={s.heading}>Choose your first exercise</Text><Text style={s.muted}>Open the library to add a movement to this workout.</Text></View>}
@@ -152,6 +162,7 @@ export function Live({ user, update, openLibrary, openExercise, onFeedback }) {
             onPress={() => { setIssue(''); setExpandedId(open ? '' : entry.entryId); }} />
         </View>
         {open && <>
+          <StudioEntry exercise={movement} />
           <Text style={[s.muted, suggestion.action === 'stop' && s.danger]}>{suggestion.message}</Text>
           {suggestion.weight != null && !paused && !entry.pain && entry.sets.some(set => !set.done) && <Button compact label={`Apply ${suggestion.weight} kg`} onPress={() =>
             Alert.alert('Apply suggested weight?', 'This changes only unfinished working sets for this exercise.', [{ text: 'Cancel' }, {

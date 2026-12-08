@@ -1,7 +1,8 @@
+import { KeyboardScrollView } from '../design/KeyboardScrollView';
 import React, { useMemo, useState } from 'react';
-import { Alert, ScrollView, Text, View } from 'react-native';
+import { Alert, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Button, Field, RestDock, Sheet, WorkoutOverlay, feedback, s } from './ui';
+import { useWorkoutTheme, palette, Button, Field, RestDock, Sheet, WorkoutOverlay, feedback, s } from './ui';
 import { Dashboard } from './Dashboard';
 import { Live } from './Live';
 
@@ -10,6 +11,8 @@ const W = require('./model');
 const T = require('./timing');
 
 function ReviewForm({ onSave }) {
+  const { s } = useWorkoutTheme();
+
   const [note, setNote] = useState('');
   const [difficulty, setDifficulty] = useState('');
   const [energy, setEnergy] = useState('');
@@ -26,6 +29,8 @@ function ReviewForm({ onSave }) {
 }
 
 function Summary({ workout, user, update, close }) {
+  const { s, palette } = useWorkoutTheme();
+
   const metrics = useMemo(() => W.sessionMetrics(workout, user.history), [workout, user.history]);
   const index = user.history.findIndex(session => session.id === workout.id);
   const routines = user.plan.filter(routine => routine.exercises.length);
@@ -45,7 +50,7 @@ function Summary({ workout, user, update, close }) {
     setSavedTemplate(true);
   }
   return <>
-    <LinearGradient colors={['#254746', '#182E3C', '#151E2D']} style={s.hero}>
+    <LinearGradient colors={[palette.hero,palette.heroEnd]} style={s.hero}>
       <Text style={s.kicker}>{metrics.records.length ? 'PERSONAL BEST' : 'WORKOUT COMPLETE'}</Text>
       <Text accessibilityRole="header" style={s.title}>{workout.name}</Text>
       <Text style={s.body}>{T.formatTime(metrics.duration)} · {metrics.exercises} exercises · {metrics.sets} sets</Text>
@@ -76,30 +81,32 @@ function Summary({ workout, user, update, close }) {
   </>;
 }
 
-export function Train({ user, update, openLibrary, openExercise }) {
+export function Train({ user, update, openLibrary, openExercise, openSkills, keyboard = false }) {
+  const { s } = useWorkoutTheme();
+
   const [review, setReview] = useState(null);
   const [summaryId, setSummaryId] = useState(null);
   const [message, setMessage] = useState('');
   const active = user.active;
   const summary = user.history.find(session => session.id === summaryId);
   const canFinish = !!active && E.finishedSets(active).length > 0;
-  const dock = <RestDock session={active} preferences={user.workoutPrefs} monitor={false} onAction={(action, delta) => {
+  const dock = <RestDock session={active} preferences={user.workoutPrefs} monitor={false} show={!keyboard} onAction={(action, delta) => {
     if (active) update(current => W.changeSession(current, active.id, session => T.restAction(session, action, Date.now(), delta)));
   }} />;
   return <WorkoutOverlay.Provider value={dock}><View style={s.flex}>
-    <ScrollView key={active?.id || 'dashboard'} keyboardShouldPersistTaps="handled" contentContainerStyle={s.sheet}>
+    <KeyboardScrollView style={s.scroll} key={active?.id || 'dashboard'} keyboardShouldPersistTaps="handled" contentContainerStyle={s.sheet}>
       {!!message && <Text accessibilityLiveRegion="polite" style={s.muted}>{message}</Text>}
-      {active ? <Live key={active.id} user={user} update={update} openLibrary={openLibrary} openExercise={openExercise} onFeedback={setMessage} /> :
-        <Dashboard user={user} update={update} openLibrary={openLibrary} openExercise={openExercise} onReview={setSummaryId} onStart={routine => {
+      {active ? <Live key={active.id} user={user} update={update} openLibrary={openLibrary} openExercise={openExercise} onFeedback={setMessage} onFinish={canFinish ? ()=>setReview({ id:active.id, ended:Date.now() }) : null} /> :
+        <Dashboard user={user} update={update} openSkills={openSkills} openLibrary={openLibrary} openExercise={openExercise} onReview={setSummaryId} onStart={routine => {
           setMessage('');
           update(current => current.active || !routine.exercises.length ? current : { ...current, active: E.startSession(routine) });
         }} />}
-    </ScrollView>
-    {!!active && <View style={s.dock}>
+    {!!active && <View style={s.rule}>
       <Button primary label="Finish workout" icon="checkmark" disabled={!canFinish}
         onPress={() => setReview({ id: active.id, ended: Date.now() })} />
       {!canFinish && <Text style={s.muted}>Complete at least one set to finish.</Text>}
     </View>}
+    </KeyboardScrollView>
     {!!review && active?.id === review.id && <Sheet title="Finish workout" close={() => setReview(null)}>
       <Text style={s.muted}>Completed sets count toward your results. Unfinished sets stay in the record for progression review.</Text>
       <ReviewForm onSave={details => {

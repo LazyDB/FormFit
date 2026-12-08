@@ -1,14 +1,18 @@
+import { themedStyles, useTheme } from '../design/theme';
 import React, { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, FlatList, Keyboard, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
+import { ExercisePreview } from './studio/Preview';
+import { StudioEntry } from './studio/Player';
 import { Demonstration, MuscleDiagram } from './Visuals';
 
 const engine = require('../engine');
 const library = require('./library');
 const workout = require('../workouts/model');
-const colors = { midnight: '#0B101B', panel: '#151E2D', border: '#293B52', volt: '#D1FF63', aqua: '#6EE9E4', text: '#F5F7FC', muted: '#ADBBD0' };
+const exerciseColors = colors => ({ ...colors, midnight: colors.bg, panel: colors.card, border: colors.line, volt: colors.lime, aqua: colors.cyan });
+const previewAssets = require('./studio/preview-assets');
 const empty = [];
 const views = [
   { id: 'all', label: 'Explore' },
@@ -21,15 +25,19 @@ function tap() {
 }
 
 function Button({ label, onPress, emphasis = false, selected, icon }) {
+  const styles = useExerciseStyles(); const colors = exerciseColors(useTheme().colors);
+
   return <Pressable accessibilityRole="button" accessibilityState={selected === undefined ? undefined : { selected }}
     onPress={() => { tap(); onPress(); }}
     style={({ pressed }) => [styles.button, emphasis && styles.emphasis, selected && styles.active, pressed && styles.pressed]}>
-    {!!icon && <Ionicons name={icon} size={17} color={emphasis ? colors.midnight : colors.aqua} />}
+    {!!icon && <Ionicons name={icon} size={17} color={emphasis ? colors.ink : colors.aqua} />}
     <Text style={[styles.buttonText, emphasis && styles.darkText]}>{label}</Text>
   </Pressable>;
 }
 
 function IconButton({ icon, label, onPress, selected }) {
+  const styles = useExerciseStyles(); const colors = exerciseColors(useTheme().colors);
+
   return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={selected === undefined ? undefined : { selected }}
     onPress={() => { tap(); onPress(); }} style={({ pressed }) => [styles.iconButton, pressed && styles.pressed]}>
     <Ionicons name={icon} size={22} color={selected ? colors.volt : colors.aqua} />
@@ -51,11 +59,13 @@ function Fade({ children, style }) {
 }
 
 const Card = memo(function ExerciseCard({ exercise, saved, onOpen, onFavourite, onSelect, purpose }) {
+  const styles = useExerciseStyles(); const colors = exerciseColors(useTheme().colors);
+
   const icon = exercise.category === 'Cardio' ? 'pulse-outline' : exercise.category === 'Mobility' ? 'body-outline' : 'barbell-outline';
   return <View style={styles.cardRow}>
     <Pressable accessibilityRole="button" accessibilityLabel={`${exercise.name}, ${exercise.equipment}, ${exercise.level}`}
       onPress={() => { tap(); onOpen(exercise.id); }} style={({ pressed }) => [styles.cardBody, pressed && styles.pressed]}>
-      <View style={styles.glyph}><Ionicons name={icon} size={23} color={colors.aqua} /></View>
+      <View style={styles.glyph}>{previewAssets[exercise.id] ? <ExercisePreview id={exercise.id} /> : <Ionicons name={icon} size={23} color={colors.aqua} />}</View>
       <View style={styles.flex}>
         <Text style={styles.cardTitle}>{exercise.name}</Text>
         <Text style={styles.meta}>{exercise.primary.join(', ')} · {exercise.equipment} · {exercise.level}</Text>
@@ -68,6 +78,8 @@ const Card = memo(function ExerciseCard({ exercise, saved, onOpen, onFavourite, 
 });
 
 function Library({ user, onOpen, onFavourite, onSelect, purpose }) {
+  const styles = useExerciseStyles(); const colors = exerciseColors(useTheme().colors);
+
   const [query, setQuery] = useState('');
   const [view, setView] = useState('all');
   const [filters, setFilters] = useState(library.emptyFilters);
@@ -143,6 +155,8 @@ function Library({ user, onOpen, onFavourite, onSelect, purpose }) {
 }
 
 function Steps({ title, steps }) {
+  const styles = useExerciseStyles();
+
   return <View style={styles.panel}><Text style={styles.heading}>{title}</Text>
     {steps.map((step, index) => <View style={styles.step} key={step}>
       <Text style={styles.stepNumber}>{index + 1}</Text><Text style={[styles.body, styles.flex]}>{step}</Text>
@@ -151,6 +165,8 @@ function Steps({ title, steps }) {
 }
 
 function AddToWorkout({ user, onAdd }) {
+  const styles = useExerciseStyles();
+
   const [expanded, setExpanded] = useState(false);
   if (user.active) return <Button label="Add to active workout" icon="add" emphasis onPress={() => onAdd(null)} />;
   return <>
@@ -164,9 +180,12 @@ function AddToWorkout({ user, onAdd }) {
 }
 
 function Detail({ exercise, user, onOpen, onFavourite, onSaveNote, onAdd, onSelect, actionLabel }) {
+  const styles = useExerciseStyles(); const colors = exerciseColors(useTheme().colors);
+
   const persisted = user.exerciseNotes?.[exercise.id] || '';
   const [note, setNote] = useState(persisted);
   const [savedNote, setSavedNote] = useState(false);
+  const [studioActive, setStudioActive] = useState(false);
   const saved = user.saved?.includes(exercise.id) || false;
   const previous = useMemo(() => engine.prior(user, exercise.id), [user.history, exercise.id]);
   const currentEntry = user.active?.entries.find(entry => entry.id === exercise.id && entry.pain) ||
@@ -174,7 +193,7 @@ function Detail({ exercise, user, onOpen, onFavourite, onSaveNote, onAdd, onSele
   const guidance = workout.progression(user, currentEntry || { id: exercise.id, target: engine.prescribe(exercise.id, user.profile).reps }, Date.now());
   const variants = [['Easier', exercise.easier], ['Harder', exercise.harder], ['Alternative', exercise.alt]];
   const showsLoad = engine.usesExternalLoad(exercise);
-  return <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.detail}>
+  return <ScrollView style={styles.flex} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled" contentContainerStyle={styles.detail}>
     <Fade style={styles.stack}>
       <View style={styles.cardBody}>
         <View style={styles.flex}>
@@ -185,7 +204,8 @@ function Detail({ exercise, user, onOpen, onFavourite, onSaveNote, onAdd, onSele
         <IconButton icon={saved ? 'bookmark' : 'bookmark-outline'} selected={saved} label={saved ? 'Remove favourite' : 'Favourite exercise'}
           onPress={() => onFavourite(exercise.id)} />
       </View>
-      <Demonstration exercise={exercise} />
+      <StudioEntry exercise={exercise} onActive={setStudioActive} />
+      {!studioActive && <Demonstration exercise={exercise} />}
       {onSelect ? <Button label={actionLabel} icon={actionLabel === 'Replace exercise' ? 'swap-horizontal' : 'add'} emphasis onPress={() => onSelect(exercise.id)} />
         : <AddToWorkout user={user} onAdd={routineId => onAdd(exercise.id, routineId)} />}
       <Steps title="Equipment and setup" steps={exercise.setup} />
@@ -228,6 +248,8 @@ function Detail({ exercise, user, onOpen, onFavourite, onSaveNote, onAdd, onSele
 }
 
 export function ExerciseHub({ route, user, onClose, onBack, onOpen, onFavourite, onSaveNote, onAdd, footer }) {
+  const styles = useExerciseStyles();
+
   const exercise = engine.exercise(route.path.at(-1));
   const detailOpen = route.path.length > 0;
   const canGoBack = detailOpen && (route.fromLibrary || route.path.length > 1);
@@ -252,7 +274,9 @@ export function ExerciseHub({ route, user, onClose, onBack, onOpen, onFavourite,
   </Modal>;
 }
 
-const styles = StyleSheet.create({
+const useExerciseStyles = themedStyles(theme => {
+  const colors = exerciseColors(theme);
+  return StyleSheet.create({
   shell: { flex: 1, backgroundColor: colors.midnight },
   flex: { flex: 1 },
   hidden: { display: 'none' },
@@ -271,22 +295,23 @@ const styles = StyleSheet.create({
   panel: { backgroundColor: colors.panel, borderColor: colors.border, borderWidth: 1, borderRadius: 18, padding: 16, gap: 10 },
   search: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.panel, borderColor: colors.border, borderWidth: 1, borderRadius: 15, paddingHorizontal: 12, gap: 8 },
   input: { color: colors.text, fontSize: 15 },
-  searchInput: { flex: 1, minHeight: 50 },
+  searchInput: { flex: 1, minWidth: 0, minHeight: 50 },
   note: { minHeight: 96, textAlignVertical: 'top', padding: 12, borderRadius: 12, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.midnight },
-  button: { minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderWidth: 1, borderColor: colors.border,
+  button: { minHeight: 48, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderWidth: 1, borderColor: colors.border,
     borderRadius: 13, paddingVertical: 8, paddingHorizontal: 12, backgroundColor: colors.panel, flexShrink: 1 },
   emphasis: { backgroundColor: colors.volt, borderColor: colors.volt },
-  active: { backgroundColor: '#234146', borderColor: colors.aqua },
+  active: { backgroundColor: colors.selected, borderColor: colors.aqua },
   buttonText: { color: colors.text, fontSize: 14, fontWeight: '700', flexShrink: 1, textAlign: 'center' },
-  darkText: { color: colors.midnight },
+  darkText: { color: colors.ink },
   iconButton: { minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
   pressed: { opacity: 0.67 },
   resultRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 3 },
-  filterPanel: { padding: 10, backgroundColor: '#112337', borderRadius: 15 },
+  filterPanel: { padding: 10, backgroundColor: colors.surface, borderRadius: 15 },
   cardRow: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.panel, borderRadius: 15, borderWidth: 1, borderColor: colors.border },
-  cardBody: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12, padding: 10 },
-  glyph: { minWidth: 43, height: 43, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: '#1D3448' },
+  cardBody: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: 12, padding: 10 },
+  glyph: { minWidth: 43, height: 43, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.interactive },
   cardTitle: { color: colors.text, fontSize: 16, fontWeight: '800' },
   step: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
   stepNumber: { color: colors.volt, fontWeight: '800', minWidth: 23, lineHeight: 23 },
+});
 });
