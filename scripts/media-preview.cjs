@@ -1,14 +1,14 @@
 const { deflateSync, crc32 } = require('node:zlib');
 
 const size = 96;
-function encode(pixels) {
+function encode(pixels, width = size, height = size) {
   const header = Buffer.alloc(13);
-  header.writeUInt32BE(size, 0);
-  header.writeUInt32BE(size, 4);
+  header.writeUInt32BE(width, 0);
+  header.writeUInt32BE(height, 4);
   header[8] = 8;
   header[9] = 2;
-  const rows = Buffer.alloc(size*(size*3+1));
-  for (let row = 0; row < size; row++) pixels.copy(rows, row*(size*3+1)+1, row*size*3, (row+1)*size*3);
+  const rows = Buffer.alloc(height*(width*3+1));
+  for (let row = 0; row < height; row++) pixels.copy(rows, row*(width*3+1)+1, row*width*3, (row+1)*width*3);
   function chunk(name, data) {
     const block = Buffer.alloc(data.length+12);
     block.writeUInt32BE(data.length,0);
@@ -19,22 +19,22 @@ function encode(pixels) {
   }
   return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',header),chunk('IDAT',deflateSync(rows)),chunk('IEND',Buffer.alloc(0))]);
 }
-function canvas() {
-  const pixels = Buffer.alloc(size*size*3);
+function canvas(width = size, height = size) {
+  const pixels = Buffer.alloc(width*height*3);
   for (let index = 0; index < pixels.length; index += 3) {
     pixels[index] = 24;
     pixels[index+1] = 32;
     pixels[index+2] = 35;
   }
   function pixel(x,y,color) {
-    if (x < 0 || x >= size || y < 0 || y >= size) return;
-    const offset = (y*size+x)*3;
+    if (x < 0 || x >= width || y < 0 || y >= height) return;
+    const offset = (y*width+x)*3;
     pixels[offset] = color[0];
     pixels[offset+1] = color[1];
     pixels[offset+2] = color[2];
   }
   function polygon(points,color) {
-    for (let y = 0; y < size; y++) {
+    for (let y = Math.max(0, Math.ceil(Math.min(...points.map(p=>p[1])))); y < Math.min(height, Math.ceil(Math.max(...points.map(p=>p[1])))); y++) {
       const crossings = [];
       for (let index = 0; index < points.length; index++) {
         const [a,b] = [points[index],points[(index+1)%points.length]];
@@ -54,7 +54,7 @@ function canvas() {
         if(dx*dx+dy*dy<=radius*radius)pixel(x+dx,y+dy,color);
     }
   }
-  return { polygon, line, toPNG: () => encode(pixels) };
+  return { polygon, line, pixels, toPNG: () => encode(pixels,width,height) };
 }
 const parse = points => points.split(' ').map(point=>point.split(',').map(Number));
 function modelPreview(faces) {
@@ -79,4 +79,15 @@ function illustrationPreview(illustration) {
   image.line(head,head,4,volt);
   return image.toPNG();
 }
-module.exports = { modelPreview, illustrationPreview };
+function contactSheet(frames) {
+  const image=canvas(640,768);
+  frames.forEach((faces,index)=>{
+    const xShift=(index%2)*320,yShift=Math.floor(index/2)*256;
+    for(const {points,fill} of faces) {
+      const vertices=parse(points).map(([x,y])=>[xShift+32+x*.8,yShift+26+y*.8]);
+      image.polygon(vertices,fill.match(/\d+/g).map(Number));
+    }
+  });
+  return image.toPNG();
+}
+module.exports = { modelPreview, illustrationPreview, contactSheet };

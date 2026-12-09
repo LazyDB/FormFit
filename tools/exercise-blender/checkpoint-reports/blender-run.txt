@@ -1,0 +1,129 @@
+ ArchWarn: ARCH_CACHE_LINE_SIZE != Arch_ObtainCacheLineSize()
+ Function: Arch_ValidateAssumptions
+     File: /Users/jonas/blender-dev-deps/build_darwin/deps_arm64/build/usd/src/external_usd/pxr/base/arch/assumptions.cpp
+     Line: 140
+/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/produce.py:41: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  item.use_nodes = True
+18:36:04 | INFO: Data are loaded, start creating Blender stuff
+18:36:04 | INFO: Blender create Mesh node neutral-human-skin
+18:36:04 | INFO: glTF import finished in 0.07s
+00:01.066  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_62128_cec624c6ec1b734e2a902f8b561986ff.png.png"
+Info: Saved copy as "pushup.blend"
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/lib/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/lib/libbf_intern_meshopt_bridge.dylib
+18:36:04 | INFO: Starting glTF 2.0 export
+18:36:05 | INFO: Extracting primitive: MPFB body, mobile topology
+18:36:05 | INFO: Primitives created: 4
+18:36:05 | INFO: Finished glTF 2.0 export in 0.23646092414855957 s
+
+Baked pushup 856
+18:36:05 | INFO: Data are loaded, start creating Blender stuff
+18:36:05 | INFO: Blender create Mesh node dumbbell
+18:36:05 | INFO: Blender create Mesh node neutral-human-skin
+18:36:05 | INFO: glTF import finished in 0.04s
+/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/produce.py:41: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  item.use_nodes = True
+18:36:05 | INFO: Data are loaded, start creating Blender stuff
+18:36:05 | INFO: Blender create Mesh node dumbbell
+18:36:05 | INFO: glTF import finished in 0.00s
+00:01.522  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_62128_d62ce5b297dba30b8752c8fa2d3349f6.png.png"
+Info: Saved copy as "curl.blend"
+18:36:05 | INFO: Starting glTF 2.0 export
+18:36:05 | INFO: Extracting primitive: MPFB body, mobile topology
+18:36:05 | INFO: Primitives created: 4
+18:36:05 | INFO: Extracting primitive: Left dumbbell
+18:36:05 | INFO: Primitives created: 1
+18:36:05 | INFO: Finished glTF 2.0 export in 0.2902967929840088 s
+
+Baked curl 856
+18:36:05 | INFO: Data are loaded, start creating Blender stuff
+18:36:05 | INFO: Blender create Mesh node Cable - Cable, black nylon coated
+18:36:05 | INFO: Blender create Mesh node Cam on the pivot - Steel (carriages, hooks, eyes, knurl)
+18:36:05 | INFO: Blender create Mesh node Converging press arms - Frame, graphite powder coat
+18:36:05 | INFO: Blender create Mesh node Frame and pivot - Frame, graphite powder coat
+18:36:05 | INFO: Blender create Mesh node Guide rods and bumpers - Chrome guide rods and bars
+18:36:05 | INFO: Blender create Mesh node Guide rods and bumpers - Rubber bumpers and treads
+18:36:05 | INFO: Blender create Mesh node Handle grips - Foam grips
+18:36:05 | INFO: Blender create Mesh node Seat and back pad - Upholstery, black vinyl
+18:36:05 | INFO: Blender create Mesh node Selector pin - Pin knobs and safety levers, red
+18:36:05 | INFO: Blender create Mesh node Selector pin - Steel (carriages, hooks, eyes, knurl)
+18:36:05 | INFO: Blender create Mesh node Stack shroud - Stack shroud, black powder coat
+18:36:05 | INFO: Blender create Mesh node Stack tower frame, top arm and pulleys - Frame, graphite powder coat
+18:36:05 | INFO: Blender create Mesh node Stack tower frame, top arm and pulleys - Pulleys, black nylon
+18:36:05 | INFO: Blender create Mesh node Weight stack, 18 plain plates and head plate - Chrome guide rods and bars
+18:36:05 | INFO: Blender create Mesh node Weight stack, 18 plain plates and head plate - Steel (carriages, hooks, eyes, knurl)
+18:36:05 | INFO: Blender create Mesh node Weight stack, 18 plain plates and head plate - Weight stack plates, plain steel (no numbers)
+18:36:05 | INFO: glTF import finished in 0.06s
+00:02.246  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_62128_17c2e0b636efcebb47206813176e5a80.png.png"
+Info: Saved copy as "chestpress.blend"
+18:36:06 | INFO: Starting glTF 2.0 export
+18:36:06 | INFO: Extracting primitive: Cylinder
+18:36:06 | INFO: Primitives created: 1
+18:36:06 | INFO: Extracting primitive: MPFB body, mobile topology
+18:36:06 | INFO: Primitives created: 4
+18:36:06 | INFO: Extracting primitive: Frame and unselected plates
+18:36:06 | INFO: Primitives created: 4
+18:36:06 | INFO: Extracting primitive: Cylinder.001
+18:36:06 | INFO: Primitives created: 1
+18:36:06 | WARNING: Mesh Press arms and cam is not valid, and may be exported wrongly
+18:36:06 | INFO: Extracting primitive: Press arms and cam
+18:36:06 | INFO: Primitives created: 3
+18:36:06 | INFO: Extracting primitive: Selected plates
+18:36:06 | INFO: Primitives created: 2
+18:36:06 | INFO: Extracting primitive: Cylinder.002
+18:36:06 | INFO: Primitives created: 1
+18:36:06 | INFO: Finished glTF 2.0 export in 0.21344566345214844 s
+
+Baked chestpress 856
+18:36:06 | INFO: Data are loaded, start creating Blender stuff
+18:36:06 | INFO: Blender create Mesh node lat-pulldown-station_0
+18:36:06 | INFO: Blender create Mesh node lat-pulldown-station_1
+18:36:06 | INFO: Blender create Mesh node weight-stack/rubber
+18:36:06 | INFO: Blender create Mesh node weight-stack/accent
+18:36:06 | INFO: Blender create Mesh node lat-pulldown-station_4
+18:36:06 | INFO: Blender create Mesh node lat-pulldown-station_5
+18:36:06 | INFO: Blender create Mesh node lat-pulldown-station_6
+18:36:06 | INFO: glTF import finished in 0.02s
+00:02.602  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_62128_b3673075fc9d550aeeb02947a9b341d8.png.png"
+Info: Saved copy as "pulldown.blend"
+18:36:06 | INFO: Starting glTF 2.0 export
+18:36:06 | INFO: Extracting primitive: MPFB body, mobile topology
+18:36:06 | INFO: Primitives created: 4
+18:36:06 | INFO: Extracting primitive: Frame
+18:36:06 | INFO: Primitives created: 4
+18:36:06 | INFO: Extracting primitive: Lat bar and grips
+18:36:06 | INFO: Primitives created: 2
+18:36:06 | INFO: Extracting primitive: Cylinder.003
+18:36:06 | INFO: Primitives created: 1
+18:36:06 | INFO: Extracting primitive: Selected plates.001
+18:36:06 | INFO: Primitives created: 2
+18:36:06 | INFO: Extracting primitive: Cylinder.004
+18:36:06 | INFO: Primitives created: 1
+18:36:06 | INFO: Finished glTF 2.0 export in 0.36991286277770996 s
+
+Baked pulldown 856
+18:36:06 | INFO: Data are loaded, start creating Blender stuff
+18:36:06 | INFO: Blender create Mesh node leg-press-machine_0
+18:36:06 | INFO: Blender create Mesh node leg-press-machine_1
+18:36:06 | INFO: Blender create Mesh node leg-press-machine_2
+18:36:06 | INFO: Blender create Mesh node leg-press-machine_3
+18:36:06 | INFO: Blender create Mesh node leg-press-machine_4
+18:36:06 | INFO: Blender create Mesh node leg-press-machine_5
+18:36:06 | INFO: glTF import finished in 0.02s
+00:03.164  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_62128_2726b06ccdf2d6aedb66ddb55620122e.png.png"
+Info: Saved copy as "legpress.blend"
+18:36:07 | INFO: Starting glTF 2.0 export
+18:36:07 | INFO: Extracting primitive: MPFB body, mobile topology
+18:36:07 | INFO: Primitives created: 4
+18:36:07 | INFO: Extracting primitive: Frame and pads
+18:36:07 | INFO: Primitives created: 4
+18:36:07 | INFO: Extracting primitive: Reclined backrest
+18:36:07 | INFO: Primitives created: 2
+18:36:07 | INFO: Extracting primitive: Sled, footplate and plates
+18:36:07 | INFO: Primitives created: 4
+18:36:07 | INFO: Finished glTF 2.0 export in 0.3775177001953125 s
+
+Baked legpress 856
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit

@@ -57,12 +57,13 @@ test('the wall demonstration keeps feet and wrists in contact through the moveme
   }
 });
 
-test('media inventory retains all stable exercise identities and declares uncovered formats', () => {
+test('media inventory retains all stable exercise identities and declares complete interactive 3D coverage', () => {
   assert.deepEqual(manifest.map(item=>item.id), exercises.map(item=>item.id));
   assert.ok(manifest.every(item=>item.fallback && item.techniqueReview==='pending'));
-  assert.ok(manifest.some(item=>item.format==='missing'));
+  assert.ok(manifest.every(item=>item.format==='interactive-3d' && item.blender));
   const result = JSON.parse(execFileSync(process.execPath,['scripts/exercise-media.cjs','check']));
   assert.equal(result.catalog, exercises.length);
   assert.equal(result['interactive-3d'], Object.keys(definitions).length);
+  assert.equal(result.missing3d, 0);
   assert.equal(result.invalid, 0);
 });

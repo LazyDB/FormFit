@@ -15,9 +15,10 @@ function distanceFromRod(point,{from,to}) {
 
 test('machine grips, moving shin roller, rigid segments and braced feet stay aligned throughout the rep', () => {
   for(const [id, model] of Object.entries(machineDefinitions)) {
+    if(id==='seated-calf') continue; // Its supported forefoot and moving lever have their own test.
     const start = model.pose(0);
     const end = model.pose(1);
-    assert.ok(end.equipment.find(item=>item.center && item.material==='moving').center[1] >
+    if(id!=='bike') assert.ok(end.equipment.find(item=>item.center && item.material==='moving').center[1] >
       start.equipment.find(item=>item.center && item.material==='moving').center[1]);
     for(let i=0;i<=24;i++){
       const pose = model.pose(i/24);
@@ -30,9 +31,13 @@ test('machine grips, moving shin roller, rigid segments and braced feet stay ali
         close(length(hip,knee),length(first.hip,first.knee));
         close(length(knee,ankle),length(first.knee,first.ankle));
         close(Math.min(...rods.map(rod=>distanceFromRod(hand,rod))),0);
-        if(id==='leg-extension') {
-          const shin = knee.map((value,j)=>value+(ankle[j]-value)*(.333/.435));
-          close(length(shin,equipmentContact),.083);
+        if(id==='bike') {
+          const pedal=pose.equipment.find(part=>part.center?.every((value,j)=>value===equipmentContact[j]));
+          assert.ok(pedal);
+          close(ankle[1]-pedal.center[1],.078);
+        } else if(['leg-extension','legcurl','lying-leg-curl'].includes(id)) {
+          const shin = knee.map((value,j)=>value+(ankle[j]-value)*((id==='lying-leg-curl'?.355:.333)/.435));
+          close(length(shin,equipmentContact),id==='leg-extension'?.083:.084);
           close(distanceFromRod(equipmentContact,rods[0]),0);
         } else {
           assert.deepEqual(ankle,first.ankle);
@@ -66,4 +71,27 @@ test('original machine diagrams use distinct setup and execution frames and movi
 test('single-repetition playback stops while loop mode returns to setup', () => {
   assert.deepEqual(nextFrame(.99,100,1,false,false),{position:1,stopped:true});
   assert.ok(nextFrame(.99,100,1,false,true).position<.03);
+});
+
+test('seated calf raise keeps both forefeet planted while the heel and thigh lever rise', () => {
+  const model=machineDefinitions['seated-calf'];
+  for (const side of [-1,1]) {
+    const low=model.pose(0).side(side), high=model.pose(1).side(side);
+    assert.deepEqual(low.toe,high.toe);
+    assert.ok(high.ankle[1]>low.ankle[1]);
+    assert.ok(high.knee[1]>low.knee[1]);
+  }
+});
+
+test('Blender clips share the mesh, interpolate a real motion and fall back for an unbaked ID', () => {
+  const {openClip,bodyFaces}=require('../src/exercises/studio/blender-runtime');
+  const topology=require('../src/exercises/studio/blender/body.json');
+  assert.equal(openClip('unregistered-exercise'),null);
+  assert.equal(openClip('legpress').checkpoint,true);
+  const clip=openClip('chestpress');
+  const start=bodyFaces(clip,0), end=bodyFaces(clip,1), mid=bodyFaces(clip,.5);
+  assert.equal(start.length,topology.faces.length);
+  assert.deepEqual(start,end);
+  assert.notDeepEqual(start,mid);
+  assert.ok(mid.every(face=>face.vertices.flat().every(Number.isFinite)));
 });

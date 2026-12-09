@@ -1,0 +1,3100 @@
+{
+  "legcurl": {
+    "batch": "machines",
+    "source": "legcurl.glb",
+    "duration": 4200,
+    "camera": -68,
+    "elevation": 17,
+    "primary": [
+      "thigh"
+    ],
+    "secondary": [
+      "calf"
+    ],
+    "posterior": true
+  },
+  "leg-extension": {
+    "batch": "machines",
+    "source": "leg-extension.glb",
+    "duration": 4200,
+    "camera": -68,
+    "elevation": 17,
+    "primary": [
+      "thigh"
+    ],
+    "secondary": [
+      "spine_01"
+    ]
+  },
+  "row": {
+    "batch": "machines",
+    "source": "row.glb",
+    "duration": 4000,
+    "camera": -74,
+    "elevation": 22,
+    "primary": [
+      "spine_02",
+      "spine_03"
+    ],
+    "secondary": [
+      "upperarm"
+    ],
+    "posterior": true
+  },
+  "shoulderpress": {
+    "batch": "machines",
+    "source": "shoulderpress.glb",
+    "duration": 4000,
+    "camera": -58,
+    "elevation": 19,
+    "primary": [
+      "upperarm",
+      "clavicle"
+    ],
+    "secondary": [
+      "lowerarm"
+    ]
+  },
+  "pec-deck": {
+    "batch": "machines",
+    "source": "pec-deck.glb",
+    "duration": 4200,
+    "camera": -49,
+    "elevation": 18,
+    "primary": [
+      "spine_03"
+    ],
+    "secondary": [
+      "upperarm"
+    ]
+  },
+  "triceps": {
+    "batch": "cables",
+    "source": "crossover.glb",
+    "duration": 4000,
+    "camera": -54,
+    "elevation": 17,
+    "primary": [
+      "upperarm"
+    ],
+    "secondary": [
+      "lowerarm",
+      "clavicle"
+    ],
+    "posterior": true
+  },
+  "cable-single-row": {
+    "batch": "cables",
+    "source": "crossover.glb",
+    "duration": 4000,
+    "camera": -54,
+    "elevation": 17,
+    "primary": [
+      "spine_02",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "clavicle"
+    ],
+    "posterior": true
+  },
+  "cable-high-to-low-fly": {
+    "batch": "cables",
+    "source": "crossover.glb",
+    "duration": 4000,
+    "camera": -54,
+    "elevation": 17,
+    "primary": [
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "clavicle"
+    ],
+    "posterior": false
+  },
+  "cable-low-to-high-fly": {
+    "batch": "cables",
+    "source": "crossover.glb",
+    "duration": 4000,
+    "camera": -54,
+    "elevation": 17,
+    "primary": [
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "clavicle"
+    ],
+    "posterior": false
+  },
+  "cable-standing-press": {
+    "batch": "cables",
+    "source": "crossover.glb",
+    "duration": 4000,
+    "camera": -54,
+    "elevation": 17,
+    "primary": [
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "clavicle"
+    ],
+    "posterior": false
+  },
+  "cable-face-pull": {
+    "batch": "cables",
+    "source": "crossover.glb",
+    "duration": 4000,
+    "camera": -54,
+    "elevation": 17,
+    "primary": [
+      "spine_02",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "clavicle"
+    ],
+    "posterior": true
+  },
+  "cable-lateral-raise": {
+    "batch": "cables",
+    "source": "crossover.glb",
+    "duration": 4000,
+    "camera": -54,
+    "elevation": 17,
+    "primary": [
+      "upperarm"
+    ],
+    "secondary": [
+      "lowerarm",
+      "clavicle"
+    ],
+    "posterior": false
+  },
+  "cable-straight-pulldown": {
+    "batch": "cables",
+    "source": "crossover.glb",
+    "duration": 4000,
+    "camera": -54,
+    "elevation": 17,
+    "primary": [
+      "spine_02",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "clavicle"
+    ],
+    "posterior": true
+  },
+  "cable-kneeling-pulldown": {
+    "batch": "cables",
+    "source": "crossover.glb",
+    "duration": 4000,
+    "camera": -54,
+    "elevation": 17,
+    "primary": [
+      "spine_02",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "clavicle"
+    ],
+    "posterior": true
+  },
+  "cable-curl": {
+    "batch": "cables",
+    "source": "crossover.glb",
+    "duration": 4000,
+    "camera": -54,
+    "elevation": 17,
+    "primary": [
+      "upperarm"
+    ],
+    "secondary": [
+      "lowerarm",
+      "clavicle"
+    ],
+    "posterior": false
+  },
+  "cable-rope-hammer": {
+    "batch": "cables",
+    "source": "crossover.glb",
+    "duration": 4000,
+    "camera": -54,
+    "elevation": 17,
+    "primary": [
+      "upperarm"
+    ],
+    "secondary": [
+      "lowerarm",
+      "clavicle"
+    ],
+    "posterior": false
+  },
+  "cable-overhead-triceps": {
+    "batch": "cables",
+    "source": "crossover.glb",
+    "duration": 4000,
+    "camera": -54,
+    "elevation": 17,
+    "primary": [
+      "upperarm"
+    ],
+    "secondary": [
+      "lowerarm",
+      "clavicle"
+    ],
+    "posterior": true
+  },
+  "cable-pull-through": {
+    "batch": "cables",
+    "source": "crossover.glb",
+    "duration": 4000,
+    "camera": -54,
+    "elevation": 17,
+    "primary": [
+      "pelvis",
+      "thigh"
+    ],
+    "secondary": [
+      "lowerarm",
+      "clavicle"
+    ],
+    "posterior": true
+  },
+  "cable-kickback": {
+    "batch": "cables",
+    "source": "crossover.glb",
+    "duration": 4000,
+    "camera": -54,
+    "elevation": 17,
+    "primary": [
+      "pelvis",
+      "thigh"
+    ],
+    "secondary": [
+      "lowerarm",
+      "clavicle"
+    ],
+    "posterior": true
+  },
+  "cable-hip-abduction": {
+    "batch": "cables",
+    "source": "crossover.glb",
+    "duration": 4000,
+    "camera": -54,
+    "elevation": 17,
+    "primary": [
+      "pelvis",
+      "thigh"
+    ],
+    "secondary": [
+      "lowerarm",
+      "clavicle"
+    ],
+    "posterior": false
+  },
+  "cable-pallof": {
+    "batch": "cables",
+    "source": "crossover.glb",
+    "duration": 4000,
+    "camera": -54,
+    "elevation": 17,
+    "primary": [
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "clavicle"
+    ],
+    "posterior": false
+  },
+  "cable-wood-chop": {
+    "batch": "cables",
+    "source": "crossover.glb",
+    "duration": 4000,
+    "camera": -54,
+    "elevation": 17,
+    "primary": [
+      "spine_01",
+      "spine_02"
+    ],
+    "secondary": [
+      "lowerarm",
+      "clavicle"
+    ],
+    "posterior": false
+  },
+  "cable-crunch": {
+    "batch": "cables",
+    "source": "crossover.glb",
+    "duration": 4000,
+    "camera": -54,
+    "elevation": 17,
+    "primary": [
+      "spine_01",
+      "spine_02"
+    ],
+    "secondary": [
+      "lowerarm",
+      "clavicle"
+    ],
+    "posterior": false
+  },
+  "cable-front-raise": {
+    "batch": "cables",
+    "source": "crossover.glb",
+    "duration": 4000,
+    "camera": -54,
+    "elevation": 17,
+    "primary": [
+      "upperarm"
+    ],
+    "secondary": [
+      "lowerarm",
+      "clavicle"
+    ],
+    "posterior": false
+  },
+  "rdl": {
+    "batch": "dumbbells",
+    "source": "kimorel-dumbbell-romanian-deadlift.glb",
+    "motion": "Kimorel dumbbell-romanian-deadlift retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 72,
+    "elevation": 22,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01"
+    ],
+    "posterior": true,
+    "hold": false
+  },
+  "lateral": {
+    "batch": "dumbbells",
+    "source": "kimorel-dumbbell-lateral-raise.glb",
+    "motion": "Kimorel dumbbell-lateral-raise retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 41,
+    "elevation": 16,
+    "primary": [
+      "upperarm",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "hold": false
+  },
+  "db-reverse-fly": {
+    "batch": "dumbbells",
+    "source": "kimorel-dumbbell-reverse-fly.glb",
+    "motion": "Kimorel dumbbell-reverse-fly retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 72,
+    "elevation": 22,
+    "primary": [
+      "spine_02",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": true,
+    "hold": false
+  },
+  "db-triceps-kickback": {
+    "batch": "dumbbells",
+    "source": "kimorel-dumbbell-triceps-kickback.glb",
+    "motion": "Kimorel dumbbell-triceps-kickback retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 72,
+    "elevation": 22,
+    "primary": [
+      "upperarm",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "hold": false
+  },
+  "db-floor-press": {
+    "batch": "dumbbells",
+    "source": "kimorel-dumbbell-floor-press.glb",
+    "motion": "Kimorel dumbbell-floor-press retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 72,
+    "elevation": 22,
+    "primary": [
+      "upperarm",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "hold": false
+  },
+  "db-fly": {
+    "batch": "dumbbells",
+    "source": "kimorel-dumbbell-chest-fly.glb",
+    "motion": "Kimorel dumbbell-chest-fly retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 72,
+    "elevation": 22,
+    "primary": [
+      "upperarm",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "hold": false
+  },
+  "db-standing-press": {
+    "batch": "dumbbells",
+    "source": "kimorel-dumbbell-shoulder-press.glb",
+    "motion": "Kimorel dumbbell-shoulder-press retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 41,
+    "elevation": 16,
+    "primary": [
+      "upperarm",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "hold": false
+  },
+  "db-seated-wrist-curl": {
+    "batch": "dumbbells",
+    "source": "kimorel-dumbbell-wrist-curl.glb",
+    "motion": "Kimorel dumbbell-wrist-curl retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 41,
+    "elevation": 16,
+    "primary": [
+      "upperarm",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "hold": false
+  },
+  "squat": {
+    "batch": "barbells",
+    "source": "kimorel-barbell-back-squat.glb",
+    "motion": "Kimorel barbell-back-squat retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 41,
+    "elevation": 16,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01"
+    ],
+    "posterior": false,
+    "hold": false
+  },
+  "bench": {
+    "batch": "barbells",
+    "source": "kimorel-barbell-bench-press.glb",
+    "motion": "Kimorel barbell-bench-press retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 41,
+    "elevation": 16,
+    "primary": [
+      "upperarm",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "hold": false
+  },
+  "deadlift": {
+    "batch": "barbells",
+    "source": "kimorel-barbell-conventional-deadlift.glb",
+    "motion": "Kimorel barbell-conventional-deadlift retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 41,
+    "elevation": 16,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01"
+    ],
+    "posterior": false,
+    "hold": false
+  },
+  "barbell-front-squat": {
+    "batch": "barbells",
+    "source": "kimorel-barbell-front-squat.glb",
+    "motion": "Kimorel barbell-front-squat retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 41,
+    "elevation": 16,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01"
+    ],
+    "posterior": false,
+    "hold": false
+  },
+  "barbell-good-morning": {
+    "batch": "barbells",
+    "source": "kimorel-barbell-good-morning.glb",
+    "motion": "Kimorel barbell-good-morning retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 41,
+    "elevation": 16,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01"
+    ],
+    "posterior": true,
+    "hold": false
+  },
+  "barbell-overhead-press": {
+    "batch": "barbells",
+    "source": "kimorel-barbell-overhead-press.glb",
+    "motion": "Kimorel barbell-overhead-press retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 41,
+    "elevation": 16,
+    "primary": [
+      "upperarm",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "hold": false
+  },
+  "barbell-bent-row": {
+    "batch": "barbells",
+    "source": "kimorel-barbell-bent-over-row.glb",
+    "motion": "Kimorel barbell-bent-over-row retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 41,
+    "elevation": 16,
+    "primary": [
+      "spine_02",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": true,
+    "hold": false
+  },
+  "body-reverse-lunge": {
+    "batch": "bodyweight",
+    "source": "kimorel-reverse-lunge.glb",
+    "motion": "Kimorel reverse-lunge retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 41,
+    "elevation": 16,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01"
+    ],
+    "posterior": false,
+    "hold": false
+  },
+  "body-lateral-lunge": {
+    "batch": "bodyweight",
+    "source": "kimorel-lateral-lunge.glb",
+    "motion": "Kimorel lateral-lunge retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 41,
+    "elevation": 16,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01"
+    ],
+    "posterior": false,
+    "hold": false
+  },
+  "body-wall-sit": {
+    "batch": "bodyweight",
+    "source": "kimorel-wall-sit.glb",
+    "motion": "Kimorel wall-sit retargeted onto MPFB",
+    "reference": true,
+    "duration": 10000,
+    "camera": 41,
+    "elevation": 16,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01"
+    ],
+    "posterior": false,
+    "hold": true
+  },
+  "calf": {
+    "batch": "bodyweight",
+    "source": "kimorel-standing-calf-raise.glb",
+    "motion": "Kimorel standing-calf-raise retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 41,
+    "elevation": 16,
+    "primary": [
+      "calf"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": true,
+    "hold": false
+  },
+  "bridge": {
+    "batch": "bodyweight",
+    "source": "kimorel-glute-bridge.glb",
+    "motion": "Kimorel glute-bridge retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 72,
+    "elevation": 22,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01"
+    ],
+    "posterior": false,
+    "hold": false
+  },
+  "single-leg-bridge": {
+    "batch": "bodyweight",
+    "source": "kimorel-single-leg-glute-bridge.glb",
+    "motion": "Kimorel single-leg-glute-bridge retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 72,
+    "elevation": 22,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01"
+    ],
+    "posterior": false,
+    "hold": false
+  },
+  "quadruped-hip-extension": {
+    "batch": "bodyweight",
+    "source": "kimorel-quadruped-hip-extension.glb",
+    "motion": "Kimorel quadruped-hip-extension retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 41,
+    "elevation": 16,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01"
+    ],
+    "posterior": false,
+    "hold": false
+  },
+  "side-lying-abduction": {
+    "batch": "bodyweight",
+    "source": "kimorel-side-lying-hip-abduction.glb",
+    "motion": "Kimorel side-lying-hip-abduction retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 41,
+    "elevation": 16,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01"
+    ],
+    "posterior": false,
+    "hold": false
+  },
+  "body-inverted-row": {
+    "batch": "bodyweight",
+    "source": "kimorel-inverted-row.glb",
+    "motion": "Kimorel inverted-row retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 72,
+    "elevation": 22,
+    "primary": [
+      "spine_02",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": true,
+    "hold": false
+  },
+  "deadbug": {
+    "batch": "core",
+    "source": "kimorel-dead-bug.glb",
+    "motion": "Kimorel dead-bug retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 72,
+    "elevation": 22,
+    "primary": [
+      "spine_02",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "hold": false
+  },
+  "bird-dog": {
+    "batch": "core",
+    "source": "kimorel-bird-dog.glb",
+    "motion": "Kimorel bird-dog retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 72,
+    "elevation": 22,
+    "primary": [
+      "spine_02",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "hold": false
+  },
+  "heel-slide": {
+    "batch": "core",
+    "source": "kimorel-supine-heel-slide.glb",
+    "motion": "Kimorel supine-heel-slide retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 72,
+    "elevation": 22,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01"
+    ],
+    "posterior": false,
+    "hold": false
+  },
+  "fullplank": {
+    "batch": "core",
+    "source": "kimorel-forearm-plank.glb",
+    "motion": "Kimorel forearm-plank retargeted onto MPFB",
+    "reference": true,
+    "duration": 10000,
+    "camera": 72,
+    "elevation": 22,
+    "primary": [
+      "spine_02",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "hold": true
+  },
+  "full-side-plank": {
+    "batch": "core",
+    "source": "kimorel-side-plank.glb",
+    "motion": "Kimorel side-plank retargeted onto MPFB",
+    "reference": true,
+    "duration": 10000,
+    "camera": 72,
+    "elevation": 22,
+    "primary": [
+      "spine_02",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "hold": true
+  },
+  "reverse-crunch": {
+    "batch": "core",
+    "source": "kimorel-reverse-crunch.glb",
+    "motion": "Kimorel reverse-crunch retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 72,
+    "elevation": 22,
+    "primary": [
+      "spine_02",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "hold": false
+  },
+  "curl-up": {
+    "batch": "core",
+    "source": "kimorel-curl-up.glb",
+    "motion": "Kimorel curl-up retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 72,
+    "elevation": 22,
+    "primary": [
+      "spine_02",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "hold": false
+  },
+  "bandrow": {
+    "batch": "bands",
+    "source": "kimorel-band-row.glb",
+    "motion": "Kimorel band-row retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 41,
+    "elevation": 16,
+    "primary": [
+      "spine_02",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": true,
+    "hold": false
+  },
+  "band-chest-press": {
+    "batch": "bands",
+    "source": "kimorel-band-chest-press.glb",
+    "motion": "Kimorel band-chest-press retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 41,
+    "elevation": 16,
+    "primary": [
+      "upperarm",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "hold": false
+  },
+  "band-pull-apart": {
+    "batch": "bands",
+    "source": "kimorel-band-pull-apart.glb",
+    "motion": "Kimorel band-pull-apart retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 41,
+    "elevation": 16,
+    "primary": [
+      "spine_02",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": true,
+    "hold": false
+  },
+  "band-external-rotation": {
+    "batch": "bands",
+    "source": "kimorel-band-external-rotation.glb",
+    "motion": "Kimorel band-external-rotation retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 41,
+    "elevation": 16,
+    "primary": [
+      "upperarm",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "hold": false
+  },
+  "band-pallof": {
+    "batch": "bands",
+    "source": "kimorel-band-pallof-press.glb",
+    "motion": "Kimorel band-pallof-press retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 41,
+    "elevation": 16,
+    "primary": [
+      "upperarm",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "hold": false
+  },
+  "band-triceps": {
+    "batch": "bands",
+    "source": "kimorel-band-triceps-pushdown.glb",
+    "motion": "Kimorel band-triceps-pushdown retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 41,
+    "elevation": 16,
+    "primary": [
+      "upperarm",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "hold": false
+  },
+  "band-ankle-flexion": {
+    "batch": "bands",
+    "source": "kimorel-band-ankle-dorsiflexion.glb",
+    "motion": "Kimorel band-ankle-dorsiflexion retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 41,
+    "elevation": 16,
+    "primary": [
+      "calf"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "hold": false
+  },
+  "cat-cow": {
+    "batch": "mobility",
+    "source": "kimorel-cat-cow.glb",
+    "motion": "Kimorel cat-cow retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 72,
+    "elevation": 22,
+    "primary": [
+      "spine_02",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "hold": false
+  },
+  "open-book": {
+    "batch": "mobility",
+    "source": "kimorel-thoracic-open-book.glb",
+    "motion": "Kimorel thoracic-open-book retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 72,
+    "elevation": 22,
+    "primary": [
+      "spine_02",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": true,
+    "hold": false
+  },
+  "ankle-wall-rock": {
+    "batch": "mobility",
+    "source": "kimorel-ankle-dorsiflexion-rock.glb",
+    "motion": "Kimorel ankle-dorsiflexion-rock retargeted onto MPFB",
+    "reference": true,
+    "duration": 4000,
+    "camera": 72,
+    "elevation": 22,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01"
+    ],
+    "posterior": false,
+    "hold": false
+  },
+  "lying-leg-curl": {
+    "batch": "machines",
+    "legacy": true,
+    "duration": 3800,
+    "camera": -68,
+    "elevation": 16,
+    "model": "selectorized-prone-leg-curl",
+    "hold": false,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "upperarm",
+      "lowerarm",
+      "calf"
+    ],
+    "posterior": true,
+    "motion": "Existing FormFit pose landmarks rebaked with the skinned athlete and fitted Blender support geometry"
+  },
+  "seated-calf": {
+    "batch": "machines",
+    "legacy": true,
+    "duration": 3800,
+    "camera": -61,
+    "elevation": 16,
+    "model": "seated-calf-lever",
+    "hold": false,
+    "primary": [
+      "calf"
+    ],
+    "secondary": [
+      "upperarm",
+      "lowerarm",
+      "calf"
+    ],
+    "posterior": true,
+    "motion": "Existing FormFit pose landmarks rebaked with the skinned athlete and fitted Blender support geometry"
+  },
+  "wallpush": {
+    "batch": "bodyweight",
+    "legacy": true,
+    "duration": 3800,
+    "camera": -68,
+    "elevation": 16,
+    "model": "wall",
+    "hold": false,
+    "primary": [
+      "spine_03"
+    ],
+    "secondary": [
+      "upperarm",
+      "lowerarm",
+      "calf"
+    ],
+    "posterior": false,
+    "motion": "Existing FormFit pose landmarks rebaked with the skinned athlete and fitted Blender support geometry"
+  },
+  "chairsquat": {
+    "batch": "bodyweight",
+    "legacy": true,
+    "duration": 3800,
+    "camera": 62,
+    "elevation": 16,
+    "model": "chair",
+    "hold": false,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "upperarm",
+      "lowerarm",
+      "calf"
+    ],
+    "posterior": false,
+    "motion": "Existing FormFit pose landmarks rebaked with the skinned athlete and fitted Blender support geometry"
+  },
+  "inclinepush": {
+    "batch": "bodyweight",
+    "legacy": true,
+    "duration": 3800,
+    "camera": 65,
+    "elevation": 16,
+    "model": "raised-bench",
+    "hold": false,
+    "primary": [
+      "spine_03"
+    ],
+    "secondary": [
+      "upperarm",
+      "lowerarm",
+      "calf"
+    ],
+    "posterior": false,
+    "motion": "Existing FormFit pose landmarks rebaked with the skinned athlete and fitted Blender support geometry"
+  },
+  "kneepush": {
+    "batch": "bodyweight",
+    "legacy": true,
+    "duration": 3800,
+    "camera": 70,
+    "elevation": 16,
+    "model": "mat",
+    "hold": false,
+    "primary": [
+      "spine_03"
+    ],
+    "secondary": [
+      "upperarm",
+      "lowerarm",
+      "calf"
+    ],
+    "posterior": false,
+    "motion": "Existing FormFit pose landmarks rebaked with the skinned athlete and fitted Blender support geometry"
+  },
+  "close-incline-push": {
+    "batch": "bodyweight",
+    "legacy": true,
+    "duration": 3800,
+    "camera": 65,
+    "elevation": 16,
+    "model": "raised-bench",
+    "hold": false,
+    "primary": [
+      "spine_03"
+    ],
+    "secondary": [
+      "upperarm",
+      "lowerarm",
+      "calf"
+    ],
+    "posterior": false,
+    "motion": "Existing FormFit pose landmarks rebaked with the skinned athlete and fitted Blender support geometry"
+  },
+  "decline-push": {
+    "batch": "bodyweight",
+    "legacy": true,
+    "duration": 3800,
+    "camera": 67,
+    "elevation": 16,
+    "model": "raised-bench",
+    "hold": false,
+    "primary": [
+      "spine_03"
+    ],
+    "secondary": [
+      "upperarm",
+      "lowerarm",
+      "calf"
+    ],
+    "posterior": false,
+    "motion": "Existing FormFit pose landmarks rebaked with the skinned athlete and fitted Blender support geometry"
+  },
+  "wall-push-hold": {
+    "batch": "bodyweight",
+    "legacy": true,
+    "duration": 10000,
+    "camera": -68,
+    "elevation": 16,
+    "model": "wall",
+    "hold": true,
+    "primary": [
+      "spine_03"
+    ],
+    "secondary": [
+      "upperarm",
+      "lowerarm",
+      "calf"
+    ],
+    "posterior": false,
+    "motion": "Existing FormFit pose landmarks rebaked with the skinned athlete and fitted Blender support geometry"
+  },
+  "plank": {
+    "batch": "core",
+    "legacy": true,
+    "duration": 10000,
+    "camera": 73,
+    "elevation": 16,
+    "model": "mat",
+    "hold": true,
+    "primary": [
+      "spine_03"
+    ],
+    "secondary": [
+      "upperarm",
+      "lowerarm",
+      "calf"
+    ],
+    "posterior": false,
+    "motion": "Existing FormFit pose landmarks rebaked with the skinned athlete and fitted Blender support geometry"
+  },
+  "high-plank": {
+    "batch": "core",
+    "legacy": true,
+    "duration": 10000,
+    "camera": 75,
+    "elevation": 16,
+    "model": "mat",
+    "hold": true,
+    "primary": [
+      "spine_03"
+    ],
+    "secondary": [
+      "upperarm",
+      "lowerarm",
+      "calf"
+    ],
+    "posterior": false,
+    "motion": "Existing FormFit pose landmarks rebaked with the skinned athlete and fitted Blender support geometry"
+  },
+  "march": {
+    "batch": "cardio",
+    "legacy": true,
+    "duration": 1900,
+    "camera": 38,
+    "elevation": 16,
+    "model": "floor",
+    "hold": false,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "upperarm",
+      "lowerarm",
+      "calf"
+    ],
+    "posterior": false,
+    "motion": "Existing FormFit pose landmarks rebaked with the skinned athlete and fitted Blender support geometry"
+  },
+  "seated-march": {
+    "batch": "cardio",
+    "legacy": true,
+    "duration": 2450,
+    "camera": 53,
+    "elevation": 16,
+    "model": "chair",
+    "hold": false,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "upperarm",
+      "lowerarm",
+      "calf"
+    ],
+    "posterior": false,
+    "motion": "Existing FormFit pose landmarks rebaked with the skinned athlete and fitted Blender support geometry"
+  },
+  "standing-hip-hinge": {
+    "batch": "mobility",
+    "legacy": true,
+    "duration": 3800,
+    "camera": 77,
+    "elevation": 16,
+    "model": "floor",
+    "hold": false,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "upperarm",
+      "lowerarm",
+      "calf"
+    ],
+    "posterior": true,
+    "motion": "Existing FormFit pose landmarks rebaked with the skinned athlete and fitted Blender support geometry"
+  },
+  "goblet": {
+    "batch": "dumbbells",
+    "source": "kimorel-bodyweight-squat.glb",
+    "motion": "Kimorel bodyweight-squat retargeted with goblet changes",
+    "reference": true,
+    "duration": 4000,
+    "camera": 65,
+    "elevation": 18,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01",
+      "lowerarm"
+    ],
+    "posterior": false,
+    "variant": "goblet",
+    "equipment": [
+      "../external/kimorel-dumbbell.glb"
+    ]
+  },
+  "db-sumo-squat": {
+    "batch": "dumbbells",
+    "source": "kimorel-bodyweight-squat.glb",
+    "motion": "Kimorel bodyweight-squat retargeted with wide sumo changes",
+    "reference": true,
+    "duration": 4000,
+    "camera": 65,
+    "elevation": 18,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01",
+      "lowerarm"
+    ],
+    "posterior": false,
+    "variant": "wide-sumo",
+    "equipment": [
+      "../external/kimorel-dumbbell.glb"
+    ]
+  },
+  "db-heel-elevated-squat": {
+    "batch": "dumbbells",
+    "source": "kimorel-bodyweight-squat.glb",
+    "motion": "Kimorel bodyweight-squat retargeted with heel wedge changes",
+    "reference": true,
+    "duration": 4000,
+    "camera": 65,
+    "elevation": 18,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01",
+      "lowerarm"
+    ],
+    "posterior": false,
+    "variant": "heel-wedge",
+    "equipment": [
+      "../external/kimorel-dumbbell.glb"
+    ]
+  },
+  "db-split-squat": {
+    "batch": "dumbbells",
+    "source": "kimorel-split-squat.glb",
+    "motion": "Kimorel split-squat retargeted with hand weights changes",
+    "reference": true,
+    "duration": 4000,
+    "camera": 65,
+    "elevation": 18,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01",
+      "lowerarm"
+    ],
+    "posterior": false,
+    "variant": "hand-weights",
+    "equipment": [
+      "../external/kimorel-dumbbell.glb"
+    ]
+  },
+  "db-reverse-lunge": {
+    "batch": "dumbbells",
+    "source": "kimorel-reverse-lunge.glb",
+    "motion": "Kimorel reverse-lunge retargeted with hand weights changes",
+    "reference": true,
+    "duration": 4000,
+    "camera": 65,
+    "elevation": 18,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01",
+      "lowerarm"
+    ],
+    "posterior": false,
+    "variant": "hand-weights",
+    "equipment": [
+      "../external/kimorel-dumbbell.glb"
+    ]
+  },
+  "db-step-up": {
+    "batch": "dumbbells",
+    "source": "kimorel-step-up.glb",
+    "motion": "Kimorel step-up retargeted with hand weights changes",
+    "reference": true,
+    "duration": 4000,
+    "camera": 65,
+    "elevation": 18,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01",
+      "lowerarm"
+    ],
+    "posterior": false,
+    "variant": "hand-weights",
+    "equipment": [
+      "../external/kimorel-dumbbell.glb"
+    ]
+  },
+  "db-single-leg-rdl": {
+    "batch": "dumbbells",
+    "source": "kimorel-single-leg-romanian-deadlift.glb",
+    "motion": "Kimorel single-leg-romanian-deadlift retargeted with contralateral changes",
+    "reference": true,
+    "duration": 4000,
+    "camera": 65,
+    "elevation": 18,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01",
+      "lowerarm"
+    ],
+    "posterior": true,
+    "variant": "contralateral",
+    "equipment": [
+      "../external/kimorel-dumbbell.glb"
+    ]
+  },
+  "barbell-rdl": {
+    "batch": "barbells",
+    "source": "kimorel-dumbbell-romanian-deadlift.glb",
+    "motion": "Kimorel dumbbell-romanian-deadlift retargeted with bar hinge changes",
+    "reference": true,
+    "duration": 4000,
+    "camera": 65,
+    "elevation": 18,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01",
+      "lowerarm"
+    ],
+    "posterior": true,
+    "variant": "bar-hinge",
+    "equipment": [
+      "olympic-bar.glb"
+    ]
+  },
+  "barbell-box-squat": {
+    "batch": "barbells",
+    "source": "kimorel-barbell-back-squat.glb",
+    "motion": "Kimorel barbell-back-squat retargeted with box squat changes",
+    "reference": true,
+    "duration": 4000,
+    "camera": 65,
+    "elevation": 18,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01",
+      "lowerarm"
+    ],
+    "posterior": false,
+    "variant": "box-squat",
+    "equipment": [
+      "plyo-box.glb"
+    ]
+  },
+  "barbell-close-bench": {
+    "batch": "barbells",
+    "source": "kimorel-barbell-bench-press.glb",
+    "motion": "Kimorel barbell-bench-press retargeted with close bench changes",
+    "reference": true,
+    "duration": 4000,
+    "camera": 65,
+    "elevation": 18,
+    "primary": [
+      "upperarm",
+      "spine_03"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01",
+      "lowerarm"
+    ],
+    "posterior": false,
+    "variant": "close-bench"
+  },
+  "barbell-hip-thrust": {
+    "batch": "barbells",
+    "source": "kimorel-hip-thrust.glb",
+    "motion": "Kimorel hip-thrust retargeted with exercise-specific contact props",
+    "reference": true,
+    "duration": 4000,
+    "camera": 65,
+    "elevation": 18,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01",
+      "lowerarm"
+    ],
+    "posterior": true
+  },
+  "stepup": {
+    "batch": "bodyweight",
+    "source": "kimorel-step-up.glb",
+    "motion": "Kimorel step-up retargeted with exercise-specific contact props",
+    "reference": true,
+    "duration": 4000,
+    "camera": 65,
+    "elevation": 18,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01",
+      "lowerarm"
+    ],
+    "posterior": false
+  },
+  "split": {
+    "batch": "bodyweight",
+    "source": "kimorel-split-squat.glb",
+    "motion": "Kimorel split-squat retargeted with exercise-specific contact props",
+    "reference": true,
+    "duration": 4000,
+    "camera": 65,
+    "elevation": 18,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01",
+      "lowerarm"
+    ],
+    "posterior": false
+  },
+  "band-squat": {
+    "batch": "bands",
+    "source": "kimorel-bodyweight-squat.glb",
+    "motion": "Kimorel bodyweight-squat retargeted with squat band changes",
+    "reference": true,
+    "duration": 4000,
+    "camera": 65,
+    "elevation": 18,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01",
+      "lowerarm"
+    ],
+    "posterior": false,
+    "variant": "squat-band"
+  },
+  "band-good-morning": {
+    "batch": "bands",
+    "source": "kimorel-barbell-good-morning.glb",
+    "motion": "Kimorel barbell-good-morning retargeted with hinge band changes",
+    "reference": true,
+    "duration": 4000,
+    "camera": 65,
+    "elevation": 18,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01",
+      "lowerarm"
+    ],
+    "posterior": true,
+    "variant": "hinge-band"
+  },
+  "band-bridge": {
+    "batch": "bands",
+    "source": "kimorel-glute-bridge.glb",
+    "motion": "Kimorel glute-bridge retargeted with bridge band changes",
+    "reference": true,
+    "duration": 4000,
+    "camera": 65,
+    "elevation": 18,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01",
+      "lowerarm"
+    ],
+    "posterior": true,
+    "variant": "bridge-band"
+  },
+  "band-clamshell": {
+    "batch": "bands",
+    "source": "kimorel-side-lying-clamshell.glb",
+    "motion": "Kimorel side-lying-clamshell retargeted with clam band changes",
+    "reference": true,
+    "duration": 4000,
+    "camera": 65,
+    "elevation": 18,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01",
+      "lowerarm"
+    ],
+    "posterior": false,
+    "variant": "clam-band"
+  },
+  "band-overhead-press": {
+    "batch": "bands",
+    "source": "kimorel-dumbbell-shoulder-press.glb",
+    "motion": "Kimorel dumbbell-shoulder-press retargeted with press band changes",
+    "reference": true,
+    "duration": 4000,
+    "camera": 65,
+    "elevation": 18,
+    "primary": [
+      "upperarm",
+      "clavicle"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01",
+      "lowerarm"
+    ],
+    "posterior": false,
+    "variant": "press-band"
+  },
+  "seated-hip-switch": {
+    "batch": "mobility",
+    "source": "kimorel-ninety-ninety-hip-rotation.glb",
+    "motion": "Kimorel ninety-ninety-hip-rotation retargeted with exercise-specific contact props",
+    "reference": true,
+    "duration": 4000,
+    "camera": 65,
+    "elevation": 18,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01",
+      "lowerarm"
+    ],
+    "posterior": false
+  },
+  "wall-slide": {
+    "batch": "mobility",
+    "source": "kimorel-forearm-wall-slide.glb",
+    "motion": "Kimorel forearm-wall-slide retargeted with exercise-specific contact props",
+    "reference": true,
+    "duration": 4000,
+    "camera": 143,
+    "elevation": 18,
+    "primary": [
+      "upperarm",
+      "clavicle"
+    ],
+    "secondary": [
+      "calf",
+      "spine_01",
+      "lowerarm"
+    ],
+    "posterior": false
+  },
+  "bike": {
+    "batch": "cardio",
+    "cadence": true,
+    "source": "upright-bike.glb",
+    "duration": 1700,
+    "camera": 73,
+    "elevation": 18,
+    "primary": [
+      "thigh",
+      "calf"
+    ],
+    "secondary": [
+      "spine_01",
+      "upperarm"
+    ],
+    "motion": "FormFit cyclical motion with exercise-specific foot and grip targets"
+  },
+  "rower": {
+    "batch": "cardio",
+    "cadence": true,
+    "source": "air-rower.glb",
+    "duration": 3200,
+    "camera": 73,
+    "elevation": 18,
+    "primary": [
+      "thigh",
+      "calf"
+    ],
+    "secondary": [
+      "spine_01",
+      "upperarm"
+    ],
+    "motion": "FormFit cyclical motion with exercise-specific foot and grip targets"
+  },
+  "treadmill-walk": {
+    "batch": "cardio",
+    "cadence": true,
+    "source": "treadmill.glb",
+    "duration": 1700,
+    "camera": 73,
+    "elevation": 18,
+    "primary": [
+      "thigh",
+      "calf"
+    ],
+    "secondary": [
+      "spine_01",
+      "upperarm"
+    ],
+    "motion": "FormFit cyclical motion with exercise-specific foot and grip targets"
+  },
+  "incline-treadmill-walk": {
+    "batch": "cardio",
+    "cadence": true,
+    "source": "treadmill.glb",
+    "duration": 1800,
+    "camera": 73,
+    "elevation": 18,
+    "primary": [
+      "thigh",
+      "calf"
+    ],
+    "secondary": [
+      "spine_01",
+      "upperarm"
+    ],
+    "motion": "FormFit cyclical motion with exercise-specific foot and grip targets"
+  },
+  "walk": {
+    "batch": "cardio",
+    "cadence": true,
+    "source": null,
+    "duration": 1650,
+    "camera": 73,
+    "elevation": 18,
+    "primary": [
+      "thigh",
+      "calf"
+    ],
+    "secondary": [
+      "spine_01",
+      "upperarm"
+    ],
+    "motion": "FormFit cyclical motion with exercise-specific foot and grip targets"
+  },
+  "walk-jog": {
+    "batch": "cardio",
+    "cadence": true,
+    "source": null,
+    "duration": 4500,
+    "camera": 73,
+    "elevation": 18,
+    "primary": [
+      "thigh",
+      "calf"
+    ],
+    "secondary": [
+      "spine_01",
+      "upperarm"
+    ],
+    "motion": "FormFit cyclical motion with exercise-specific foot and grip targets"
+  },
+  "toe-raise": {
+    "batch": "bodyweight",
+    "deskAction": "toe-raise",
+    "source": "desk-break-exercises.glb",
+    "duration": 3600,
+    "camera": 67,
+    "elevation": 23,
+    "primary": [
+      "calf",
+      "thigh"
+    ],
+    "secondary": [
+      "upperarm",
+      "spine_01",
+      "pelvis"
+    ],
+    "posterior": false,
+    "motion": "Desk Break toe-raise retargeted onto MPFB"
+  },
+  "step-touch": {
+    "batch": "cardio",
+    "deskAction": "step-touch-clap",
+    "source": "desk-break-exercises.glb",
+    "duration": 3900,
+    "camera": 67,
+    "elevation": 23,
+    "primary": [
+      "calf",
+      "thigh"
+    ],
+    "secondary": [
+      "upperarm",
+      "spine_01",
+      "pelvis"
+    ],
+    "posterior": false,
+    "motion": "Desk Break step-touch-clap retargeted onto MPFB"
+  },
+  "supine-hamstring-stretch": {
+    "batch": "mobility",
+    "deskAction": "lying-hamstring-stretch",
+    "source": "desk-break-exercises.glb",
+    "duration": 9600,
+    "camera": 67,
+    "elevation": 23,
+    "primary": [
+      "thigh",
+      "spine_02",
+      "spine_03"
+    ],
+    "secondary": [
+      "upperarm",
+      "spine_01",
+      "pelvis"
+    ],
+    "posterior": true,
+    "motion": "Desk Break lying-hamstring-stretch retargeted onto MPFB"
+  },
+  "supine-figure-four": {
+    "batch": "mobility",
+    "deskAction": "figure-four-stretch",
+    "source": "desk-break-exercises.glb",
+    "duration": 6200,
+    "camera": 67,
+    "elevation": 23,
+    "primary": [
+      "thigh",
+      "spine_02",
+      "spine_03"
+    ],
+    "secondary": [
+      "upperarm",
+      "spine_01",
+      "pelvis"
+    ],
+    "posterior": false,
+    "motion": "Desk Break figure-four-stretch retargeted onto MPFB"
+  },
+  "quadruped-thread-needle": {
+    "batch": "mobility",
+    "deskAction": "thread-the-needle",
+    "source": "desk-break-exercises.glb",
+    "duration": 8600,
+    "camera": 67,
+    "elevation": 23,
+    "primary": [
+      "thigh",
+      "spine_02",
+      "spine_03"
+    ],
+    "secondary": [
+      "upperarm",
+      "spine_01",
+      "pelvis"
+    ],
+    "posterior": false,
+    "motion": "Desk Break thread-the-needle retargeted onto MPFB"
+  },
+  "dbrow": {
+    "batch": "dumbbells",
+    "legacy": true,
+    "duration": 4000,
+    "camera": 66,
+    "elevation": 18,
+    "hold": false,
+    "equipment": [
+      "flat-bench.glb",
+      "../external/kimorel-dumbbell.glb"
+    ],
+    "primary": [
+      "upperarm",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": true,
+    "motion": "Exercise-specific FormFit landmarks with fitted supports and loads"
+  },
+  "dbpress": {
+    "batch": "dumbbells",
+    "legacy": true,
+    "duration": 4000,
+    "camera": 66,
+    "elevation": 18,
+    "hold": false,
+    "equipment": [
+      "../external/kimorel-dumbbell.glb"
+    ],
+    "primary": [
+      "upperarm",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "motion": "Exercise-specific FormFit landmarks with fitted supports and loads"
+  },
+  "dbbench": {
+    "batch": "dumbbells",
+    "legacy": true,
+    "duration": 4000,
+    "camera": 66,
+    "elevation": 18,
+    "hold": false,
+    "equipment": [
+      "flat-bench.glb",
+      "../external/kimorel-dumbbell.glb"
+    ],
+    "primary": [
+      "upperarm",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "motion": "Exercise-specific FormFit landmarks with fitted supports and loads"
+  },
+  "db-incline-press": {
+    "batch": "dumbbells",
+    "legacy": true,
+    "duration": 4000,
+    "camera": 66,
+    "elevation": 18,
+    "hold": false,
+    "equipment": [
+      "incline-bench.glb",
+      "../external/kimorel-dumbbell.glb"
+    ],
+    "primary": [
+      "upperarm",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "motion": "Exercise-specific FormFit landmarks with fitted supports and loads"
+  },
+  "db-neutral-press": {
+    "batch": "dumbbells",
+    "legacy": true,
+    "duration": 4000,
+    "camera": 66,
+    "elevation": 18,
+    "hold": false,
+    "equipment": [
+      "flat-bench.glb",
+      "../external/kimorel-dumbbell.glb"
+    ],
+    "primary": [
+      "upperarm",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "motion": "Exercise-specific FormFit landmarks with fitted supports and loads"
+  },
+  "db-chest-supported-row": {
+    "batch": "dumbbells",
+    "legacy": true,
+    "duration": 4000,
+    "camera": 66,
+    "elevation": 18,
+    "hold": false,
+    "equipment": [
+      "incline-bench.glb",
+      "../external/kimorel-dumbbell.glb"
+    ],
+    "primary": [
+      "upperarm",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": true,
+    "motion": "Exercise-specific FormFit landmarks with fitted supports and loads"
+  },
+  "db-incline-curl": {
+    "batch": "dumbbells",
+    "legacy": true,
+    "duration": 4000,
+    "camera": 44,
+    "elevation": 18,
+    "hold": false,
+    "equipment": [
+      "incline-bench.glb",
+      "../external/kimorel-dumbbell.glb"
+    ],
+    "primary": [
+      "upperarm",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "motion": "Exercise-specific FormFit landmarks with fitted supports and loads"
+  },
+  "db-triceps-extension": {
+    "batch": "dumbbells",
+    "legacy": true,
+    "duration": 4000,
+    "camera": 44,
+    "elevation": 18,
+    "hold": false,
+    "equipment": [
+      "../external/kimorel-dumbbell.glb"
+    ],
+    "primary": [
+      "upperarm",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "motion": "Exercise-specific FormFit landmarks with fitted supports and loads"
+  },
+  "db-pullover": {
+    "batch": "dumbbells",
+    "legacy": true,
+    "duration": 4000,
+    "camera": 66,
+    "elevation": 18,
+    "hold": false,
+    "equipment": [
+      "../external/kimorel-dumbbell.glb",
+      "flat-bench.glb"
+    ],
+    "primary": [
+      "upperarm",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "motion": "Exercise-specific FormFit landmarks with fitted supports and loads"
+  },
+  "db-shrug": {
+    "batch": "dumbbells",
+    "legacy": true,
+    "duration": 4000,
+    "camera": 44,
+    "elevation": 18,
+    "hold": false,
+    "equipment": [
+      "../external/kimorel-dumbbell.glb"
+    ],
+    "primary": [
+      "upperarm",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "motion": "Exercise-specific FormFit landmarks with fitted supports and loads"
+  },
+  "db-suitcase-carry": {
+    "batch": "dumbbells",
+    "legacy": true,
+    "duration": 1800,
+    "camera": 44,
+    "elevation": 18,
+    "hold": false,
+    "equipment": [
+      "../external/kimorel-dumbbell.glb"
+    ],
+    "primary": [
+      "upperarm",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "motion": "Exercise-specific FormFit landmarks with fitted supports and loads"
+  },
+  "db-farmer-carry": {
+    "batch": "dumbbells",
+    "legacy": true,
+    "duration": 1800,
+    "camera": 44,
+    "elevation": 18,
+    "hold": false,
+    "equipment": [
+      "../external/kimorel-dumbbell.glb"
+    ],
+    "primary": [
+      "upperarm",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "motion": "Exercise-specific FormFit landmarks with fitted supports and loads"
+  },
+  "barbell-incline-bench": {
+    "batch": "barbells",
+    "legacy": true,
+    "duration": 4000,
+    "camera": 66,
+    "elevation": 18,
+    "hold": false,
+    "equipment": [
+      "incline-bench.glb",
+      "olympic-bar.glb"
+    ],
+    "primary": [
+      "upperarm",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "motion": "Exercise-specific FormFit landmarks with fitted supports and loads"
+  },
+  "barbell-floor-press": {
+    "batch": "barbells",
+    "legacy": true,
+    "duration": 4000,
+    "camera": 66,
+    "elevation": 18,
+    "hold": false,
+    "equipment": [
+      "olympic-bar.glb"
+    ],
+    "primary": [
+      "upperarm",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "motion": "Exercise-specific FormFit landmarks with fitted supports and loads"
+  },
+  "barbell-curl": {
+    "batch": "barbells",
+    "legacy": true,
+    "duration": 4000,
+    "camera": 44,
+    "elevation": 18,
+    "hold": false,
+    "equipment": [
+      "olympic-bar.glb"
+    ],
+    "primary": [
+      "upperarm",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "motion": "Exercise-specific FormFit landmarks with fitted supports and loads"
+  },
+  "barbell-reverse-curl": {
+    "batch": "barbells",
+    "legacy": true,
+    "duration": 4000,
+    "camera": 44,
+    "elevation": 18,
+    "hold": false,
+    "equipment": [
+      "olympic-bar.glb"
+    ],
+    "primary": [
+      "upperarm",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "motion": "Exercise-specific FormFit landmarks with fitted supports and loads"
+  },
+  "barbell-shrug": {
+    "batch": "barbells",
+    "legacy": true,
+    "duration": 4000,
+    "camera": 44,
+    "elevation": 18,
+    "hold": false,
+    "equipment": [
+      "olympic-bar.glb"
+    ],
+    "primary": [
+      "upperarm",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "motion": "Exercise-specific FormFit landmarks with fitted supports and loads"
+  },
+  "barbell-calf-raise": {
+    "batch": "barbells",
+    "legacy": true,
+    "duration": 4000,
+    "camera": 44,
+    "elevation": 18,
+    "hold": false,
+    "equipment": [
+      "olympic-bar.glb"
+    ],
+    "primary": [
+      "calf"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": true,
+    "motion": "Exercise-specific FormFit landmarks with fitted supports and loads"
+  },
+  "band-shrug": {
+    "batch": "bands",
+    "legacy": true,
+    "duration": 4000,
+    "camera": 44,
+    "elevation": 18,
+    "hold": false,
+    "equipment": [],
+    "primary": [
+      "upperarm",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "motion": "Exercise-specific FormFit landmarks with fitted supports and loads"
+  },
+  "bandcurl": {
+    "batch": "bands",
+    "legacy": true,
+    "duration": 4000,
+    "camera": 44,
+    "elevation": 18,
+    "hold": false,
+    "equipment": [],
+    "primary": [
+      "upperarm",
+      "spine_03"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "motion": "Exercise-specific FormFit landmarks with fitted supports and loads"
+  },
+  "sideplank": {
+    "batch": "core",
+    "legacy": true,
+    "duration": 10000,
+    "camera": 44,
+    "elevation": 18,
+    "hold": true,
+    "equipment": [],
+    "primary": [
+      "spine_01",
+      "spine_02"
+    ],
+    "secondary": [
+      "lowerarm",
+      "thigh"
+    ],
+    "posterior": false,
+    "motion": "Exercise-specific FormFit landmarks with fitted supports and loads"
+  },
+  "pullup": {
+    "batch": "machines",
+    "legacy": true,
+    "duration": 4200,
+    "camera": -63,
+    "elevation": 17,
+    "primary": [
+      "spine_03",
+      "upperarm"
+    ],
+    "secondary": [
+      "calf",
+      "lowerarm"
+    ],
+    "posterior": true,
+    "motion": "Original FormFit joint motion and fitted Blender machine geometry"
+  },
+  "assisted-dip": {
+    "batch": "machines",
+    "legacy": true,
+    "duration": 4200,
+    "camera": -63,
+    "elevation": 17,
+    "primary": [
+      "spine_03",
+      "upperarm"
+    ],
+    "secondary": [
+      "calf",
+      "lowerarm"
+    ],
+    "posterior": false,
+    "motion": "Original FormFit joint motion and fitted Blender machine geometry"
+  },
+  "hack-squat": {
+    "batch": "machines",
+    "legacy": true,
+    "duration": 4200,
+    "camera": -63,
+    "elevation": 17,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "lowerarm"
+    ],
+    "posterior": false,
+    "motion": "Original FormFit joint motion and fitted Blender machine geometry"
+  },
+  "belt-squat": {
+    "batch": "machines",
+    "legacy": true,
+    "duration": 4200,
+    "camera": -63,
+    "elevation": 17,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "lowerarm"
+    ],
+    "posterior": false,
+    "motion": "Original FormFit joint motion and fitted Blender machine geometry"
+  },
+  "standing-leg-curl": {
+    "batch": "machines",
+    "legacy": true,
+    "duration": 4200,
+    "camera": -63,
+    "elevation": 17,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "lowerarm"
+    ],
+    "posterior": true,
+    "motion": "Original FormFit joint motion and fitted Blender machine geometry"
+  },
+  "hip-abductor": {
+    "batch": "machines",
+    "legacy": true,
+    "duration": 4200,
+    "camera": -63,
+    "elevation": 17,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "lowerarm"
+    ],
+    "posterior": false,
+    "motion": "Original FormFit joint motion and fitted Blender machine geometry"
+  },
+  "hip-adductor": {
+    "batch": "machines",
+    "legacy": true,
+    "duration": 4200,
+    "camera": -63,
+    "elevation": 17,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "lowerarm"
+    ],
+    "posterior": false,
+    "motion": "Original FormFit joint motion and fitted Blender machine geometry"
+  },
+  "machine-hip-thrust": {
+    "batch": "machines",
+    "legacy": true,
+    "duration": 4200,
+    "camera": -63,
+    "elevation": 17,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "lowerarm"
+    ],
+    "posterior": true,
+    "motion": "Original FormFit joint motion and fitted Blender machine geometry"
+  },
+  "machine-standing-calf": {
+    "batch": "machines",
+    "legacy": true,
+    "duration": 4200,
+    "camera": -63,
+    "elevation": 17,
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "calf",
+      "lowerarm"
+    ],
+    "posterior": true,
+    "motion": "Original FormFit joint motion and fitted Blender machine geometry"
+  },
+  "machine-incline-press": {
+    "batch": "machines",
+    "legacy": true,
+    "duration": 4200,
+    "camera": -63,
+    "elevation": 17,
+    "primary": [
+      "spine_03",
+      "upperarm"
+    ],
+    "secondary": [
+      "calf",
+      "lowerarm"
+    ],
+    "posterior": false,
+    "motion": "Original FormFit joint motion and fitted Blender machine geometry"
+  },
+  "machine-high-row": {
+    "batch": "machines",
+    "legacy": true,
+    "duration": 4200,
+    "camera": -63,
+    "elevation": 17,
+    "primary": [
+      "spine_03",
+      "upperarm"
+    ],
+    "secondary": [
+      "calf",
+      "lowerarm"
+    ],
+    "posterior": true,
+    "motion": "Original FormFit joint motion and fitted Blender machine geometry"
+  },
+  "machine-preacher-curl": {
+    "batch": "machines",
+    "legacy": true,
+    "duration": 4200,
+    "camera": -63,
+    "elevation": 17,
+    "primary": [
+      "spine_03",
+      "upperarm"
+    ],
+    "secondary": [
+      "calf",
+      "lowerarm"
+    ],
+    "posterior": false,
+    "motion": "Original FormFit joint motion and fitted Blender machine geometry"
+  },
+  "machine-crunch": {
+    "batch": "machines",
+    "legacy": true,
+    "duration": 4200,
+    "camera": -63,
+    "elevation": 17,
+    "primary": [
+      "spine_03",
+      "upperarm"
+    ],
+    "secondary": [
+      "calf",
+      "lowerarm"
+    ],
+    "posterior": false,
+    "motion": "Original FormFit joint motion and fitted Blender machine geometry"
+  },
+  "machine-back-extension": {
+    "batch": "machines",
+    "legacy": true,
+    "duration": 4200,
+    "camera": -63,
+    "elevation": 17,
+    "primary": [
+      "spine_03",
+      "upperarm"
+    ],
+    "secondary": [
+      "calf",
+      "lowerarm"
+    ],
+    "posterior": true,
+    "motion": "Original FormFit joint motion and fitted Blender machine geometry"
+  },
+  "counter-sit-to-stand": {
+    "batch": "bodyweight",
+    "legacy": true,
+    "duration": 4200,
+    "camera": 64,
+    "elevation": 19,
+    "equipment": [],
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "lowerarm",
+      "spine_01",
+      "thigh"
+    ],
+    "posterior": false,
+    "motion": "Original exercise-specific FormFit joint timing with fitted supports"
+  },
+  "plank-shoulder-tap": {
+    "batch": "core",
+    "legacy": true,
+    "duration": 4200,
+    "camera": 64,
+    "elevation": 19,
+    "equipment": [],
+    "primary": [
+      "spine_02",
+      "upperarm"
+    ],
+    "secondary": [
+      "lowerarm",
+      "spine_01",
+      "thigh"
+    ],
+    "posterior": false,
+    "motion": "Original exercise-specific FormFit joint timing with fitted supports"
+  },
+  "prone-t": {
+    "batch": "bodyweight",
+    "legacy": true,
+    "duration": 4200,
+    "camera": 64,
+    "elevation": 19,
+    "equipment": [],
+    "primary": [
+      "spine_02",
+      "upperarm"
+    ],
+    "secondary": [
+      "lowerarm",
+      "spine_01",
+      "thigh"
+    ],
+    "posterior": true,
+    "motion": "Original exercise-specific FormFit joint timing with fitted supports"
+  },
+  "side-lying-adduction": {
+    "batch": "bodyweight",
+    "legacy": true,
+    "duration": 4200,
+    "camera": 64,
+    "elevation": 19,
+    "equipment": [],
+    "primary": [
+      "spine_02",
+      "upperarm"
+    ],
+    "secondary": [
+      "lowerarm",
+      "spine_01",
+      "thigh"
+    ],
+    "posterior": false,
+    "motion": "Original exercise-specific FormFit joint timing with fitted supports"
+  },
+  "single-leg-calf": {
+    "batch": "bodyweight",
+    "legacy": true,
+    "duration": 4200,
+    "camera": 64,
+    "elevation": 19,
+    "equipment": [],
+    "primary": [
+      "calf"
+    ],
+    "secondary": [
+      "lowerarm",
+      "spine_01",
+      "thigh"
+    ],
+    "posterior": true,
+    "motion": "Original exercise-specific FormFit joint timing with fitted supports"
+  },
+  "hip-flexor-rock": {
+    "batch": "mobility",
+    "legacy": true,
+    "duration": 4200,
+    "camera": 64,
+    "elevation": 19,
+    "equipment": [],
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "lowerarm",
+      "spine_01",
+      "thigh"
+    ],
+    "posterior": false,
+    "motion": "Original exercise-specific FormFit joint timing with fitted supports"
+  },
+  "adductor-rock": {
+    "batch": "mobility",
+    "legacy": true,
+    "duration": 4200,
+    "camera": 64,
+    "elevation": 19,
+    "equipment": [],
+    "primary": [
+      "thigh",
+      "pelvis"
+    ],
+    "secondary": [
+      "lowerarm",
+      "spine_01",
+      "thigh"
+    ],
+    "posterior": false,
+    "motion": "Original exercise-specific FormFit joint timing with fitted supports"
+  },
+  "scapular-wall-push": {
+    "batch": "mobility",
+    "legacy": true,
+    "duration": 4200,
+    "camera": 143,
+    "elevation": 19,
+    "equipment": [],
+    "primary": [
+      "spine_02",
+      "upperarm"
+    ],
+    "secondary": [
+      "lowerarm",
+      "spine_01",
+      "thigh"
+    ],
+    "posterior": false,
+    "motion": "Original exercise-specific FormFit joint timing with fitted supports"
+  },
+  "supported-calf-stretch": {
+    "batch": "mobility",
+    "legacy": true,
+    "duration": 4200,
+    "camera": 143,
+    "elevation": 19,
+    "equipment": [],
+    "primary": [
+      "calf"
+    ],
+    "secondary": [
+      "lowerarm",
+      "spine_01",
+      "thigh"
+    ],
+    "posterior": true,
+    "motion": "Original exercise-specific FormFit joint timing with fitted supports"
+  },
+  "thoracic-chair-extension": {
+    "batch": "mobility",
+    "legacy": true,
+    "duration": 4200,
+    "camera": 64,
+    "elevation": 19,
+    "equipment": [],
+    "primary": [
+      "spine_02",
+      "upperarm"
+    ],
+    "secondary": [
+      "lowerarm",
+      "spine_01",
+      "thigh"
+    ],
+    "posterior": false,
+    "motion": "Original exercise-specific FormFit joint timing with fitted supports"
+  },
+  "wrist-rock": {
+    "batch": "mobility",
+    "legacy": true,
+    "duration": 4200,
+    "camera": 64,
+    "elevation": 19,
+    "equipment": [],
+    "primary": [
+      "spine_02",
+      "upperarm"
+    ],
+    "secondary": [
+      "lowerarm",
+      "spine_01",
+      "thigh"
+    ],
+    "posterior": false,
+    "motion": "Original exercise-specific FormFit joint timing with fitted supports"
+  },
+  "stretch": {
+    "batch": "mobility",
+    "legacy": true,
+    "duration": 11500,
+    "camera": 143,
+    "elevation": 19,
+    "equipment": [],
+    "primary": [
+      "spine_02",
+      "upperarm"
+    ],
+    "secondary": [
+      "lowerarm",
+      "spine_01",
+      "thigh"
+    ],
+    "posterior": false,
+    "motion": "Original exercise-specific FormFit joint timing with fitted supports"
+  },
+  "barbell-sumo-deadlift": {
+    "batch": "barbells",
+    "legacy": true,
+    "duration": 4200,
+    "camera": 64,
+    "elevation": 19,
+    "equipment": [
+      "olympic-bar.glb"
+    ],
+    "primary": [
+      "spine_02",
+      "upperarm"
+    ],
+    "secondary": [
+      "lowerarm",
+      "spine_01",
+      "thigh"
+    ],
+    "posterior": false,
+    "motion": "Original exercise-specific FormFit joint timing with fitted supports"
+  },
+  "band-lat-pulldown": {
+    "batch": "bands",
+    "legacy": true,
+    "duration": 4200,
+    "camera": 64,
+    "elevation": 19,
+    "equipment": [],
+    "primary": [
+      "spine_02",
+      "upperarm"
+    ],
+    "secondary": [
+      "lowerarm",
+      "spine_01",
+      "thigh"
+    ],
+    "posterior": false,
+    "motion": "Original exercise-specific FormFit joint timing with fitted supports"
+  },
+  "band-seated-row": {
+    "batch": "bands",
+    "legacy": true,
+    "duration": 4200,
+    "camera": 64,
+    "elevation": 19,
+    "equipment": [],
+    "primary": [
+      "spine_02",
+      "upperarm"
+    ],
+    "secondary": [
+      "lowerarm",
+      "spine_01",
+      "thigh"
+    ],
+    "posterior": false,
+    "motion": "Original exercise-specific FormFit joint timing with fitted supports"
+  },
+  "band-lateral-walk": {
+    "batch": "bands",
+    "legacy": true,
+    "duration": 4200,
+    "camera": 64,
+    "elevation": 19,
+    "equipment": [],
+    "primary": [
+      "spine_02",
+      "upperarm"
+    ],
+    "secondary": [
+      "lowerarm",
+      "spine_01",
+      "thigh"
+    ],
+    "posterior": false,
+    "motion": "Original exercise-specific FormFit joint timing with fitted supports"
+  },
+  "db-hammer-curl": {
+    "batch": "dumbbells",
+    "legacy": true,
+    "duration": 4000,
+    "camera": 40,
+    "elevation": 18,
+    "primary": [
+      "upperarm"
+    ],
+    "secondary": [
+      "lowerarm"
+    ],
+    "motion": "Original neutral-grip elbow flexion retargeted onto the shared MPFB athlete",
+    "equipment": [
+      "../external/kimorel-dumbbell.glb"
+    ]
+  },
+  "reverse-pec-deck": {
+    "batch": "machines",
+    "legacy": true,
+    "duration": 4200,
+    "camera": 64,
+    "elevation": 22,
+    "primary": [
+      "spine_02",
+      "spine_03"
+    ],
+    "secondary": [
+      "upperarm"
+    ],
+    "posterior": true,
+    "motion": "Original chest-supported reverse fly around independent vertical machine pivots"
+  },
+  "elliptical": {
+    "batch": "cardio",
+    "legacy": true,
+    "duration": 1900,
+    "camera": 64,
+    "elevation": 19,
+    "primary": [
+      "thigh",
+      "calf"
+    ],
+    "secondary": [
+      "upperarm",
+      "spine_01"
+    ],
+    "motion": "Original FormFit machine and cyclical athlete motion coordinated at the pedals or steps"
+  },
+  "recumbent-bike": {
+    "batch": "cardio",
+    "legacy": true,
+    "duration": 1900,
+    "camera": 64,
+    "elevation": 19,
+    "primary": [
+      "thigh",
+      "calf"
+    ],
+    "secondary": [
+      "upperarm",
+      "spine_01"
+    ],
+    "motion": "Original FormFit machine and cyclical athlete motion coordinated at the pedals or steps"
+  },
+  "stairmill": {
+    "batch": "cardio",
+    "legacy": true,
+    "duration": 2600,
+    "camera": 64,
+    "elevation": 19,
+    "primary": [
+      "thigh",
+      "calf"
+    ],
+    "secondary": [
+      "upperarm",
+      "spine_01"
+    ],
+    "motion": "Original FormFit machine and cyclical athlete motion coordinated at the pedals or steps"
+  }
+}

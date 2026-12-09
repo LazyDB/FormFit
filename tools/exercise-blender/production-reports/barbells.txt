@@ -1,0 +1,305 @@
+ ArchWarn: ARCH_CACHE_LINE_SIZE != Arch_ObtainCacheLineSize()
+ Function: Arch_ValidateAssumptions
+     File: /Users/jonas/blender-dev-deps/build_darwin/deps_arm64/build/usd/src/external_usd/pxr/base/arch/assumptions.cpp
+     Line: 140
+/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/produce.py:43: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  item.use_nodes = True
+19:51:59 | INFO: Data are loaded, start creating Blender stuff
+19:51:59 | INFO: Blender create Mesh node neutral-human-skin
+19:51:59 | INFO: Blender create Mesh node barbell
+19:51:59 | INFO: glTF import finished in 0.06s
+/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/produce.py:43: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  item.use_nodes = True
+00:00.820  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_67048_796ca90a9b0c5a044253f857ec6fcacc.png.png"
+Info: Saved copy as "squat.blend"
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/lib/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/lib/libbf_intern_meshopt_bridge.dylib
+19:51:59 | INFO: Starting glTF 2.0 export
+19:51:59 | INFO: Extracting primitive: barbell.001
+19:51:59 | INFO: Primitives created: 1
+19:51:59 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:59 | INFO: Primitives created: 4
+19:51:59 | INFO: Finished glTF 2.0 export in 0.22890996932983398 s
+
+Baked squat 856
+19:51:59 | INFO: Data are loaded, start creating Blender stuff
+19:51:59 | INFO: Blender create Mesh node neutral-human-skin
+19:51:59 | INFO: Blender create Mesh node flat-bench
+19:51:59 | INFO: Blender create Mesh node barbell
+19:51:59 | INFO: glTF import finished in 0.04s
+00:01.239  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_67048_57c4204d1832c23405eeae80e92c45b1.png.png"
+Info: Saved copy as "bench.blend"
+19:51:59 | INFO: Starting glTF 2.0 export
+19:51:59 | INFO: Extracting primitive: barbell.002
+19:51:59 | INFO: Primitives created: 1
+19:51:59 | INFO: Extracting primitive: flat-bench.001
+19:51:59 | INFO: Primitives created: 1
+19:51:59 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:59 | INFO: Primitives created: 4
+19:51:59 | INFO: Finished glTF 2.0 export in 0.26973390579223633 s
+
+Baked bench 856
+19:51:59 | INFO: Data are loaded, start creating Blender stuff
+19:51:59 | INFO: Blender create Mesh node neutral-human-skin
+19:51:59 | INFO: Blender create Mesh node barbell
+19:51:59 | INFO: glTF import finished in 0.04s
+00:01.687  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_67048_8aaf1c4500ac01ab7bd84772a4070c26.png.png"
+Info: Saved copy as "deadlift.blend"
+19:52:00 | INFO: Starting glTF 2.0 export
+19:52:00 | INFO: Extracting primitive: barbell.001
+19:52:00 | INFO: Primitives created: 1
+19:52:00 | INFO: Extracting primitive: MPFB body, mobile topology
+19:52:00 | INFO: Primitives created: 4
+19:52:00 | INFO: Finished glTF 2.0 export in 0.2406148910522461 s
+
+Baked deadlift 856
+19:52:00 | INFO: Data are loaded, start creating Blender stuff
+19:52:00 | INFO: Blender create Mesh node neutral-human-skin
+19:52:00 | INFO: Blender create Mesh node barbell
+19:52:00 | INFO: glTF import finished in 0.04s
+00:02.106  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_67048_a24664977f45eb3f8245c0946209976f.png.png"
+Info: Saved copy as "barbell-front-squat.blend"
+19:52:00 | INFO: Starting glTF 2.0 export
+19:52:00 | INFO: Extracting primitive: barbell.002
+19:52:00 | INFO: Primitives created: 1
+19:52:00 | INFO: Extracting primitive: MPFB body, mobile topology
+19:52:00 | INFO: Primitives created: 4
+19:52:00 | INFO: Finished glTF 2.0 export in 0.2352151870727539 s
+
+Baked barbell-front-squat 856
+19:52:00 | INFO: Data are loaded, start creating Blender stuff
+19:52:00 | INFO: Blender create Mesh node neutral-human-skin
+19:52:00 | INFO: Blender create Mesh node barbell
+19:52:00 | INFO: glTF import finished in 0.04s
+00:02.534  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_67048_5f9ce1be35235ada8f8aca0b8ac09c62.png.png"
+Info: Saved copy as "barbell-good-morning.blend"
+19:52:00 | INFO: Starting glTF 2.0 export
+19:52:00 | INFO: Extracting primitive: barbell.001
+19:52:00 | INFO: Primitives created: 1
+19:52:00 | INFO: Extracting primitive: MPFB body, mobile topology
+19:52:00 | INFO: Primitives created: 4
+19:52:01 | INFO: Finished glTF 2.0 export in 0.24556422233581543 s
+
+Baked barbell-good-morning 856
+19:52:01 | INFO: Data are loaded, start creating Blender stuff
+19:52:01 | INFO: Blender create Mesh node neutral-human-skin
+19:52:01 | INFO: Blender create Mesh node barbell
+19:52:01 | INFO: glTF import finished in 0.04s
+00:02.956  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_67048_8faa117d0d9bf375c9adda291c0cdc8b.png.png"
+Info: Saved copy as "barbell-overhead-press.blend"
+19:52:01 | INFO: Starting glTF 2.0 export
+19:52:01 | INFO: Extracting primitive: barbell.002
+19:52:01 | INFO: Primitives created: 1
+19:52:01 | INFO: Extracting primitive: MPFB body, mobile topology
+19:52:01 | INFO: Primitives created: 4
+19:52:01 | INFO: Finished glTF 2.0 export in 0.23553109169006348 s
+
+Baked barbell-overhead-press 856
+19:52:01 | INFO: Data are loaded, start creating Blender stuff
+19:52:01 | INFO: Blender create Mesh node neutral-human-skin
+19:52:01 | INFO: Blender create Mesh node barbell
+19:52:01 | INFO: glTF import finished in 0.04s
+00:03.372  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_67048_6c4a7c5415a8d731c95137e04b5942d6.png.png"
+Info: Saved copy as "barbell-bent-row.blend"
+19:52:01 | INFO: Starting glTF 2.0 export
+19:52:01 | INFO: Extracting primitive: barbell.001
+19:52:01 | INFO: Primitives created: 1
+19:52:01 | INFO: Extracting primitive: MPFB body, mobile topology
+19:52:01 | INFO: Primitives created: 4
+19:52:02 | INFO: Finished glTF 2.0 export in 0.2709031105041504 s
+
+Baked barbell-bent-row 856
+19:52:02 | INFO: Data are loaded, start creating Blender stuff
+19:52:02 | INFO: Blender create Mesh node dumbbell
+19:52:02 | INFO: Blender create Mesh node neutral-human-skin
+19:52:02 | INFO: glTF import finished in 0.05s
+19:52:02 | INFO: Data are loaded, start creating Blender stuff
+19:52:02 | INFO: Blender create Mesh node barbell-loaded_0
+19:52:02 | INFO: Blender create Mesh node barbell-loaded_1
+19:52:02 | INFO: Blender create Mesh node barbell-loaded_2
+19:52:02 | INFO: glTF import finished in 0.01s
+00:03.889  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_67048_fd941ace4df8c8745fed9a551d746e4b.png.png"
+Info: Saved copy as "barbell-rdl.blend"
+19:52:02 | INFO: Starting glTF 2.0 export
+19:52:02 | INFO: Extracting primitive: MPFB body, mobile topology
+19:52:02 | INFO: Primitives created: 4
+19:52:02 | INFO: Extracting primitive: Olympic bar
+19:52:02 | INFO: Primitives created: 3
+19:52:02 | INFO: Finished glTF 2.0 export in 0.23983407020568848 s
+
+Baked barbell-rdl 856
+19:52:02 | INFO: Data are loaded, start creating Blender stuff
+19:52:02 | INFO: Blender create Mesh node neutral-human-skin
+19:52:02 | INFO: Blender create Mesh node barbell
+19:52:02 | INFO: glTF import finished in 0.05s
+19:52:02 | INFO: Data are loaded, start creating Blender stuff
+19:52:02 | INFO: Blender create Mesh node plyo-box_0
+19:52:02 | INFO: Blender create Mesh node plyo-box_1
+19:52:02 | INFO: Blender create Mesh node plyo-box_2
+19:52:02 | INFO: glTF import finished in 0.01s
+00:04.346  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_67048_da18faf7cfd3fbac5e3b4d138e8121c2.png.png"
+Info: Saved copy as "barbell-box-squat.blend"
+19:52:02 | INFO: Starting glTF 2.0 export
+19:52:02 | INFO: Extracting primitive: barbell.001
+19:52:02 | INFO: Primitives created: 1
+19:52:02 | INFO: Extracting primitive: MPFB body, mobile topology
+19:52:02 | INFO: Primitives created: 4
+19:52:02 | INFO: Extracting primitive: Squat box
+19:52:02 | INFO: Primitives created: 2
+19:52:03 | INFO: Finished glTF 2.0 export in 0.2567119598388672 s
+
+Baked barbell-box-squat 856
+19:52:03 | INFO: Data are loaded, start creating Blender stuff
+19:52:03 | INFO: Blender create Mesh node neutral-human-skin
+19:52:03 | INFO: Blender create Mesh node flat-bench
+19:52:03 | INFO: Blender create Mesh node barbell
+19:52:03 | INFO: glTF import finished in 0.05s
+00:04.787  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_67048_3a476703db94269531089a4c12663bb5.png.png"
+Info: Saved copy as "barbell-close-bench.blend"
+19:52:03 | INFO: Starting glTF 2.0 export
+19:52:03 | INFO: Extracting primitive: barbell.002
+19:52:03 | INFO: Primitives created: 1
+19:52:03 | INFO: Extracting primitive: flat-bench.001
+19:52:03 | INFO: Primitives created: 1
+19:52:03 | INFO: Extracting primitive: MPFB body, mobile topology
+19:52:03 | INFO: Primitives created: 4
+19:52:03 | INFO: Finished glTF 2.0 export in 0.24871397018432617 s
+
+Baked barbell-close-bench 856
+19:52:03 | INFO: Data are loaded, start creating Blender stuff
+19:52:03 | INFO: Blender create Mesh node neutral-human-skin
+19:52:03 | INFO: Blender create Mesh node bench
+19:52:03 | INFO: Blender create Mesh node barbell
+19:52:03 | INFO: Blender create Mesh node barbell-pad
+19:52:03 | INFO: glTF import finished in 0.05s
+00:05.222  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_67048_93af83d87bb90421b999bac162cc0225.png.png"
+Info: Saved copy as "barbell-hip-thrust.blend"
+19:52:03 | INFO: Starting glTF 2.0 export
+19:52:03 | INFO: Extracting primitive: barbell.001
+19:52:03 | INFO: Primitives created: 1
+19:52:03 | INFO: Extracting primitive: barbell-pad.001
+19:52:03 | INFO: Primitives created: 1
+19:52:03 | INFO: Extracting primitive: bench.001
+19:52:03 | INFO: Primitives created: 1
+19:52:03 | INFO: Extracting primitive: MPFB body, mobile topology
+19:52:03 | INFO: Primitives created: 4
+19:52:03 | INFO: Finished glTF 2.0 export in 0.2480311393737793 s
+
+Baked barbell-hip-thrust 856
+19:52:03 | INFO: Data are loaded, start creating Blender stuff
+19:52:03 | INFO: Blender create Mesh node adjustable-bench-incline_0
+19:52:03 | INFO: Blender create Mesh node adjustable-bench-incline_1
+19:52:03 | INFO: Blender create Mesh node adjustable-bench-incline_2
+19:52:03 | INFO: Blender create Mesh node adjustable-bench-incline_3
+19:52:03 | INFO: Blender create Mesh node adjustable-bench-incline_4
+19:52:03 | INFO: glTF import finished in 0.01s
+19:52:03 | INFO: Data are loaded, start creating Blender stuff
+19:52:03 | INFO: Blender create Mesh node barbell-loaded_0
+19:52:03 | INFO: Blender create Mesh node barbell-loaded_1
+19:52:03 | INFO: Blender create Mesh node barbell-loaded_2
+19:52:03 | INFO: glTF import finished in 0.01s
+00:05.673  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_67048_5be03a0b527549088a40a35ccbac0d90.png.png"
+Info: Saved copy as "barbell-incline-bench.blend"
+19:52:04 | INFO: Starting glTF 2.0 export
+19:52:04 | INFO: Extracting primitive: MPFB body, mobile topology
+19:52:04 | INFO: Primitives created: 4
+19:52:04 | INFO: Extracting primitive: incline-bench.glb
+19:52:04 | INFO: Primitives created: 4
+19:52:04 | INFO: Extracting primitive: olympic-bar.glb
+19:52:04 | INFO: Primitives created: 3
+19:52:04 | INFO: Finished glTF 2.0 export in 0.26307106018066406 s
+
+Baked barbell-incline-bench 856
+19:52:04 | INFO: Data are loaded, start creating Blender stuff
+19:52:04 | INFO: Blender create Mesh node barbell-loaded_0
+19:52:04 | INFO: Blender create Mesh node barbell-loaded_1
+19:52:04 | INFO: Blender create Mesh node barbell-loaded_2
+19:52:04 | INFO: glTF import finished in 0.02s
+00:06.104  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_67048_5bbd74c60cb1c89a0e921f72dbcd53a3.png.png"
+Info: Saved copy as "barbell-floor-press.blend"
+19:52:04 | INFO: Starting glTF 2.0 export
+19:52:04 | INFO: Extracting primitive: MPFB body, mobile topology
+19:52:04 | INFO: Primitives created: 4
+19:52:04 | INFO: Extracting primitive: olympic-bar.glb.001
+19:52:04 | INFO: Primitives created: 3
+19:52:04 | INFO: Finished glTF 2.0 export in 0.25392723083496094 s
+
+Baked barbell-floor-press 856
+19:52:04 | INFO: Data are loaded, start creating Blender stuff
+19:52:04 | INFO: Blender create Mesh node barbell-loaded_0
+19:52:04 | INFO: Blender create Mesh node barbell-loaded_1
+19:52:04 | INFO: Blender create Mesh node barbell-loaded_2
+19:52:04 | INFO: glTF import finished in 0.01s
+00:06.525  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_67048_baa1a3f1bcdb093d43d6ef1c07015aa0.png.png"
+Info: Saved copy as "barbell-curl.blend"
+19:52:04 | INFO: Starting glTF 2.0 export
+19:52:04 | INFO: Extracting primitive: MPFB body, mobile topology
+19:52:04 | INFO: Primitives created: 4
+19:52:04 | INFO: Extracting primitive: olympic-bar.glb
+19:52:04 | INFO: Primitives created: 3
+19:52:05 | INFO: Finished glTF 2.0 export in 0.2485370635986328 s
+
+Baked barbell-curl 856
+19:52:05 | INFO: Data are loaded, start creating Blender stuff
+19:52:05 | INFO: Blender create Mesh node barbell-loaded_0
+19:52:05 | INFO: Blender create Mesh node barbell-loaded_1
+19:52:05 | INFO: Blender create Mesh node barbell-loaded_2
+19:52:05 | INFO: glTF import finished in 0.01s
+00:06.963  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_67048_d9ec86d4dd959be65fb248210079d967.png.png"
+Info: Saved copy as "barbell-reverse-curl.blend"
+19:52:05 | INFO: Starting glTF 2.0 export
+19:52:05 | INFO: Extracting primitive: MPFB body, mobile topology
+19:52:05 | INFO: Primitives created: 4
+19:52:05 | INFO: Extracting primitive: olympic-bar.glb.001
+19:52:05 | INFO: Primitives created: 3
+19:52:05 | INFO: Finished glTF 2.0 export in 0.3252387046813965 s
+
+Baked barbell-reverse-curl 856
+19:52:05 | INFO: Data are loaded, start creating Blender stuff
+19:52:05 | INFO: Blender create Mesh node barbell-loaded_0
+19:52:05 | INFO: Blender create Mesh node barbell-loaded_1
+19:52:05 | INFO: Blender create Mesh node barbell-loaded_2
+19:52:05 | INFO: glTF import finished in 0.02s
+00:07.492  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_67048_c6a7764a4a397c2c1f5de5027d64c006.png.png"
+Info: Saved copy as "barbell-shrug.blend"
+19:52:05 | INFO: Starting glTF 2.0 export
+19:52:05 | INFO: Extracting primitive: MPFB body, mobile topology
+19:52:05 | INFO: Primitives created: 4
+19:52:05 | INFO: Extracting primitive: olympic-bar.glb
+19:52:05 | INFO: Primitives created: 3
+19:52:06 | INFO: Finished glTF 2.0 export in 0.35102272033691406 s
+
+Baked barbell-shrug 856
+19:52:06 | INFO: Data are loaded, start creating Blender stuff
+19:52:06 | INFO: Blender create Mesh node barbell-loaded_0
+19:52:06 | INFO: Blender create Mesh node barbell-loaded_1
+19:52:06 | INFO: Blender create Mesh node barbell-loaded_2
+19:52:06 | INFO: glTF import finished in 0.02s
+00:08.057  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_67048_962563bd47758acd78fa9320dc1d71ec.png.png"
+Info: Saved copy as "barbell-calf-raise.blend"
+19:52:06 | INFO: Starting glTF 2.0 export
+19:52:06 | INFO: Extracting primitive: MPFB body, mobile topology
+19:52:06 | INFO: Primitives created: 4
+19:52:06 | INFO: Extracting primitive: olympic-bar.glb.001
+19:52:06 | INFO: Primitives created: 3
+19:52:06 | INFO: Finished glTF 2.0 export in 0.28485894203186035 s
+
+Baked barbell-calf-raise 856
+19:52:06 | INFO: Data are loaded, start creating Blender stuff
+19:52:06 | INFO: Blender create Mesh node barbell-loaded_0
+19:52:06 | INFO: Blender create Mesh node barbell-loaded_1
+19:52:06 | INFO: Blender create Mesh node barbell-loaded_2
+19:52:06 | INFO: glTF import finished in 0.02s
+00:08.540  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_67048_14930bc6c111f410c64faab36c3aad4d.png.png"
+Info: Saved copy as "barbell-sumo-deadlift.blend"
+19:52:06 | INFO: Starting glTF 2.0 export
+19:52:06 | INFO: Extracting primitive: MPFB body, mobile topology
+19:52:06 | INFO: Primitives created: 4
+19:52:06 | INFO: Extracting primitive: olympic-bar.glb
+19:52:06 | INFO: Primitives created: 3
+19:52:07 | INFO: Finished glTF 2.0 export in 0.27906203269958496 s
+
+Baked barbell-sumo-deadlift 856
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit

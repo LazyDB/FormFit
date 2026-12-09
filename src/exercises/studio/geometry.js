@@ -37,16 +37,22 @@ function bend(a, b, upper, lower, direction) {
 }
 const materials = {
   skin: [180,195,201], top: [99,124,126], shorts: [66,80,86], shoes: [206,214,217],
-  upholstery: [46,54,65], moving: [216,151,96], cable: [160,178,189],
+  mat: [44,56,64], upholstery: [46,54,65], moving: [216,151,96], cable: [160,178,189],
+  blenderSkin: [188,157,137], blenderTop: [65,105,107], blenderTights: [51,67,74], blenderShoes: [171,192,192],
+  blenderFrame: [91,113,127], blenderMetal: [161,184,194], blenderRubber: [57,69,80],
+  blenderPad: [76,93,109], blenderAccent: [216,114,68],
+  blenderPrimary: [198,246,92], blenderSecondary: [134,215,229],
   primary: [198,246,92], secondary: [134,215,229], equipment: [89,106,115], plate: [58,75,86], floor: [47,60,65],
 };
-function render(pose, { yaw = 35, zoom = 1, detail = 6, overlay = false, framing = 1 } = {}) {
+function render(pose, { yaw = 35, zoom = 1, detail = 6, overlay = false, framing = 1, target = [0,.93,0], elevation = 11.36, skinned = null, equipment = null, staticProjection = null } = {}) {
   const faces = [];
-  box(faces,[0,-.055,0],[2.4,.09,2.4],'floor');
+  if (!staticProjection) box(faces,[0,-.055,0],[2.4,.09,2.4],'floor');
   const draw = (a,b,r,t,material) => limb(faces,a,b,r,t,material,detail);
-  const improved = pose.rig === 'machine';
+  const improved = pose?.rig === 'machine';
   const highlight = (region, fallback) => overlay && pose.primary === region ? 'primary' :
     overlay && pose.secondary === region ? 'secondary' : fallback;
+  if (skinned) faces.push(...skinned);
+  else {
   draw(pose.hip,pose.chest,.174,.234,improved && pose.primary === 'back' ? 'top' : highlight('chest','top'));
   draw(pose.hip,add(pose.hip,[0,-.11,0]),.178,.173,'shorts');
   draw(pose.chest,pose.neck,.12,.073,'top');
@@ -61,9 +67,9 @@ function render(pose, { yaw = 35, zoom = 1, detail = 6, overlay = false, framing
   } else box(faces,add(pose.head,[0,.004,.084]),[.075,.065,.033],'skin');
   for (const side of [-1,1]) {
     const { shoulder, elbow, wrist, hip, knee, ankle, toe, weight, hand } = pose.side(side);
-    draw(shoulder,elbow,.071,.053,improved ? highlight(pose.primary === 'triceps' ? 'triceps' : 'arms','skin') : overlay && ['arms','shoulders'].includes(pose.primary) ? 'primary' : overlay && pose.primary==='chest' ? 'secondary':'skin');
+    draw(shoulder,elbow,.071,.053,improved ? highlight(['triceps','shoulders'].includes(pose.primary) ? pose.primary : 'arms','skin') : overlay && ['arms','shoulders'].includes(pose.primary) ? 'primary' : overlay && pose.primary==='chest' ? 'secondary':'skin');
     draw(elbow,wrist,.055,.032,'skin');
-    draw(hip,knee,.092,.062,overlay && pose.primary==='legs' ? 'primary':'shorts');
+    draw(hip,knee,.092,.062,overlay && ['legs','hamstrings','glutes'].includes(pose.primary) ? 'primary' : overlay && pose.secondary==='legs' ? 'secondary':'shorts');
     draw(knee,ankle,.065,.038,overlay && pose.primary==='calves' ? 'primary' : 'skin');
     draw(ankle,toe,.052,.045,'shoes');
     if (improved) {
@@ -80,23 +86,49 @@ function render(pose, { yaw = 35, zoom = 1, detail = 6, overlay = false, framing
       }
     }
   }
-  for (const item of pose.equipment || []) {
+  }
+  if (skinned && !equipment) for (const sign of [-1,1]) {
+    const { wrist,weight }=pose.side(sign);
+    if (!weight) continue;
+    const axis=weight.axis;
+    draw(add(wrist,scale(axis,-.12)),add(wrist,scale(axis,.12)),.021,.021,'equipment');
+    for(const side of [-1,1]) draw(add(wrist,scale(axis,side*.075)),add(wrist,scale(axis,side*.12)),.064,.055,'plate');
+  }
+  if (equipment) faces.push(...equipment);
+  for (const item of equipment ? [] : pose.equipment || []) {
     if (item.from) draw(item.from,item.to,item.radius,item.radius,item.material);
     else box(faces,item.center,item.size,item.material || 'equipment',item.pitch);
   }
   const angle=yaw*Math.PI/180, sin=Math.sin(angle), cos=Math.cos(angle);
-  const camera = [sin*.98,.197,cos*.98];
+  const tilt=elevation*Math.PI/180;
+  const camera = [sin*Math.cos(tilt),Math.sin(tilt),cos*Math.cos(tilt)];
   const right = [cos,0,-sin], up = cross(camera,right), light = unit([-2,4,3]);
-  const center = [0,.93,0], factor=112*zoom*framing;
-  return faces.map(({vertices,material})=>{
+  const center = target, factor=112*zoom*framing;
+  const projected = faces.flatMap(({vertices,material})=>{
     const coordinates=vertices.map(point=>sub(point,center));
     const normal=unit(cross(sub(vertices[1],vertices[0]),sub(vertices[2],vertices[0])));
-    const strength=improved ? .56+.36*Math.max(0,dot(normal,light))+.08*Math.max(0,-dot(normal,camera)) : .65+.35*Math.max(0,dot(normal,light));
+    if (material.startsWith('blender') && dot(normal,camera)<=0) return [];
+    const strength=skinned ? (.59+.34*Math.max(0,dot(normal,light))) : improved ? .56+.36*Math.max(0,dot(normal,light))+.08*Math.max(0,-dot(normal,camera)) : .65+.35*Math.max(0,dot(normal,light));
     return {
-      depth: coordinates.reduce((sum,point)=>sum+dot(point,camera),0)/coordinates.length,
+      depth: (material==='floor' ? -100 : material==='mat' ? -99 : 0)+coordinates.reduce((sum,point)=>sum+dot(point,camera),0)/coordinates.length,
       points: coordinates.map(point=>`${(160+dot(point,right)*factor).toFixed(1)},${(128-dot(point,up)*factor).toFixed(1)}`).join(' '),
-      fill: `rgb(${materials[material].map(value=>Math.round(value*strength)).join(',')})`,
+      fill: `rgb(${materials[material].map(value=>Math.round(value*(skinned?Math.round(strength*12)/12:strength))).join(',')})`,
     };
-  }).sort((a,b)=>a.depth-b.depth);
+  });
+  return (staticProjection ? projected.concat(staticProjection) : projected).sort((a,b)=>a.depth-b.depth);
 }
-module.exports = { add, scale, bend, render };
+function frameModel(model) {
+  const samples = [0,.25,.5,.75,1].map(value=>model.pose(value));
+  const points = samples.flatMap(pose => {
+    const skeleton = [pose.hip,pose.chest,pose.neck,add(pose.head,[0,.16,0])];
+    return [...skeleton,...[-1,1].flatMap(sign => {
+      const side = pose.side(sign);
+      return [side.elbow,side.wrist,side.knee,side.ankle,side.toe];
+    }),...(pose.equipment || []).flatMap(item=>item.from ? [item.from,item.to] :
+      [-1,1].flatMap(x=>[-1,1].flatMap(y=>[-1,1].map(z=>add(item.center,item.size.map((n,i)=>n*[x,y,z][i]/2))))))];
+  });
+  const target = [0,1,2].map(axis => (Math.max(...points.map(p=>p[axis]))+Math.min(...points.map(p=>p[axis])))/2);
+  const radius = Math.max(...points.map(point=>Math.hypot(...sub(point,target))));
+  return { target, framing: Math.min(1.21, 1.00/(radius+.10)) };
+}
+module.exports = { add, scale, bend, render, frameModel };

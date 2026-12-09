@@ -1,0 +1,36 @@
+ ArchWarn: ARCH_CACHE_LINE_SIZE != Arch_ObtainCacheLineSize()
+ Function: Arch_ValidateAssumptions
+     File: /Users/jonas/blender-dev-deps/build_darwin/deps_arm64/build/usd/src/external_usd/pxr/base/arch/assumptions.cpp
+     Line: 140
+00:00.315  blend            | Read blend: "/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/checkpoint-scenes/pushup.blend"
+/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/render-checkpoint.py:30: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  scene.world.use_nodes = True
+/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/render-checkpoint.py:38: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  material.use_nodes = True
+00:01.806  render           | Saved: '/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/checkpoint-reports/blender-previews/pushup-setup.png'
+Rendered pushup setup
+00:03.298  render           | Saved: '/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/checkpoint-reports/blender-previews/pushup-peak.png'
+Rendered pushup peak
+00:03.299  blend            | Read blend: "/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/checkpoint-scenes/curl.blend"
+00:04.585  render           | Saved: '/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/checkpoint-reports/blender-previews/curl-setup.png'
+Rendered curl setup
+00:05.750  render           | Saved: '/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/checkpoint-reports/blender-previews/curl-peak.png'
+Rendered curl peak
+00:05.751  blend            | Read blend: "/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/checkpoint-scenes/chestpress.blend"
+00:07.071  render           | Saved: '/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/checkpoint-reports/blender-previews/chestpress-setup.png'
+Rendered chestpress setup
+00:08.405  render           | Saved: '/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/checkpoint-reports/blender-previews/chestpress-peak.png'
+Rendered chestpress peak
+00:08.406  blend            | Read blend: "/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/checkpoint-scenes/pulldown.blend"
+00:09.636  render           | Saved: '/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/checkpoint-reports/blender-previews/pulldown-setup.png'
+Rendered pulldown setup
+00:10.875  render           | Saved: '/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/checkpoint-reports/blender-previews/pulldown-peak.png'
+Rendered pulldown peak
+00:10.876  blend            | Read blend: "/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/checkpoint-scenes/legpress.blend"
+00:12.115  render           | Saved: '/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/checkpoint-reports/blender-previews/legpress-setup.png'
+Rendered legpress setup
+00:13.377  render           | Saved: '/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/checkpoint-reports/blender-previews/legpress-peak.png'
+Rendered legpress peak
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit

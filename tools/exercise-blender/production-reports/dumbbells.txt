@@ -1,0 +1,514 @@
+ ArchWarn: ARCH_CACHE_LINE_SIZE != Arch_ObtainCacheLineSize()
+ Function: Arch_ValidateAssumptions
+     File: /Users/jonas/blender-dev-deps/build_darwin/deps_arm64/build/usd/src/external_usd/pxr/base/arch/assumptions.cpp
+     Line: 140
+/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/produce.py:43: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  item.use_nodes = True
+19:51:45 | INFO: Data are loaded, start creating Blender stuff
+19:51:45 | INFO: Blender create Mesh node dumbbell
+19:51:45 | INFO: Blender create Mesh node neutral-human-skin
+19:51:45 | INFO: glTF import finished in 0.05s
+/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/produce.py:43: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  item.use_nodes = True
+00:00.599  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66902_8ac9c1a9eedcac66a0086440c8787946.png.png"
+Info: Saved copy as "rdl.blend"
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/lib/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/lib/libbf_intern_meshopt_bridge.dylib
+19:51:46 | INFO: Starting glTF 2.0 export
+19:51:46 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:46 | INFO: Primitives created: 4
+19:51:46 | INFO: Extracting primitive: dumbbell.001
+19:51:46 | INFO: Primitives created: 1
+19:51:46 | INFO: Extracting primitive: dumbbell.002
+19:51:46 | INFO: Primitives created: 1
+19:51:46 | INFO: Finished glTF 2.0 export in 0.19015789031982422 s
+
+Baked rdl 856
+19:51:46 | INFO: Data are loaded, start creating Blender stuff
+19:51:46 | INFO: Blender create Mesh node dumbbell
+19:51:46 | INFO: Blender create Mesh node neutral-human-skin
+19:51:46 | INFO: glTF import finished in 0.03s
+00:00.950  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66902_20a8e06e75a52cfc3f9ea6cc4226360c.png.png"
+Info: Saved copy as "lateral.blend"
+19:51:46 | INFO: Starting glTF 2.0 export
+19:51:46 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:46 | INFO: Primitives created: 4
+19:51:46 | INFO: Extracting primitive: dumbbell.003
+19:51:46 | INFO: Primitives created: 1
+19:51:46 | INFO: Extracting primitive: dumbbell.004
+19:51:46 | INFO: Primitives created: 1
+19:51:46 | INFO: Finished glTF 2.0 export in 0.20428085327148438 s
+
+Baked lateral 856
+19:51:46 | INFO: Data are loaded, start creating Blender stuff
+19:51:46 | INFO: Blender create Mesh node dumbbell
+19:51:46 | INFO: Blender create Mesh node neutral-human-skin
+19:51:46 | INFO: glTF import finished in 0.04s
+00:01.298  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66902_f27acb48850dc616d619ad941e21b2ab.png.png"
+Info: Saved copy as "db-reverse-fly.blend"
+19:51:46 | INFO: Starting glTF 2.0 export
+19:51:46 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:46 | INFO: Primitives created: 4
+19:51:46 | INFO: Extracting primitive: dumbbell.001
+19:51:46 | INFO: Primitives created: 1
+19:51:46 | INFO: Extracting primitive: dumbbell.002
+19:51:46 | INFO: Primitives created: 1
+19:51:46 | INFO: Finished glTF 2.0 export in 0.1981980800628662 s
+
+Baked db-reverse-fly 856
+19:51:46 | INFO: Data are loaded, start creating Blender stuff
+19:51:46 | INFO: Blender create Mesh node dumbbell
+19:51:46 | INFO: Blender create Mesh node neutral-human-skin
+19:51:46 | INFO: glTF import finished in 0.03s
+00:01.641  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66902_ef2c2e48e9f23daa867b93ada3c04356.png.png"
+Info: Saved copy as "db-triceps-kickback.blend"
+19:51:47 | INFO: Starting glTF 2.0 export
+19:51:47 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:47 | INFO: Primitives created: 4
+19:51:47 | INFO: Extracting primitive: dumbbell.003
+19:51:47 | INFO: Primitives created: 1
+19:51:47 | INFO: Extracting primitive: dumbbell.004
+19:51:47 | INFO: Primitives created: 1
+19:51:47 | INFO: Finished glTF 2.0 export in 0.2017369270324707 s
+
+Baked db-triceps-kickback 856
+19:51:47 | INFO: Data are loaded, start creating Blender stuff
+19:51:47 | INFO: Blender create Mesh node dumbbell
+19:51:47 | INFO: Blender create Mesh node neutral-human-skin
+19:51:47 | INFO: glTF import finished in 0.03s
+00:01.984  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66902_3d223ff5ef646e16bfe4384489003ce0.png.png"
+Info: Saved copy as "db-floor-press.blend"
+19:51:47 | INFO: Starting glTF 2.0 export
+19:51:47 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:47 | INFO: Primitives created: 4
+19:51:47 | INFO: Extracting primitive: dumbbell.001
+19:51:47 | INFO: Primitives created: 1
+19:51:47 | INFO: Extracting primitive: dumbbell.002
+19:51:47 | INFO: Primitives created: 1
+19:51:47 | INFO: Finished glTF 2.0 export in 0.2111361026763916 s
+
+Baked db-floor-press 856
+19:51:47 | INFO: Data are loaded, start creating Blender stuff
+19:51:47 | INFO: Blender create Mesh node dumbbell
+19:51:47 | INFO: Blender create Mesh node neutral-human-skin
+19:51:47 | INFO: glTF import finished in 0.03s
+00:02.336  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66902_62ee547249b9fd6571c4d9824daffa52.png.png"
+Info: Saved copy as "db-fly.blend"
+19:51:47 | INFO: Starting glTF 2.0 export
+19:51:47 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:47 | INFO: Primitives created: 4
+19:51:47 | INFO: Extracting primitive: dumbbell.003
+19:51:47 | INFO: Primitives created: 1
+19:51:47 | INFO: Extracting primitive: dumbbell.004
+19:51:47 | INFO: Primitives created: 1
+19:51:47 | INFO: Finished glTF 2.0 export in 0.21920013427734375 s
+
+Baked db-fly 856
+19:51:47 | INFO: Data are loaded, start creating Blender stuff
+19:51:48 | INFO: Blender create Mesh node dumbbell
+19:51:48 | INFO: Blender create Mesh node neutral-human-skin
+19:51:48 | INFO: glTF import finished in 0.03s
+00:02.700  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66902_26ee6f7065914314616fdb4b1b09ea9e.png.png"
+Info: Saved copy as "db-standing-press.blend"
+19:51:48 | INFO: Starting glTF 2.0 export
+19:51:48 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:48 | INFO: Primitives created: 4
+19:51:48 | INFO: Extracting primitive: dumbbell.001
+19:51:48 | INFO: Primitives created: 1
+19:51:48 | INFO: Extracting primitive: dumbbell.002
+19:51:48 | INFO: Primitives created: 1
+19:51:48 | INFO: Finished glTF 2.0 export in 0.20151591300964355 s
+
+Baked db-standing-press 856
+19:51:48 | INFO: Data are loaded, start creating Blender stuff
+19:51:48 | INFO: Blender create Mesh node dumbbell
+19:51:48 | INFO: Blender create Mesh node neutral-human-skin
+19:51:48 | INFO: glTF import finished in 0.03s
+00:03.042  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66902_8c130a60198b45c85b8704abca7fad25.png.png"
+Info: Saved copy as "db-seated-wrist-curl.blend"
+19:51:48 | INFO: Starting glTF 2.0 export
+19:51:48 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:48 | INFO: Primitives created: 4
+19:51:48 | INFO: Extracting primitive: dumbbell.003
+19:51:48 | INFO: Primitives created: 1
+19:51:48 | INFO: Extracting primitive: dumbbell.004
+19:51:48 | INFO: Primitives created: 1
+19:51:48 | INFO: Finished glTF 2.0 export in 0.22190523147583008 s
+
+Baked db-seated-wrist-curl 856
+19:51:48 | INFO: Data are loaded, start creating Blender stuff
+19:51:48 | INFO: Blender create Mesh node neutral-human-skin
+19:51:48 | INFO: glTF import finished in 0.03s
+19:51:48 | INFO: Data are loaded, start creating Blender stuff
+19:51:48 | INFO: Blender create Mesh node dumbbell
+19:51:48 | INFO: glTF import finished in 0.00s
+00:03.415  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66902_9539cee50db9de80851d698e694046e9.png.png"
+Info: Saved copy as "goblet.blend"
+19:51:48 | INFO: Starting glTF 2.0 export
+19:51:48 | INFO: Extracting primitive: Dumbbell A
+19:51:48 | INFO: Primitives created: 1
+19:51:48 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:48 | INFO: Primitives created: 4
+19:51:49 | INFO: Finished glTF 2.0 export in 0.22721195220947266 s
+
+Baked goblet 856
+19:51:49 | INFO: Data are loaded, start creating Blender stuff
+19:51:49 | INFO: Blender create Mesh node neutral-human-skin
+19:51:49 | INFO: glTF import finished in 0.03s
+19:51:49 | INFO: Data are loaded, start creating Blender stuff
+19:51:49 | INFO: Blender create Mesh node dumbbell
+19:51:49 | INFO: glTF import finished in 0.00s
+00:03.786  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66902_937348f4654fd7849471e3667b77212a.png.png"
+Info: Saved copy as "db-sumo-squat.blend"
+19:51:49 | INFO: Starting glTF 2.0 export
+19:51:49 | INFO: Extracting primitive: Dumbbell A.001
+19:51:49 | INFO: Primitives created: 1
+19:51:49 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:49 | INFO: Primitives created: 4
+19:51:49 | INFO: Finished glTF 2.0 export in 0.21611404418945312 s
+
+Baked db-sumo-squat 856
+19:51:49 | INFO: Data are loaded, start creating Blender stuff
+19:51:49 | INFO: Blender create Mesh node neutral-human-skin
+19:51:49 | INFO: glTF import finished in 0.03s
+19:51:49 | INFO: Data are loaded, start creating Blender stuff
+19:51:49 | INFO: Blender create Mesh node dumbbell
+19:51:49 | INFO: glTF import finished in 0.00s
+00:04.149  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66902_891ee17eeab31f8f838328d9aeff0a3d.png.png"
+Info: Saved copy as "db-heel-elevated-squat.blend"
+19:51:49 | INFO: Starting glTF 2.0 export
+19:51:49 | INFO: Extracting primitive: Dumbbell A
+19:51:49 | INFO: Primitives created: 1
+19:51:49 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:49 | INFO: Primitives created: 4
+19:51:49 | INFO: Extracting primitive: Cube.001
+19:51:49 | INFO: Primitives created: 1
+19:51:49 | INFO: Extracting primitive: Cube
+19:51:49 | INFO: Primitives created: 1
+19:51:49 | INFO: Finished glTF 2.0 export in 0.19953298568725586 s
+
+Baked db-heel-elevated-squat 856
+19:51:49 | INFO: Data are loaded, start creating Blender stuff
+19:51:49 | INFO: Blender create Mesh node neutral-human-skin
+19:51:49 | INFO: glTF import finished in 0.03s
+19:51:49 | INFO: Data are loaded, start creating Blender stuff
+19:51:49 | INFO: Blender create Mesh node dumbbell
+19:51:49 | INFO: glTF import finished in 0.00s
+00:04.498  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66902_8c515a51cb2b8847437a4dd666df6a50.png.png"
+Info: Saved copy as "db-split-squat.blend"
+19:51:49 | INFO: Starting glTF 2.0 export
+19:51:49 | INFO: Extracting primitive: Dumbbell A.001
+19:51:49 | INFO: Primitives created: 1
+19:51:49 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:49 | INFO: Primitives created: 4
+19:51:50 | INFO: Finished glTF 2.0 export in 0.21112585067749023 s
+
+Baked db-split-squat 856
+19:51:50 | INFO: Data are loaded, start creating Blender stuff
+19:51:50 | INFO: Blender create Mesh node neutral-human-skin
+19:51:50 | INFO: glTF import finished in 0.03s
+19:51:50 | INFO: Data are loaded, start creating Blender stuff
+19:51:50 | INFO: Blender create Mesh node dumbbell
+19:51:50 | INFO: glTF import finished in 0.00s
+00:04.854  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66902_2a02fdf7bdbd173f1a0d8367d1cbda65.png.png"
+Info: Saved copy as "db-reverse-lunge.blend"
+19:51:50 | INFO: Starting glTF 2.0 export
+19:51:50 | INFO: Extracting primitive: Dumbbell A
+19:51:50 | INFO: Primitives created: 1
+19:51:50 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:50 | INFO: Primitives created: 4
+19:51:50 | INFO: Finished glTF 2.0 export in 0.22398018836975098 s
+
+Baked db-reverse-lunge 856
+19:51:50 | INFO: Data are loaded, start creating Blender stuff
+19:51:50 | INFO: Blender create Mesh node neutral-human-skin
+19:51:50 | INFO: Blender create Mesh node box
+19:51:50 | INFO: glTF import finished in 0.03s
+19:51:50 | INFO: Data are loaded, start creating Blender stuff
+19:51:50 | INFO: Blender create Mesh node dumbbell
+19:51:50 | INFO: glTF import finished in 0.00s
+00:05.237  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66902_d646efb223d8f0670ccbdbdf835c0db0.png.png"
+Info: Saved copy as "db-step-up.blend"
+19:51:50 | INFO: Starting glTF 2.0 export
+19:51:50 | INFO: Extracting primitive: Dumbbell A.001
+19:51:50 | INFO: Primitives created: 1
+19:51:50 | INFO: Extracting primitive: box.001
+19:51:50 | INFO: Primitives created: 1
+19:51:50 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:50 | INFO: Primitives created: 4
+19:51:50 | INFO: Finished glTF 2.0 export in 0.21104788780212402 s
+
+Baked db-step-up 856
+19:51:50 | INFO: Data are loaded, start creating Blender stuff
+19:51:50 | INFO: Blender create Mesh node neutral-human-skin
+19:51:50 | INFO: glTF import finished in 0.04s
+19:51:50 | INFO: Data are loaded, start creating Blender stuff
+19:51:50 | INFO: Blender create Mesh node dumbbell
+19:51:50 | INFO: glTF import finished in 0.00s
+00:05.615  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66902_4d6de178b355f695e1045e429e4971f9.png.png"
+Info: Saved copy as "db-single-leg-rdl.blend"
+19:51:51 | INFO: Starting glTF 2.0 export
+19:51:51 | INFO: Extracting primitive: Dumbbell A
+19:51:51 | INFO: Primitives created: 1
+19:51:51 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:51 | INFO: Primitives created: 4
+19:51:51 | INFO: Finished glTF 2.0 export in 0.28855109214782715 s
+
+Baked db-single-leg-rdl 856
+19:51:51 | INFO: Data are loaded, start creating Blender stuff
+19:51:51 | INFO: Blender create Mesh node flat-bench_0
+19:51:51 | INFO: Blender create Mesh node flat-bench_1
+19:51:51 | INFO: Blender create Mesh node flat-bench_2
+19:51:51 | INFO: Blender create Mesh node flat-bench_3
+19:51:51 | INFO: glTF import finished in 0.02s
+19:51:51 | INFO: Data are loaded, start creating Blender stuff
+19:51:51 | INFO: Blender create Mesh node dumbbell
+19:51:51 | INFO: glTF import finished in 0.00s
+00:06.093  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66902_47400e39803ddcee269750816b2f0b04.png.png"
+Info: Saved copy as "dbrow.blend"
+19:51:51 | INFO: Starting glTF 2.0 export
+19:51:51 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:51 | INFO: Primitives created: 4
+19:51:51 | INFO: Extracting primitive: flat-bench.glb
+19:51:51 | INFO: Primitives created: 3
+19:51:51 | INFO: Extracting primitive: ../external/kimorel-dumbbell.glb
+19:51:51 | INFO: Primitives created: 1
+19:51:51 | INFO: Finished glTF 2.0 export in 0.31841492652893066 s
+
+Baked dbrow 856
+19:51:51 | INFO: Data are loaded, start creating Blender stuff
+19:51:51 | INFO: Blender create Mesh node dumbbell
+19:51:51 | INFO: glTF import finished in 0.00s
+00:06.605  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66902_6e105b734246d4bf4e5063493ec68859.png.png"
+Info: Saved copy as "dbpress.blend"
+19:51:52 | INFO: Starting glTF 2.0 export
+19:51:52 | INFO: Extracting primitive: Cube
+19:51:52 | INFO: Primitives created: 1
+19:51:52 | INFO: Extracting primitive: Cube.001
+19:51:52 | INFO: Primitives created: 1
+19:51:52 | INFO: Extracting primitive: Cube.002
+19:51:52 | INFO: Primitives created: 1
+19:51:52 | INFO: Extracting primitive: Cube.003
+19:51:52 | INFO: Primitives created: 1
+19:51:52 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:52 | INFO: Primitives created: 4
+19:51:52 | INFO: Extracting primitive: ../external/kimorel-dumbbell.glb.001
+19:51:52 | INFO: Primitives created: 1
+19:51:52 | INFO: Extracting primitive: ../external/kimorel-dumbbell.glb.002
+19:51:52 | INFO: Primitives created: 1
+19:51:52 | INFO: Finished glTF 2.0 export in 0.26151204109191895 s
+
+Baked dbpress 856
+19:51:52 | INFO: Data are loaded, start creating Blender stuff
+19:51:52 | INFO: Blender create Mesh node flat-bench_0
+19:51:52 | INFO: Blender create Mesh node flat-bench_1
+19:51:52 | INFO: Blender create Mesh node flat-bench_2
+19:51:52 | INFO: Blender create Mesh node flat-bench_3
+19:51:52 | INFO: glTF import finished in 0.01s
+19:51:52 | INFO: Data are loaded, start creating Blender stuff
+19:51:52 | INFO: Blender create Mesh node dumbbell
+19:51:52 | INFO: glTF import finished in 0.00s
+00:07.000  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66902_950c53f4e2853a025f5e65c53b81c4c5.png.png"
+Info: Saved copy as "dbbench.blend"
+19:51:52 | INFO: Starting glTF 2.0 export
+19:51:52 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:52 | INFO: Primitives created: 4
+19:51:52 | INFO: Extracting primitive: flat-bench.glb
+19:51:52 | INFO: Primitives created: 3
+19:51:52 | INFO: Extracting primitive: ../external/kimorel-dumbbell.glb
+19:51:52 | INFO: Primitives created: 1
+19:51:52 | INFO: Extracting primitive: ../external/kimorel-dumbbell.glb.003
+19:51:52 | INFO: Primitives created: 1
+19:51:52 | INFO: Finished glTF 2.0 export in 0.2157750129699707 s
+
+Baked dbbench 856
+19:51:52 | INFO: Data are loaded, start creating Blender stuff
+19:51:52 | INFO: Blender create Mesh node adjustable-bench-incline_0
+19:51:52 | INFO: Blender create Mesh node adjustable-bench-incline_1
+19:51:52 | INFO: Blender create Mesh node adjustable-bench-incline_2
+19:51:52 | INFO: Blender create Mesh node adjustable-bench-incline_3
+19:51:52 | INFO: Blender create Mesh node adjustable-bench-incline_4
+19:51:52 | INFO: glTF import finished in 0.01s
+19:51:52 | INFO: Data are loaded, start creating Blender stuff
+19:51:52 | INFO: Blender create Mesh node dumbbell
+19:51:52 | INFO: glTF import finished in 0.00s
+00:07.381  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66902_d02d7dea0ce2eebd59c12089f06acd20.png.png"
+Info: Saved copy as "db-incline-press.blend"
+19:51:52 | INFO: Starting glTF 2.0 export
+19:51:52 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:52 | INFO: Primitives created: 4
+19:51:52 | INFO: Extracting primitive: incline-bench.glb
+19:51:52 | INFO: Primitives created: 4
+19:51:52 | INFO: Extracting primitive: ../external/kimorel-dumbbell.glb.001
+19:51:52 | INFO: Primitives created: 1
+19:51:52 | INFO: Extracting primitive: ../external/kimorel-dumbbell.glb.002
+19:51:52 | INFO: Primitives created: 1
+19:51:53 | INFO: Finished glTF 2.0 export in 0.3838629722595215 s
+
+Baked db-incline-press 856
+19:51:53 | INFO: Data are loaded, start creating Blender stuff
+19:51:53 | INFO: Blender create Mesh node flat-bench_0
+19:51:53 | INFO: Blender create Mesh node flat-bench_1
+19:51:53 | INFO: Blender create Mesh node flat-bench_2
+19:51:53 | INFO: Blender create Mesh node flat-bench_3
+19:51:53 | INFO: glTF import finished in 0.02s
+19:51:53 | INFO: Data are loaded, start creating Blender stuff
+19:51:53 | INFO: Blender create Mesh node dumbbell
+19:51:53 | INFO: glTF import finished in 0.00s
+00:08.091  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66902_63dfda5b27106a5e4185ed7dec26dff3.png.png"
+Info: Saved copy as "db-neutral-press.blend"
+19:51:53 | INFO: Starting glTF 2.0 export
+19:51:53 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:53 | INFO: Primitives created: 4
+19:51:53 | INFO: Extracting primitive: flat-bench.glb
+19:51:53 | INFO: Primitives created: 3
+19:51:53 | INFO: Extracting primitive: ../external/kimorel-dumbbell.glb
+19:51:53 | INFO: Primitives created: 1
+19:51:53 | INFO: Extracting primitive: ../external/kimorel-dumbbell.glb.003
+19:51:53 | INFO: Primitives created: 1
+19:51:53 | INFO: Finished glTF 2.0 export in 0.2964191436767578 s
+
+Baked db-neutral-press 856
+19:51:53 | INFO: Data are loaded, start creating Blender stuff
+19:51:53 | INFO: Blender create Mesh node adjustable-bench-incline_0
+19:51:53 | INFO: Blender create Mesh node adjustable-bench-incline_1
+19:51:53 | INFO: Blender create Mesh node adjustable-bench-incline_2
+19:51:53 | INFO: Blender create Mesh node adjustable-bench-incline_3
+19:51:53 | INFO: Blender create Mesh node adjustable-bench-incline_4
+19:51:53 | INFO: glTF import finished in 0.01s
+19:51:53 | INFO: Data are loaded, start creating Blender stuff
+19:51:53 | INFO: Blender create Mesh node dumbbell
+19:51:53 | INFO: glTF import finished in 0.00s
+00:08.546  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66902_901241cb6cad381f786727863a1be575.png.png"
+Info: Saved copy as "db-chest-supported-row.blend"
+19:51:53 | INFO: Starting glTF 2.0 export
+19:51:53 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:53 | INFO: Primitives created: 4
+19:51:53 | INFO: Extracting primitive: incline-bench.glb
+19:51:53 | INFO: Primitives created: 4
+19:51:53 | INFO: Extracting primitive: ../external/kimorel-dumbbell.glb.001
+19:51:53 | INFO: Primitives created: 1
+19:51:53 | INFO: Extracting primitive: ../external/kimorel-dumbbell.glb.002
+19:51:53 | INFO: Primitives created: 1
+19:51:54 | INFO: Finished glTF 2.0 export in 0.27638721466064453 s
+
+Baked db-chest-supported-row 856
+19:51:54 | INFO: Data are loaded, start creating Blender stuff
+19:51:54 | INFO: Blender create Mesh node adjustable-bench-incline_0
+19:51:54 | INFO: Blender create Mesh node adjustable-bench-incline_1
+19:51:54 | INFO: Blender create Mesh node adjustable-bench-incline_2
+19:51:54 | INFO: Blender create Mesh node adjustable-bench-incline_3
+19:51:54 | INFO: Blender create Mesh node adjustable-bench-incline_4
+19:51:54 | INFO: glTF import finished in 0.01s
+19:51:54 | INFO: Data are loaded, start creating Blender stuff
+19:51:54 | INFO: Blender create Mesh node dumbbell
+19:51:54 | INFO: glTF import finished in 0.00s
+00:09.039  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66902_d66a104d8c6964c4362041c2be8cf21a.png.png"
+Info: Saved copy as "db-incline-curl.blend"
+19:51:54 | INFO: Starting glTF 2.0 export
+19:51:54 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:54 | INFO: Primitives created: 4
+19:51:54 | INFO: Extracting primitive: incline-bench.glb.001
+19:51:54 | INFO: Primitives created: 4
+19:51:54 | INFO: Extracting primitive: ../external/kimorel-dumbbell.glb
+19:51:54 | INFO: Primitives created: 1
+19:51:54 | INFO: Extracting primitive: ../external/kimorel-dumbbell.glb.003
+19:51:54 | INFO: Primitives created: 1
+19:51:54 | INFO: Finished glTF 2.0 export in 0.38964200019836426 s
+
+Baked db-incline-curl 856
+19:51:54 | INFO: Data are loaded, start creating Blender stuff
+19:51:54 | INFO: Blender create Mesh node dumbbell
+19:51:54 | INFO: glTF import finished in 0.00s
+00:09.707  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66902_d7927ada74180edbfc24cd6b293f7dcb.png.png"
+Info: Saved copy as "db-triceps-extension.blend"
+19:51:55 | INFO: Starting glTF 2.0 export
+19:51:55 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:55 | INFO: Primitives created: 4
+19:51:55 | INFO: Extracting primitive: ../external/kimorel-dumbbell.glb.001
+19:51:55 | INFO: Primitives created: 1
+19:51:55 | INFO: Finished glTF 2.0 export in 0.3618488311767578 s
+
+Baked db-triceps-extension 856
+19:51:55 | INFO: Data are loaded, start creating Blender stuff
+19:51:55 | INFO: Blender create Mesh node flat-bench_0
+19:51:55 | INFO: Blender create Mesh node flat-bench_1
+19:51:55 | INFO: Blender create Mesh node flat-bench_2
+19:51:55 | INFO: Blender create Mesh node flat-bench_3
+19:51:55 | INFO: glTF import finished in 0.01s
+19:51:55 | INFO: Data are loaded, start creating Blender stuff
+19:51:55 | INFO: Blender create Mesh node dumbbell
+19:51:55 | INFO: glTF import finished in 0.00s
+00:10.252  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66902_054b50811df73665a6a00b50e20c089e.png.png"
+Info: Saved copy as "db-pullover.blend"
+19:51:55 | INFO: Starting glTF 2.0 export
+19:51:55 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:55 | INFO: Primitives created: 4
+19:51:55 | INFO: Extracting primitive: flat-bench.glb
+19:51:55 | INFO: Primitives created: 3
+19:51:55 | INFO: Extracting primitive: ../external/kimorel-dumbbell.glb
+19:51:55 | INFO: Primitives created: 1
+19:51:55 | INFO: Finished glTF 2.0 export in 0.26154398918151855 s
+
+Baked db-pullover 856
+19:51:55 | INFO: Data are loaded, start creating Blender stuff
+19:51:55 | INFO: Blender create Mesh node dumbbell
+19:51:55 | INFO: glTF import finished in 0.00s
+00:10.645  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66902_52497493c4dc853d57ad0c3c1e4eebce.png.png"
+Info: Saved copy as "db-shrug.blend"
+19:51:56 | INFO: Starting glTF 2.0 export
+19:51:56 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:56 | INFO: Primitives created: 4
+19:51:56 | INFO: Extracting primitive: ../external/kimorel-dumbbell.glb.001
+19:51:56 | INFO: Primitives created: 1
+19:51:56 | INFO: Extracting primitive: ../external/kimorel-dumbbell.glb.002
+19:51:56 | INFO: Primitives created: 1
+19:51:56 | INFO: Finished glTF 2.0 export in 0.2320711612701416 s
+
+Baked db-shrug 856
+19:51:56 | INFO: Data are loaded, start creating Blender stuff
+19:51:56 | INFO: Blender create Mesh node dumbbell
+19:51:56 | INFO: glTF import finished in 0.00s
+00:11.038  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66902_12015c4b242a4fb79301bb1f0d5c7373.png.png"
+Info: Saved copy as "db-suitcase-carry.blend"
+19:51:56 | INFO: Starting glTF 2.0 export
+19:51:56 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:56 | INFO: Primitives created: 4
+19:51:56 | INFO: Extracting primitive: ../external/kimorel-dumbbell.glb
+19:51:56 | INFO: Primitives created: 1
+19:51:56 | INFO: Finished glTF 2.0 export in 0.24035382270812988 s
+
+Baked db-suitcase-carry 856
+19:51:56 | INFO: Data are loaded, start creating Blender stuff
+19:51:56 | INFO: Blender create Mesh node dumbbell
+19:51:56 | INFO: glTF import finished in 0.00s
+00:11.476  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66902_76ce06825fcf3d00ace7e3112b10349a.png.png"
+Info: Saved copy as "db-farmer-carry.blend"
+19:51:56 | INFO: Starting glTF 2.0 export
+19:51:56 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:56 | INFO: Primitives created: 4
+19:51:56 | INFO: Extracting primitive: ../external/kimorel-dumbbell.glb.001
+19:51:56 | INFO: Primitives created: 1
+19:51:56 | INFO: Extracting primitive: ../external/kimorel-dumbbell.glb.002
+19:51:56 | INFO: Primitives created: 1
+19:51:57 | INFO: Finished glTF 2.0 export in 0.22390389442443848 s
+
+Baked db-farmer-carry 856
+19:51:57 | INFO: Data are loaded, start creating Blender stuff
+19:51:57 | INFO: Blender create Mesh node dumbbell
+19:51:57 | INFO: glTF import finished in 0.00s
+00:11.869  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66902_f2e84ca8edaccbf9e977602c431cfc4c.png.png"
+Info: Saved copy as "db-hammer-curl.blend"
+19:51:57 | INFO: Starting glTF 2.0 export
+19:51:57 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:57 | INFO: Primitives created: 4
+19:51:57 | INFO: Extracting primitive: ../external/kimorel-dumbbell.glb
+19:51:57 | INFO: Primitives created: 1
+19:51:57 | INFO: Extracting primitive: ../external/kimorel-dumbbell.glb.003
+19:51:57 | INFO: Primitives created: 1
+19:51:57 | INFO: Finished glTF 2.0 export in 0.40876126289367676 s
+
+Baked db-hammer-curl 856
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit

@@ -1,0 +1,47 @@
+Normal-mode Android emulator test on the installed FormFit development APK.
+
+PLAYED leg-extension | Knee extension
+PLAYED legcurl | Knee flexion
+FAILED pec-deck | Horizontal pull-in | Required exercise control not visible
+PLAYED cable-face-pull | Horizontal pull
+PLAYED cable-wood-chop | Trunk rotation
+PLAYED cable-pallof | Anti-rotation
+PLAYED db-incline-press | Horizontal push
+PLAYED barbell-rdl | Hinge
+PLAYED pec-deck | Horizontal pull-in
+PLAYED walk-jog | Locomotion
+PLAYED single-leg-calf | Ankle extension
+FAILED db-suitcase-carry | Carry | Required exercise control not visible
+FAILED db-suitcase-carry | Carry | Required exercise control not visible
+PLAYED band-overhead-press | Vertical push
+PLAYED legpress | Squat
+PLAYED pulldown | Vertical pull
+FAILED plank | Anti-extension | Required exercise control not visible
+PLAYED bridge | Hip extension
+FAILED db-suitcase-carry | Carry | search result | Required exercise control not visible
+PLAYED plank | Anti-extension
+PLAYED lateral | Shoulder abduction
+PLAYED curl | Elbow flexion
+PLAYED triceps | Elbow extension
+PLAYED stepup | Lunge
+PLAYED sideplank | Anti-lateral flexion
+PLAYED stretch | Full-body mobility
+PLAYED hip-abductor | Hip abduction
+PLAYED hip-adductor | Hip adduction
+PLAYED machine-crunch | Trunk flexion
+PLAYED db-shrug | Shoulder elevation
+PLAYED toe-raise | Ankle flexion
+FAILED band-external-rotation | Shoulder rotation | search result | Required exercise control not visible
+PLAYED ankle-wall-rock | Ankle mobility
+PLAYED db-suitcase-carry | Carry
+PLAYED band-external-rotation | Shoulder rotation
+PLAYED open-book | Thoracic mobility
+PLAYED cat-cow | Spinal mobility
+PLAYED hip-flexor-rock | Hip mobility
+PLAYED wall-slide | Shoulder mobility
+FAILED wrist-rock | Wrist mobility | search result | Required exercise control not visible
+PLAYED cable-front-raise | Shoulder flexion
+PLAYED db-seated-wrist-curl | Wrist flexion
+PLAYED wrist-rock | Wrist mobility
+
+Verified normal-mode guide playback for 36 of 36 catalog movement patterns. Earlier failures were navigation or search automation retries.

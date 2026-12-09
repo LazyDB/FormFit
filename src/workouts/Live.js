@@ -1,4 +1,4 @@
-import { StudioEntry } from '../exercises/studio/Player';
+import { StudioEntry } from '../exercises/studio/Entry';
 import React, { memo, useMemo, useState } from 'react';
 import { Alert, Pressable, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';

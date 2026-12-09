@@ -43,12 +43,12 @@ In a live workout, **Add to active workout** appends an exercise and **Swap** re
 | [catalog.js](src/exercises/catalog.js) | Normalised metadata, ID lookup, safety cues and progression links. |
 | [library.js](src/exercises/library.js) | Search, filters, collections, navigation and profile-scoped favourites, recents and notes. |
 | [Screens.js](src/exercises/Screens.js) and [Visuals.js](src/exercises/Visuals.js) | Virtualised library, guide, animated movement illustrations, muscle diagrams and media controls. |
-| [media.js](src/exercises/media.js) | Source registry for licensed HTTPS videos and MP4s already provisioned under the app document directory's `demonstrations/` folder. Entries require credit and licence metadata. |
+| [Exercise Studio](src/exercises/studio) | Gesture-controlled 3D tutorials, authored motions, equipment, static thumbnails and a development-only coverage audit. |
 | [engine.js](src/engine.js) | Prescriptions, workout add and substitution, routine edits and previous performance lookup. |
 
 Legacy bookmarks remain in `saved`. The library writes optional `exerciseRecent` and `exerciseNotes` properties in the existing `formfit.v1` records. No migration is needed. Older app versions retain existing workouts with legacy IDs. New exercise IDs used in routines require a version that includes the expanded catalog.
 
-Eight beginner guides include original animated setup and movement illustrations. The other guides identify missing demonstrations and still show written instructions and muscle diagrams. Approved video URLs open outside FormFit. App-local MP4s use Expo FileSystem's native preview handoff to an installed viewer. Failed handoffs show an inline message. The video registry ships empty because approved footage was unavailable. Provisioning local clips and adding in-app video playback remain future work.
+Exercise guides use interactive 3D where available and retain written instructions and muscle diagrams. Two illustrated fallbacks remain. See [coverage](EXERCISE_MEDIA_COVERAGE.md).
 
 ## V2.2 guided workouts
 
@@ -82,7 +82,7 @@ The storage key and version remain `formfit.v1` and `1`. On load, legacy active 
 
 - Rest vibration and accessibility speech depend on the foreground process and device settings. A killed process restores elapsed time after relaunch. Native background alarms and a standalone audible chime are future work.
 - Schedules track one upcoming routine and can be manually rescheduled within the next seven displayed days. Short-mode duration is an estimate, and equipment-based substitutions are suggestions that still require the user to verify available setup.
-- Original guide animations and diagrams remain available. Licensed video handoff depends on the registered media and device capabilities. The project ships without approved video footage.
+- Original guide diagrams remain available. Interactive tutorial coverage and fallback status are tracked in the [media report](EXERCISE_MEDIA_COVERAGE.md).
 - Session distance is entered manually. Volume is the sum of completed load × reps for applicable sets and excludes assisted pull-ups, bodyweight, bands, and timed or distance-only work.
 - Routine sharing retains `formfit-routine-v1`. Older builds ignore optional settings such as tempo and supersets. Reverting to an older bundle mid-workout may lose newer pause and logging behaviour.
 
@@ -393,7 +393,7 @@ Cloud accounts and sync, online groups, live coaching, Health Connect, wearable 
 
 | Flow | Device acceptance check |
 | --- | --- |
-| Exercise library | Open Train and combine search and filters, then verify favourite, recent and note persistence after relaunch and profile switching. Follow a variation and return to the same filtered list. Confirm quick and guide-based add or swap, including cardio duration and completed-set confirmation. Check reduced motion, haptics, list scrolling, and missing or approved media handoffs with an installed video viewer. |
+| Exercise library | Open Train and combine search and filters, then verify favourite, recent and note persistence after relaunch and profile switching. Follow a variation and return to the same filtered list. Confirm quick and guide-based add or swap, including cardio duration and completed-set confirmation. Check reduced motion, haptics, list scrolling, and missing media fallback, Studio gesture interaction and return to the same guide. |
 | Workouts and storage | Create two profiles and start a workout. Background and relaunch, force-stop after edits, then check which edits persist, whether the rest timer resumes, and whether completed sets stay with the correct profile. Repeat with a seeded large history. |
 | Barcode and connectivity | Scan actual EAN/UPC labels in normal and low light. Verify permission denial and revocation, offline behavior, missing nutrients and manual fallback. |
 | Progress photos and privacy | Select images from the system picker. Verify orientation, persistence after relaunch, removal of the app copy, and profile cleanup. Exercise permission changes and failure handling. |
@@ -433,7 +433,7 @@ The V2.8 baseline includes all earlier uncommitted changes. It is recoverable fr
 - [Exercise Studio](src/exercises/studio/) and [media build scripts](scripts/exercise-media.cjs) supply an offline articulated model pilot, rotation, zoom, camera and quality presets, phase controls, slow playback, rest between guided phases and optional approximate muscle highlighting. Both the guide and the current exercise open Studio. PNG previews come from the same models or the original illustrated fallback. Command `node scripts/exercise-media.cjs check` checks freshness and media coverage. [Coverage](EXERCISE_MEDIA_COVERAGE.md), [Pipeline](EXERCISE_MEDIA_PIPELINE.md), [Licences](MEDIA_LICENSES.md)
 - Existing health, notification, workout, coach, adventure and nutrition business logic and data keys are preserved. Appearance is an optional field on each profile. No native dependencies, SDK changes, EAS settings, signing changes or release-script changes. Both development and production Android fingerprints matched the checkpoint. A Metro reload works with the existing custom development APK. For a correctly linked APK on the matching runtime, these JavaScript and bundled assets are eligible for a compatible OTA update. No update or cloud build was submitted.
 - `npm test` passed 114 tests. Expo Doctor passed 20/20 checks. Android Metro export, deterministic asset validation, JSX parsing with native-layout text checks and `git diff --check` passed. Physical Android layouts, screens and frame rate remain unverified for this release. [Performance](PERFORMANCE_REPORT.md), [Accessibility and device checklist](ACCESSIBILITY_REPORT.md)
-- The renderer is a pilot. Seven interactive demonstrations and five further 2D demonstrations have source assets. There are 159 text-only guides, no reviewed demonstrations, and no video assets. Device QA, remaining media production, embedded video or GLB evaluation, and further polish in detailed Fuel, Progress and Adventure screens remain open.
+- The renderer remains provisional. Current coverage, missing exercise IDs and qualified review status are recorded in the [media report](EXERCISE_MEDIA_COVERAGE.md).
 
 ## V2.8.1 UX regression recovery
 
@@ -446,3 +446,24 @@ Today uses Carbon in [src/today](src/today). The presentation selects a primary 
 Quick log reuses the food picker, barcode route, hydration controls and measurement editor. Day details retains nutrition totals, hydration adjustments, activity sources and seven-day history. Coach uses the existing filtered briefing; connected steps retain existing Health Connect and manual precedence. No fitness, nutrition or coaching algorithms, storage keys or native settings changed.
 
 Android emulator review covered the top and scrolled dashboard, dark and warm light, 320/360/390/430 dp, 320 dp at 150% font scale, an empty new profile, an active session and a marked recovery day. Water, measurement and barcode entry opened their existing controls. `npm test` passed 121 tests, Expo Doctor passed 20/20, and the Android production bundle exported. Physical Samsung Health sync, camera scanning and screen-reader review remain device checks.
+
+## Universal interactive 3D tutorial revision
+
+The double-format requirement is superseded. Exercise guides and live workout guidance share the gesture-controlled Studio. Today and other unrelated screens remain on their existing code paths. The development media audit and strict release gate now use 3D only. See [coverage](EXERCISE_MEDIA_COVERAGE.md), [backlog](EXERCISE_MEDIA_BACKLOG.md) and [generation commands](EXERCISE_MEDIA_PIPELINE.md).
+
+
+Blender 5.3.0 produces skinned GLB authoring files and sampled mesh clips for all 171 catalog IDs. The [production ledger](EXERCISE_3D_PRODUCTION.json) tracks technical validation, visual and Android checks, and qualified technique review.
+
+### Android Studio recovery modes
+
+`npm run dev` enables Studio in the usual exercise guide. The `off` override still allows startup diagnosis with written guides, and `pilot` exposes the dumbbell curl. The same `EXPO_PUBLIC_FORMFIT_STUDIO_MODE` options are available for local builds.
+
+### Reuse-first exercise checkpoint
+
+The FormFit owner visually and functionally approved `pushup`, `curl`, `chestpress`, `pulldown` and `legpress` on Samsung Android. Run `EXPO_PUBLIC_FORMFIT_STUDIO_MODE=checkpoint npm run dev` to compare only those five through the library on a matching development client.
+
+`node tools/exercise-blender/produce.cjs --checkpoint` bakes just the five clips using the Mac Blender binary. Add a checkpoint ID as the next argument to rebuild one. Run `npm run media:generate` after a bake, followed by `npm run media:validate:3d`. The normal Blender batch skips checkpoint clips to preserve their licensed external inputs. Originals, editable scenes, outputs, checksums and preview paths are documented in [the execution report](BLENDER_EXECUTION_REPORT.md) and [asset provenance](ASSET_PROVENANCE.json).
+
+Run `node tools/exercise-blender/produce.cjs --batch <batch> [ids...]` to resume any batch in the [production pipeline](EXERCISE_MEDIA_PIPELINE.md). Completed output is keyed by stable exercise ID, and Blender skips outputs with matching fingerprints and source files.
+
+The Expo SDK 58 development client uses the existing React Native SVG player and PanResponder. Metro defers the renderer and decodes only the selected clip. Runtime assets share MPFB topology and the stage caches static projections for the current camera. Source assets, editable scenes and GLB authoring files stay outside the Metro dependency graph. A matching installed development APK can load these assets from Metro. [Android performance and remaining review](MEDIA_PERFORMANCE_REPORT.md)

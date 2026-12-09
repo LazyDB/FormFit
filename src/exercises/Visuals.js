@@ -1,15 +1,13 @@
 import { themedStyles } from '../design/theme';
 import React, { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, ActivityIndicator, Animated, AppState, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
-import { File, Paths } from 'expo-file-system';
+import { AccessibilityInfo, Animated, AppState, Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Line, Path, Polyline, Rect } from 'react-native-svg';
+import { canOpenStudio } from './studio/Entry';
 
-const { exerciseVideo } = require('./media');
 
 const volt = '#D1FF63';
 const aqua = '#6EE9E4';
 
-const { definitions } = require('./studio/movements');
 const { examples } = require('./studio/illustrations');
 
 function interpolatePoints(start, end, progress) {
@@ -35,7 +33,6 @@ export function Demonstration({ exercise }) {
   const styles = useLocalStyles();
 
   const diagram = examples[exercise.id];
-  const video = exerciseVideo(exercise.id, Paths.document.uri);
   const [phase, setPhase] = useState(0);
   const [progress, setProgress] = useState(0);
   const [reduceMotion, setReduceMotion] = useState(true);
@@ -64,8 +61,6 @@ export function Demonstration({ exercise }) {
     return () => transition.stop();
   }, [animation, diagram, phase, reduceMotion]);
   const [playing, setPlaying] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
   const captionStart = 'Setup';
   const hold = exercise.id === 'wall-push-hold';
   const captionEnd = hold ? 'Hold' : 'Movement';
@@ -76,19 +71,6 @@ export function Demonstration({ exercise }) {
     const timer = setInterval(() => setPhase(current => 1 - current), 1100);
     return () => { clearInterval(timer); subscription.remove(); };
   }, [playing]);
-
-  async function openVideo() {
-    setBusy(true);
-    setError('');
-    try {
-      if (video.remote) await Linking.openURL(video.uri);
-      else await new File(video.uri).preview({ mimeType: 'video/mp4' });
-    } catch {
-      setError('Video is unavailable. You can still follow the written guide.');
-    } finally {
-      setBusy(false);
-    }
-  }
 
   const pose = diagram && poseAt(diagram, progress);
   const phaseLabel = phase ? captionEnd : captionStart;
@@ -121,14 +103,7 @@ export function Demonstration({ exercise }) {
           </Pressable>}
         </View>
         <Text style={styles.muted}>Original movement illustration</Text>
-      </> : definitions[exercise.id] ? <Text style={styles.muted}>Interactive 3D is available in the exercise guide.</Text> : !video && <Text style={styles.empty}>No demonstration media yet. Follow the setup and movement guide below.</Text>}
-      {!!video && <>
-        <Pressable accessibilityRole="button" accessibilityState={{ disabled: busy, busy }} disabled={busy} style={styles.control} onPress={openVideo}>
-          {busy ? <ActivityIndicator color={volt} /> : <Text style={styles.controlText}>Open demonstration video</Text>}
-        </Pressable>
-        <Text style={styles.muted}>{video.credit} · {video.licence}</Text>
-      </>}
-      {!!error && <Text accessibilityLiveRegion="polite" style={styles.muted}>{error}</Text>}
+      </> : !canOpenStudio(exercise.id) && <Text style={styles.empty}>Follow the setup and movement guide below.</Text>}
     </View>
   );
 }

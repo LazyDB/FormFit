@@ -1,23 +1,31 @@
-# Exercise media pipeline
+# Interactive 3D production
 
-The running pipeline uses Node for asset generation and the existing React Native SVG runtime for projection. Studio mounts one canvas on demand. Library rows use static PNG thumbnails. Closing Studio frees its component state and playback timer. Playback also pauses when the app backgrounds or the stage scrolls off screen.
+Stable IDs connect the [catalog](src/exercises/catalog.js), the Blender exports, the thumbnails and the exercise guide. The current viewport draws sampled MPFB skin deformation and the corresponding moving equipment. The production profiles choose external motions and equipment or exercise-specific FormFit authored targets. [Production profiles](tools/exercise-blender/production-profiles.json) · [Runtime projection](src/exercises/studio/geometry.js)
 
 ```sh
-node scripts/exercise-media.cjs generate
+npm run media:audit
+npm run media:generate:3d
+npm run media:validate:3d
+npm run media:sheets -- /tmp/formfit-universal-3d
 npm run media:check
-npm test
 ```
 
-1. Match the stable ID, setup, equipment and movement in the catalog. Define one authored motion per exercise, including contacts and a comfortable range.
-2. Add a distinct rig and equipment definition. [Machines](src/exercises/studio/machines.js) uses a shared seated rig, modular seats, towers and pivots and a two-bone solve for handle targets. The cable exercises draw the live cable segments, and machine pads and handles move with the corresponding joint or grip. [Geometry](src/exercises/studio/geometry.js) builds and projects the meshes, with an approximate optional muscle overlay. This is a rigid-segment mannequin with no skinned deformation or collision solver.
-3. For a simpler visual, author two distinct source keys with explicit equipment support and paired paths in [machine illustrations](src/exercises/studio/machine-illustrations.js). The illustration is labelled as such and the written instructions remain available. Add videos only with source, rights holder, licence and verified playback.
-4. Generate the manifest, PNGs and Metro index with the Node command above. The checker fails for missing, stale or orphan-referenced files, unknown IDs, non-finite mesh output, malformed pose pairs or invalid video registration. Registered but untested video entries would be reported separately from verified playback. Current registry is empty.
-5. Validate equipment contact and return to setup. Check the front, side and rear camera views for framing and collisions. Verify scrubbing, loop, zoom, backgrounding and reduced motion on device. Obtain separate technique approval.
+Resume a batch by authoring its equipment and motion, then running generation and validation. The generator only writes changed outputs and fails on unknown IDs, malformed paths, missing equipment or invalid projections. Contact sheets show three movement phases in two views. The strict release check exits nonzero until all exercises have production validation. Coverage and release review have separate counts. [Production backlog](EXERCISE_MEDIA_BACKLOG.md)
 
-## Blender and GLB evaluation
+The app uses Expo 58, React 19, React Native 0.88 and the existing SVG renderer, with gestures through PanResponder. Expo GL, Fiber native and Three.js would enable GPU rendering and skinned glTF animation, but the current build has no Expo GL. A new backend has not been profiled on physical Android. React Native WebGPU was therefore not introduced. Keep the current renderer until a professional character and an isolated performance comparison justify a switch. [Fiber native](https://r3f.docs.pmnd.rs/getting-started/installation) · [Expo GL](https://docs.expo.dev/versions/latest/sdk/gl-view/) · [Khronos glTF](https://registry.khronos.org/glTF/)
 
-Blender was unavailable on this host. The executed generator produced real PNG thumbnails and the per-ID manifest. The app renders original 3D geometry directly from exercise definitions. No GLB, animation export or video was generated.
+## Blender production
 
-If introducing a skinned pipeline, keep a shared metric-scale armature with IK targets for hands and feet and separate equipment pivots. Use Blender Python to validate armature, targets and clip names before export. Bake motion to pose-bone and equipment transforms, inspect the exported clip in a standalone glTF viewer and compare contact markers at setup, mid-rep, end range and restart. Export compact GLB and an independently reviewed, captioned MP4 for devices that cannot render interactive models. Re-check joint lengths, retargeting, frame pacing and memory before choosing an in-app GL renderer. [Blender glTF exporter](https://docs.blender.org/manual/en/5.1/addons/import_export/scene_gltf2.html) · [Khronos glTF](https://registry.khronos.org/glTF/)
+Blender 5.3.0 ran from `/Applications/Blender.app/Contents/MacOS/Blender`. Background execution imports the pinned MakeHuman/MPFB assets, builds the provided Game Engine deform skeleton, trims the skin to four influences, and bakes each movement in Blender. Analytical two-bone targets from existing motion definitions drive the retarget. The Blender stage creates matching equipment parts and keys their positions, directions and scales. Rigify and the MPFB Blender extension were evaluated as authoring aids. This run uses the MPFB source data directly and requires no extension installation. [MPFB asset licence](https://github.com/makehumancommunity/mpfb2/blob/3dd4b202ab5c2f1ac47e391d89302e0258ca3803/LICENSE.ASSETS.md) · [MPFB rig choices](https://static.makehumancommunity.org/mpfb/docs/characters/rig.html) · [Blender glTF exporter](https://docs.blender.org/manual/en/5.1/addons/import_export/scene_gltf2.html)
 
-The current batch keeps the existing native dependencies and EAS runtime policy. A future native GL or video player needs its own compatibility assessment.
+```sh
+node tools/exercise-blender/produce.cjs --batch machines
+node tools/exercise-blender/produce.cjs --batch cables cable-face-pull
+npm run media:generate:3d
+npm run media:blender:validate -- /tmp/formfit-blender-qa
+npm run media:validate:3d
+node tools/exercise-blender/update-provenance.cjs
+node tools/exercise-blender/track-production.cjs
+```
+
+Each asset has a source fingerprint. Blender resumes completed clips when their outputs and fingerprints match. A topology change requires rebuilding all clips to keep the shared vertex index consistent. Editable production scenes live in `tools/exercise-blender/production-scenes`, and authoring GLBs contain the skeleton, skin weights, animation and keyed props. The runtime loads the shared triangle index and the selected clip’s compact 25-sample deformation and equipment tracks. [Batch logs and visual sheets](tools/exercise-blender/production-reports)

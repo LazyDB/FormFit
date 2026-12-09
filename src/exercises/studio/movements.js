@@ -1,4 +1,5 @@
 const { add, bend } = require('./geometry');
+const { floorDefinitions } = require('./floor-movements');
 const { machineDefinitions } = require('./machines');
 
 function standing(amount, type) {
@@ -94,6 +95,9 @@ function inclinePush(amount) {
 }
 const definitions = {
   ...machineDefinitions,
+  ...floorDefinitions,
+  legpress: { model: 'plate-loaded-45-degree-leg-press', camera: -96, elevation: 14 },
+  'wall-push-hold': { model:'wall', pose:t=>wallPush(t*.27), camera:-68, timed:true, duration:10000 },
   inclinepush: { model: 'raised-bench', pose: inclinePush, camera: 65, phase: 'Lower towards the support' },
   lateral: { model: 'dumbbells', pose: lateralRaise, camera: 20, phase: 'Raise slightly forward of your sides' },
   wallpush: { model: 'wall', pose: wallPush, camera: -68, phase: 'Lower towards the wall' },
@@ -102,6 +106,10 @@ const definitions = {
   'db-hammer-curl': { model: 'dumbbells', pose: amount => standing(amount,'hammer'), camera: 40, phase: 'Curl with palms facing in' },
   calf: { model: 'floor', pose: amount => standing(amount,'calf'), camera: 55, phase: 'Rise through the balls of your feet' },
 };
+for (const [id, meta] of Object.entries(require('./blender/index.json'))) {
+  if (meta.batch) definitions[id] = { ...definitions[id], model: meta.model,
+    camera: meta.camera, elevation: meta.elevation, timed: meta.timed, bakedEquipment: true };
+}
 const clamp = value => Math.min(1,Math.max(0,value));
 function phaseAt(timeline) { return (1-Math.cos(2*Math.PI*clamp(timeline)))/2; }
 function nextFrame(position, delta, speed, guided, loop = true) {

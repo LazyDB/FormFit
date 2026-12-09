@@ -1,0 +1,518 @@
+ ArchWarn: ARCH_CACHE_LINE_SIZE != Arch_ObtainCacheLineSize()
+ Function: Arch_ValidateAssumptions
+     File: /Users/jonas/blender-dev-deps/build_darwin/deps_arm64/build/usd/src/external_usd/pxr/base/arch/assumptions.cpp
+     Line: 140
+/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/produce.py:43: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  item.use_nodes = True
+19:43:25 | INFO: Data are loaded, start creating Blender stuff
+19:43:25 | INFO: Blender create Mesh node cable-crossover-frame_0
+19:43:25 | INFO: Blender create Mesh node cable-crossover-frame_1
+19:43:25 | INFO: Blender create Mesh node cable-crossover-frame_2
+19:43:25 | INFO: Blender create Mesh node cable-crossover-frame_3
+19:43:25 | INFO: Blender create Mesh node cable-crossover-frame_4
+19:43:25 | INFO: glTF import finished in 0.02s
+00:00.634  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64707_7285314e013c0a900edc318a485585e2.png.png"
+Info: Saved copy as "triceps.blend"
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/lib/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/lib/libbf_intern_meshopt_bridge.dylib
+19:43:25 | INFO: Starting glTF 2.0 export
+19:43:25 | INFO: Extracting primitive: Cylinder.001
+19:43:25 | INFO: Primitives created: 1
+19:43:25 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:25 | INFO: Primitives created: 4
+19:43:25 | INFO: Extracting primitive: L carriage
+19:43:25 | INFO: Primitives created: 3
+19:43:25 | INFO: Extracting primitive: Station frame
+19:43:25 | INFO: Primitives created: 2
+19:43:25 | INFO: Extracting primitive: Cylinder
+19:43:25 | INFO: Primitives created: 1
+19:43:25 | INFO: Finished glTF 2.0 export in 0.18844318389892578 s
+
+Baked triceps 856
+/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/produce.py:43: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  item.use_nodes = True
+19:43:25 | INFO: Data are loaded, start creating Blender stuff
+19:43:25 | INFO: Blender create Mesh node cable-crossover-frame_0
+19:43:25 | INFO: Blender create Mesh node cable-crossover-frame_1
+19:43:25 | INFO: Blender create Mesh node cable-crossover-frame_2
+19:43:25 | INFO: Blender create Mesh node cable-crossover-frame_3
+19:43:25 | INFO: Blender create Mesh node cable-crossover-frame_4
+19:43:25 | INFO: glTF import finished in 0.01s
+00:00.957  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64707_d9aa53fe6921eaf9411fbe7baf7e61f9.png.png"
+Info: Saved copy as "cable-single-row.blend"
+19:43:26 | INFO: Starting glTF 2.0 export
+19:43:26 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:26 | INFO: Primitives created: 4
+19:43:26 | INFO: Extracting primitive: L carriage.001
+19:43:26 | INFO: Primitives created: 3
+19:43:26 | INFO: Extracting primitive: Station frame.001
+19:43:26 | INFO: Primitives created: 2
+19:43:26 | INFO: Extracting primitive: Cylinder.002
+19:43:26 | INFO: Primitives created: 1
+19:43:26 | INFO: Extracting primitive: Cylinder.003
+19:43:26 | INFO: Primitives created: 1
+19:43:26 | INFO: Extracting primitive: Cylinder.004
+19:43:26 | INFO: Primitives created: 1
+19:43:26 | INFO: Extracting primitive: Cylinder.005
+19:43:26 | INFO: Primitives created: 1
+19:43:26 | INFO: Finished glTF 2.0 export in 0.2046799659729004 s
+
+Baked cable-single-row 856
+19:43:26 | INFO: Data are loaded, start creating Blender stuff
+19:43:26 | INFO: Blender create Mesh node cable-crossover-frame_0
+19:43:26 | INFO: Blender create Mesh node cable-crossover-frame_1
+19:43:26 | INFO: Blender create Mesh node cable-crossover-frame_2
+19:43:26 | INFO: Blender create Mesh node cable-crossover-frame_3
+19:43:26 | INFO: Blender create Mesh node cable-crossover-frame_4
+19:43:26 | INFO: glTF import finished in 0.02s
+00:01.304  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64707_49b43995b422869264c6b9929bf82d1d.png.png"
+Info: Saved copy as "cable-high-to-low-fly.blend"
+19:43:26 | INFO: Starting glTF 2.0 export
+19:43:26 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:26 | INFO: Primitives created: 4
+19:43:26 | INFO: Extracting primitive: L carriage
+19:43:26 | INFO: Primitives created: 3
+19:43:26 | INFO: Extracting primitive: Cylinder.001
+19:43:26 | INFO: Primitives created: 1
+19:43:26 | INFO: Extracting primitive: Cylinder.009
+19:43:26 | INFO: Primitives created: 1
+19:43:26 | INFO: Extracting primitive: Cylinder.010
+19:43:26 | INFO: Primitives created: 1
+19:43:26 | INFO: Extracting primitive: Cylinder.011
+19:43:26 | INFO: Primitives created: 1
+19:43:26 | INFO: Extracting primitive: R carriage
+19:43:26 | INFO: Primitives created: 3
+19:43:26 | INFO: Extracting primitive: Cylinder
+19:43:26 | INFO: Primitives created: 1
+19:43:26 | INFO: Extracting primitive: Cylinder.006
+19:43:26 | INFO: Primitives created: 1
+19:43:26 | INFO: Extracting primitive: Cylinder.007
+19:43:26 | INFO: Primitives created: 1
+19:43:26 | INFO: Extracting primitive: Cylinder.008
+19:43:26 | INFO: Primitives created: 1
+19:43:26 | INFO: Extracting primitive: Station frame
+19:43:26 | INFO: Primitives created: 3
+19:43:26 | INFO: Finished glTF 2.0 export in 0.21181511878967285 s
+
+Baked cable-high-to-low-fly 856
+19:43:26 | INFO: Data are loaded, start creating Blender stuff
+19:43:26 | INFO: Blender create Mesh node cable-crossover-frame_0
+19:43:26 | INFO: Blender create Mesh node cable-crossover-frame_1
+19:43:26 | INFO: Blender create Mesh node cable-crossover-frame_2
+19:43:26 | INFO: Blender create Mesh node cable-crossover-frame_3
+19:43:26 | INFO: Blender create Mesh node cable-crossover-frame_4
+19:43:26 | INFO: glTF import finished in 0.01s
+00:01.659  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64707_e33e71ee27aac52c7fdb8a3e497c7b11.png.png"
+Info: Saved copy as "cable-low-to-high-fly.blend"
+19:43:26 | INFO: Starting glTF 2.0 export
+19:43:26 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:26 | INFO: Primitives created: 4
+19:43:26 | INFO: Extracting primitive: L carriage.001
+19:43:26 | INFO: Primitives created: 3
+19:43:26 | INFO: Extracting primitive: Cylinder.003
+19:43:26 | INFO: Primitives created: 1
+19:43:26 | INFO: Extracting primitive: Cylinder.013
+19:43:26 | INFO: Primitives created: 1
+19:43:26 | INFO: Extracting primitive: Cylinder.014
+19:43:26 | INFO: Primitives created: 1
+19:43:26 | INFO: Extracting primitive: Cylinder.015
+19:43:26 | INFO: Primitives created: 1
+19:43:26 | INFO: Extracting primitive: R carriage.001
+19:43:26 | INFO: Primitives created: 3
+19:43:26 | INFO: Extracting primitive: Cylinder.002
+19:43:26 | INFO: Primitives created: 1
+19:43:26 | INFO: Extracting primitive: Cylinder.004
+19:43:26 | INFO: Primitives created: 1
+19:43:26 | INFO: Extracting primitive: Cylinder.005
+19:43:26 | INFO: Primitives created: 1
+19:43:26 | INFO: Extracting primitive: Cylinder.012
+19:43:26 | INFO: Primitives created: 1
+19:43:26 | INFO: Extracting primitive: Station frame.001
+19:43:26 | INFO: Primitives created: 3
+19:43:26 | INFO: Finished glTF 2.0 export in 0.20686006546020508 s
+
+Baked cable-low-to-high-fly 856
+19:43:26 | INFO: Data are loaded, start creating Blender stuff
+19:43:26 | INFO: Blender create Mesh node cable-crossover-frame_0
+19:43:26 | INFO: Blender create Mesh node cable-crossover-frame_1
+19:43:26 | INFO: Blender create Mesh node cable-crossover-frame_2
+19:43:26 | INFO: Blender create Mesh node cable-crossover-frame_3
+19:43:26 | INFO: Blender create Mesh node cable-crossover-frame_4
+19:43:26 | INFO: glTF import finished in 0.01s
+00:02.009  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64707_cc5f485eab72d0251872c532b4332f42.png.png"
+Info: Saved copy as "cable-standing-press.blend"
+19:43:27 | INFO: Starting glTF 2.0 export
+19:43:27 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:27 | INFO: Primitives created: 4
+19:43:27 | INFO: Extracting primitive: L carriage
+19:43:27 | INFO: Primitives created: 3
+19:43:27 | INFO: Extracting primitive: Cylinder.001
+19:43:27 | INFO: Primitives created: 1
+19:43:27 | INFO: Extracting primitive: Cylinder.009
+19:43:27 | INFO: Primitives created: 1
+19:43:27 | INFO: Extracting primitive: Cylinder.010
+19:43:27 | INFO: Primitives created: 1
+19:43:27 | INFO: Extracting primitive: Cylinder.011
+19:43:27 | INFO: Primitives created: 1
+19:43:27 | INFO: Extracting primitive: R carriage
+19:43:27 | INFO: Primitives created: 3
+19:43:27 | INFO: Extracting primitive: Cylinder
+19:43:27 | INFO: Primitives created: 1
+19:43:27 | INFO: Extracting primitive: Cylinder.006
+19:43:27 | INFO: Primitives created: 1
+19:43:27 | INFO: Extracting primitive: Cylinder.007
+19:43:27 | INFO: Primitives created: 1
+19:43:27 | INFO: Extracting primitive: Cylinder.008
+19:43:27 | INFO: Primitives created: 1
+19:43:27 | INFO: Extracting primitive: Station frame
+19:43:27 | INFO: Primitives created: 3
+19:43:27 | INFO: Finished glTF 2.0 export in 0.2241201400756836 s
+
+Baked cable-standing-press 856
+19:43:27 | INFO: Data are loaded, start creating Blender stuff
+19:43:27 | INFO: Blender create Mesh node cable-crossover-frame_0
+19:43:27 | INFO: Blender create Mesh node cable-crossover-frame_1
+19:43:27 | INFO: Blender create Mesh node cable-crossover-frame_2
+19:43:27 | INFO: Blender create Mesh node cable-crossover-frame_3
+19:43:27 | INFO: Blender create Mesh node cable-crossover-frame_4
+19:43:27 | INFO: glTF import finished in 0.01s
+00:02.361  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64707_3f6049048f61591e146887c5a847bf97.png.png"
+Info: Saved copy as "cable-face-pull.blend"
+19:43:27 | INFO: Starting glTF 2.0 export
+19:43:27 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:27 | INFO: Primitives created: 4
+19:43:27 | INFO: Extracting primitive: L carriage.001
+19:43:27 | INFO: Primitives created: 3
+19:43:27 | INFO: Extracting primitive: Cylinder.004
+19:43:27 | INFO: Primitives created: 1
+19:43:27 | INFO: Extracting primitive: Cylinder.003
+19:43:27 | INFO: Primitives created: 1
+19:43:27 | INFO: Extracting primitive: Station frame.001
+19:43:27 | INFO: Primitives created: 2
+19:43:27 | INFO: Extracting primitive: Cylinder.002
+19:43:27 | INFO: Primitives created: 1
+19:43:27 | INFO: Finished glTF 2.0 export in 0.19403767585754395 s
+
+Baked cable-face-pull 856
+19:43:27 | INFO: Data are loaded, start creating Blender stuff
+19:43:27 | INFO: Blender create Mesh node cable-crossover-frame_0
+19:43:27 | INFO: Blender create Mesh node cable-crossover-frame_1
+19:43:27 | INFO: Blender create Mesh node cable-crossover-frame_2
+19:43:27 | INFO: Blender create Mesh node cable-crossover-frame_3
+19:43:27 | INFO: Blender create Mesh node cable-crossover-frame_4
+19:43:27 | INFO: glTF import finished in 0.01s
+00:02.680  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64707_d13bf15866c0490b703b6c9215aed743.png.png"
+Info: Saved copy as "cable-lateral-raise.blend"
+19:43:27 | INFO: Starting glTF 2.0 export
+19:43:27 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:27 | INFO: Primitives created: 4
+19:43:27 | INFO: Extracting primitive: L carriage
+19:43:27 | INFO: Primitives created: 3
+19:43:27 | INFO: Extracting primitive: Station frame
+19:43:27 | INFO: Primitives created: 2
+19:43:27 | INFO: Extracting primitive: Cylinder
+19:43:27 | INFO: Primitives created: 1
+19:43:27 | INFO: Extracting primitive: Cylinder.001
+19:43:27 | INFO: Primitives created: 1
+19:43:27 | INFO: Extracting primitive: Cylinder.005
+19:43:27 | INFO: Primitives created: 1
+19:43:27 | INFO: Extracting primitive: Cylinder.006
+19:43:27 | INFO: Primitives created: 1
+19:43:27 | INFO: Finished glTF 2.0 export in 0.1961219310760498 s
+
+Baked cable-lateral-raise 856
+19:43:27 | INFO: Data are loaded, start creating Blender stuff
+19:43:27 | INFO: Blender create Mesh node cable-crossover-frame_0
+19:43:27 | INFO: Blender create Mesh node cable-crossover-frame_1
+19:43:27 | INFO: Blender create Mesh node cable-crossover-frame_2
+19:43:27 | INFO: Blender create Mesh node cable-crossover-frame_3
+19:43:28 | INFO: Blender create Mesh node cable-crossover-frame_4
+19:43:28 | INFO: glTF import finished in 0.01s
+00:02.999  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64707_31ed1fc5ca1caf317399d7a703b443d7.png.png"
+Info: Saved copy as "cable-straight-pulldown.blend"
+19:43:28 | INFO: Starting glTF 2.0 export
+19:43:28 | INFO: Extracting primitive: Cylinder.003
+19:43:28 | INFO: Primitives created: 1
+19:43:28 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:28 | INFO: Primitives created: 4
+19:43:28 | INFO: Extracting primitive: L carriage.001
+19:43:28 | INFO: Primitives created: 3
+19:43:28 | INFO: Extracting primitive: Station frame.001
+19:43:28 | INFO: Primitives created: 2
+19:43:28 | INFO: Extracting primitive: Cylinder.002
+19:43:28 | INFO: Primitives created: 1
+19:43:28 | INFO: Finished glTF 2.0 export in 0.20166397094726562 s
+
+Baked cable-straight-pulldown 856
+19:43:28 | INFO: Data are loaded, start creating Blender stuff
+19:43:28 | INFO: Blender create Mesh node cable-crossover-frame_0
+19:43:28 | INFO: Blender create Mesh node cable-crossover-frame_1
+19:43:28 | INFO: Blender create Mesh node cable-crossover-frame_2
+19:43:28 | INFO: Blender create Mesh node cable-crossover-frame_3
+19:43:28 | INFO: Blender create Mesh node cable-crossover-frame_4
+19:43:28 | INFO: glTF import finished in 0.01s
+00:03.324  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64707_7b4a624003263ceaecae6fdf19648446.png.png"
+Info: Saved copy as "cable-kneeling-pulldown.blend"
+19:43:28 | INFO: Starting glTF 2.0 export
+19:43:28 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:28 | INFO: Primitives created: 4
+19:43:28 | INFO: Extracting primitive: L carriage
+19:43:28 | INFO: Primitives created: 3
+19:43:28 | INFO: Extracting primitive: Station frame
+19:43:28 | INFO: Primitives created: 2
+19:43:28 | INFO: Extracting primitive: Cylinder
+19:43:28 | INFO: Primitives created: 1
+19:43:28 | INFO: Extracting primitive: Cylinder.001
+19:43:28 | INFO: Primitives created: 1
+19:43:28 | INFO: Extracting primitive: Cylinder.004
+19:43:28 | INFO: Primitives created: 1
+19:43:28 | INFO: Extracting primitive: Cylinder.005
+19:43:28 | INFO: Primitives created: 1
+19:43:28 | INFO: Finished glTF 2.0 export in 0.1942760944366455 s
+
+Baked cable-kneeling-pulldown 856
+19:43:28 | INFO: Data are loaded, start creating Blender stuff
+19:43:28 | INFO: Blender create Mesh node cable-crossover-frame_0
+19:43:28 | INFO: Blender create Mesh node cable-crossover-frame_1
+19:43:28 | INFO: Blender create Mesh node cable-crossover-frame_2
+19:43:28 | INFO: Blender create Mesh node cable-crossover-frame_3
+19:43:28 | INFO: Blender create Mesh node cable-crossover-frame_4
+19:43:28 | INFO: glTF import finished in 0.01s
+00:03.641  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64707_92dccedc149945e117c3dc7bf089dbc4.png.png"
+Info: Saved copy as "cable-curl.blend"
+19:43:28 | INFO: Starting glTF 2.0 export
+19:43:28 | INFO: Extracting primitive: Cylinder.003
+19:43:28 | INFO: Primitives created: 1
+19:43:28 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:28 | INFO: Primitives created: 4
+19:43:28 | INFO: Extracting primitive: L carriage.001
+19:43:28 | INFO: Primitives created: 3
+19:43:28 | INFO: Extracting primitive: Station frame.001
+19:43:28 | INFO: Primitives created: 2
+19:43:28 | INFO: Extracting primitive: Cylinder.002
+19:43:28 | INFO: Primitives created: 1
+19:43:28 | INFO: Finished glTF 2.0 export in 0.18820810317993164 s
+
+Baked cable-curl 856
+19:43:28 | INFO: Data are loaded, start creating Blender stuff
+19:43:28 | INFO: Blender create Mesh node cable-crossover-frame_0
+19:43:28 | INFO: Blender create Mesh node cable-crossover-frame_1
+19:43:28 | INFO: Blender create Mesh node cable-crossover-frame_2
+19:43:28 | INFO: Blender create Mesh node cable-crossover-frame_3
+19:43:28 | INFO: Blender create Mesh node cable-crossover-frame_4
+19:43:28 | INFO: glTF import finished in 0.01s
+00:03.951  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64707_c908f90f01bc45c7eee5debe942f4f3a.png.png"
+Info: Saved copy as "cable-rope-hammer.blend"
+19:43:29 | INFO: Starting glTF 2.0 export
+19:43:29 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:29 | INFO: Primitives created: 4
+19:43:29 | INFO: Extracting primitive: L carriage
+19:43:29 | INFO: Primitives created: 3
+19:43:29 | INFO: Extracting primitive: Cylinder.004
+19:43:29 | INFO: Primitives created: 1
+19:43:29 | INFO: Extracting primitive: Cylinder.001
+19:43:29 | INFO: Primitives created: 1
+19:43:29 | INFO: Extracting primitive: Station frame
+19:43:29 | INFO: Primitives created: 2
+19:43:29 | INFO: Extracting primitive: Cylinder
+19:43:29 | INFO: Primitives created: 1
+19:43:29 | INFO: Finished glTF 2.0 export in 0.1924118995666504 s
+
+Baked cable-rope-hammer 856
+19:43:29 | INFO: Data are loaded, start creating Blender stuff
+19:43:29 | INFO: Blender create Mesh node cable-crossover-frame_0
+19:43:29 | INFO: Blender create Mesh node cable-crossover-frame_1
+19:43:29 | INFO: Blender create Mesh node cable-crossover-frame_2
+19:43:29 | INFO: Blender create Mesh node cable-crossover-frame_3
+19:43:29 | INFO: Blender create Mesh node cable-crossover-frame_4
+19:43:29 | INFO: glTF import finished in 0.01s
+00:04.270  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64707_94a90fbab09f376d42370a55816b10c6.png.png"
+Info: Saved copy as "cable-overhead-triceps.blend"
+19:43:29 | INFO: Starting glTF 2.0 export
+19:43:29 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:29 | INFO: Primitives created: 4
+19:43:29 | INFO: Extracting primitive: L carriage.001
+19:43:29 | INFO: Primitives created: 3
+19:43:29 | INFO: Extracting primitive: Cylinder.005
+19:43:29 | INFO: Primitives created: 1
+19:43:29 | INFO: Extracting primitive: Cylinder.003
+19:43:29 | INFO: Primitives created: 1
+19:43:29 | INFO: Extracting primitive: Station frame.001
+19:43:29 | INFO: Primitives created: 2
+19:43:29 | INFO: Extracting primitive: Cylinder.002
+19:43:29 | INFO: Primitives created: 1
+19:43:29 | INFO: Finished glTF 2.0 export in 0.20558524131774902 s
+
+Baked cable-overhead-triceps 856
+19:43:29 | INFO: Data are loaded, start creating Blender stuff
+19:43:29 | INFO: Blender create Mesh node cable-crossover-frame_0
+19:43:29 | INFO: Blender create Mesh node cable-crossover-frame_1
+19:43:29 | INFO: Blender create Mesh node cable-crossover-frame_2
+19:43:29 | INFO: Blender create Mesh node cable-crossover-frame_3
+19:43:29 | INFO: Blender create Mesh node cable-crossover-frame_4
+19:43:29 | INFO: glTF import finished in 0.01s
+00:04.602  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64707_f068c11278d229a857594b458654a51d.png.png"
+Info: Saved copy as "cable-pull-through.blend"
+19:43:29 | INFO: Starting glTF 2.0 export
+19:43:29 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:29 | INFO: Primitives created: 4
+19:43:29 | INFO: Extracting primitive: L carriage
+19:43:29 | INFO: Primitives created: 3
+19:43:29 | INFO: Extracting primitive: Cylinder.004
+19:43:29 | INFO: Primitives created: 1
+19:43:29 | INFO: Extracting primitive: Cylinder.001
+19:43:29 | INFO: Primitives created: 1
+19:43:29 | INFO: Extracting primitive: Station frame
+19:43:29 | INFO: Primitives created: 2
+19:43:29 | INFO: Extracting primitive: Cylinder
+19:43:29 | INFO: Primitives created: 1
+19:43:29 | INFO: Finished glTF 2.0 export in 0.1953270435333252 s
+
+Baked cable-pull-through 856
+19:43:29 | INFO: Data are loaded, start creating Blender stuff
+19:43:29 | INFO: Blender create Mesh node cable-crossover-frame_0
+19:43:29 | INFO: Blender create Mesh node cable-crossover-frame_1
+19:43:29 | INFO: Blender create Mesh node cable-crossover-frame_2
+19:43:29 | INFO: Blender create Mesh node cable-crossover-frame_3
+19:43:29 | INFO: Blender create Mesh node cable-crossover-frame_4
+19:43:29 | INFO: glTF import finished in 0.02s
+00:04.916  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64707_32496cbe05c05fa84fd2e170c04eba79.png.png"
+Info: Saved copy as "cable-kickback.blend"
+19:43:30 | INFO: Starting glTF 2.0 export
+19:43:30 | INFO: Extracting primitive: Cylinder.003
+19:43:30 | INFO: Primitives created: 1
+19:43:30 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:30 | INFO: Primitives created: 4
+19:43:30 | INFO: Extracting primitive: L carriage.001
+19:43:30 | INFO: Primitives created: 3
+19:43:30 | INFO: Extracting primitive: Station frame.001
+19:43:30 | INFO: Primitives created: 2
+19:43:30 | INFO: Extracting primitive: Cylinder.002
+19:43:30 | INFO: Primitives created: 1
+19:43:30 | INFO: Finished glTF 2.0 export in 0.18865275382995605 s
+
+Baked cable-kickback 856
+19:43:30 | INFO: Data are loaded, start creating Blender stuff
+19:43:30 | INFO: Blender create Mesh node cable-crossover-frame_0
+19:43:30 | INFO: Blender create Mesh node cable-crossover-frame_1
+19:43:30 | INFO: Blender create Mesh node cable-crossover-frame_2
+19:43:30 | INFO: Blender create Mesh node cable-crossover-frame_3
+19:43:30 | INFO: Blender create Mesh node cable-crossover-frame_4
+19:43:30 | INFO: glTF import finished in 0.01s
+00:05.225  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64707_ec093bc4f6e0815ab5873169e966fcc5.png.png"
+Info: Saved copy as "cable-hip-abduction.blend"
+19:43:30 | INFO: Starting glTF 2.0 export
+19:43:30 | INFO: Extracting primitive: Cylinder.001
+19:43:30 | INFO: Primitives created: 1
+19:43:30 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:30 | INFO: Primitives created: 4
+19:43:30 | INFO: Extracting primitive: L carriage
+19:43:30 | INFO: Primitives created: 3
+19:43:30 | INFO: Extracting primitive: Station frame
+19:43:30 | INFO: Primitives created: 2
+19:43:30 | INFO: Extracting primitive: Cylinder
+19:43:30 | INFO: Primitives created: 1
+19:43:30 | INFO: Finished glTF 2.0 export in 0.2011089324951172 s
+
+Baked cable-hip-abduction 856
+19:43:30 | INFO: Data are loaded, start creating Blender stuff
+19:43:30 | INFO: Blender create Mesh node cable-crossover-frame_0
+19:43:30 | INFO: Blender create Mesh node cable-crossover-frame_1
+19:43:30 | INFO: Blender create Mesh node cable-crossover-frame_2
+19:43:30 | INFO: Blender create Mesh node cable-crossover-frame_3
+19:43:30 | INFO: Blender create Mesh node cable-crossover-frame_4
+19:43:30 | INFO: glTF import finished in 0.01s
+00:05.550  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64707_96763f11582c136858ce6cb5ab983745.png.png"
+Info: Saved copy as "cable-pallof.blend"
+19:43:30 | INFO: Starting glTF 2.0 export
+19:43:30 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:30 | INFO: Primitives created: 4
+19:43:30 | INFO: Extracting primitive: L carriage.001
+19:43:30 | INFO: Primitives created: 3
+19:43:30 | INFO: Extracting primitive: Cylinder.003
+19:43:30 | INFO: Primitives created: 1
+19:43:30 | INFO: Extracting primitive: Station frame.001
+19:43:30 | INFO: Primitives created: 2
+19:43:30 | INFO: Extracting primitive: Cylinder.002
+19:43:30 | INFO: Primitives created: 1
+19:43:30 | INFO: Finished glTF 2.0 export in 0.1886589527130127 s
+
+Baked cable-pallof 856
+19:43:30 | INFO: Data are loaded, start creating Blender stuff
+19:43:30 | INFO: Blender create Mesh node cable-crossover-frame_0
+19:43:30 | INFO: Blender create Mesh node cable-crossover-frame_1
+19:43:30 | INFO: Blender create Mesh node cable-crossover-frame_2
+19:43:30 | INFO: Blender create Mesh node cable-crossover-frame_3
+19:43:30 | INFO: Blender create Mesh node cable-crossover-frame_4
+19:43:30 | INFO: glTF import finished in 0.01s
+00:05.868  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64707_86b53bd8d8edc3bba02b9735415b55c1.png.png"
+Info: Saved copy as "cable-wood-chop.blend"
+19:43:30 | INFO: Starting glTF 2.0 export
+19:43:30 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:30 | INFO: Primitives created: 4
+19:43:30 | INFO: Extracting primitive: L carriage
+19:43:30 | INFO: Primitives created: 3
+19:43:30 | INFO: Extracting primitive: Cylinder.001
+19:43:30 | INFO: Primitives created: 1
+19:43:30 | INFO: Extracting primitive: Station frame
+19:43:30 | INFO: Primitives created: 2
+19:43:30 | INFO: Extracting primitive: Cylinder
+19:43:30 | INFO: Primitives created: 1
+19:43:31 | INFO: Finished glTF 2.0 export in 0.19035100936889648 s
+
+Baked cable-wood-chop 856
+19:43:31 | INFO: Data are loaded, start creating Blender stuff
+19:43:31 | INFO: Blender create Mesh node cable-crossover-frame_0
+19:43:31 | INFO: Blender create Mesh node cable-crossover-frame_1
+19:43:31 | INFO: Blender create Mesh node cable-crossover-frame_2
+19:43:31 | INFO: Blender create Mesh node cable-crossover-frame_3
+19:43:31 | INFO: Blender create Mesh node cable-crossover-frame_4
+19:43:31 | INFO: glTF import finished in 0.01s
+00:06.184  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64707_569f56c6754a3a64383cbf388a1444b7.png.png"
+Info: Saved copy as "cable-crunch.blend"
+19:43:31 | INFO: Starting glTF 2.0 export
+19:43:31 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:31 | INFO: Primitives created: 4
+19:43:31 | INFO: Extracting primitive: L carriage.001
+19:43:31 | INFO: Primitives created: 3
+19:43:31 | INFO: Extracting primitive: Cylinder.004
+19:43:31 | INFO: Primitives created: 1
+19:43:31 | INFO: Extracting primitive: Cylinder.003
+19:43:31 | INFO: Primitives created: 1
+19:43:31 | INFO: Extracting primitive: Station frame.001
+19:43:31 | INFO: Primitives created: 2
+19:43:31 | INFO: Extracting primitive: Cylinder.002
+19:43:31 | INFO: Primitives created: 1
+19:43:31 | INFO: Finished glTF 2.0 export in 0.1940169334411621 s
+
+Baked cable-crunch 856
+19:43:31 | INFO: Data are loaded, start creating Blender stuff
+19:43:31 | INFO: Blender create Mesh node cable-crossover-frame_0
+19:43:31 | INFO: Blender create Mesh node cable-crossover-frame_1
+19:43:31 | INFO: Blender create Mesh node cable-crossover-frame_2
+19:43:31 | INFO: Blender create Mesh node cable-crossover-frame_3
+19:43:31 | INFO: Blender create Mesh node cable-crossover-frame_4
+19:43:31 | INFO: glTF import finished in 0.01s
+00:06.516  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64707_bcf480d09fafd3b6d6354a17e9a2d6f3.png.png"
+Info: Saved copy as "cable-front-raise.blend"
+19:43:31 | INFO: Starting glTF 2.0 export
+19:43:31 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:31 | INFO: Primitives created: 4
+19:43:31 | INFO: Extracting primitive: L carriage
+19:43:31 | INFO: Primitives created: 3
+19:43:31 | INFO: Extracting primitive: Station frame
+19:43:31 | INFO: Primitives created: 2
+19:43:31 | INFO: Extracting primitive: Cylinder
+19:43:31 | INFO: Primitives created: 1
+19:43:31 | INFO: Extracting primitive: Cylinder.001
+19:43:31 | INFO: Primitives created: 1
+19:43:31 | INFO: Extracting primitive: Cylinder.005
+19:43:31 | INFO: Primitives created: 1
+19:43:31 | INFO: Extracting primitive: Cylinder.006
+19:43:31 | INFO: Primitives created: 1
+19:43:31 | INFO: Finished glTF 2.0 export in 0.1939539909362793 s
+
+Baked cable-front-raise 856
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit

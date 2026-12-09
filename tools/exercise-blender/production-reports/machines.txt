@@ -1,0 +1,992 @@
+ ArchWarn: ARCH_CACHE_LINE_SIZE != Arch_ObtainCacheLineSize()
+ Function: Arch_ValidateAssumptions
+     File: /Users/jonas/blender-dev-deps/build_darwin/deps_arm64/build/usd/src/external_usd/pxr/base/arch/assumptions.cpp
+     Line: 140
+/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/produce.py:43: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  item.use_nodes = True
+19:43:15 | INFO: Data are loaded, start creating Blender stuff
+19:43:15 | INFO: Blender create Mesh node Cable - Cable, black nylon coated
+19:43:15 | INFO: Blender create Mesh node Frame, pivot post, thigh-pad post and handles - Frame, graphite powder coat
+19:43:15 | INFO: Blender create Mesh node Guide rods and bumpers - Chrome guide rods and bars
+19:43:15 | INFO: Blender create Mesh node Guide rods and bumpers - Rubber bumpers and treads
+19:43:15 | INFO: Blender create Mesh node Handle grips - Foam grips
+19:43:15 | INFO: Blender create Mesh node Lever arm with cam (leg curl) - Frame, graphite powder coat
+19:43:15 | INFO: Blender create Mesh node Lower-leg roller pad - Upholstery, black vinyl
+19:43:15 | INFO: Blender create Mesh node Seat, back and thigh pad - Upholstery, black vinyl
+19:43:15 | INFO: Blender create Mesh node Selector pin - Pin knobs and safety levers, red
+19:43:15 | INFO: Blender create Mesh node Selector pin - Steel (carriages, hooks, eyes, knurl)
+19:43:15 | INFO: Blender create Mesh node Stack shroud - Stack shroud, black powder coat
+19:43:15 | INFO: Blender create Mesh node Stack tower frame, top arm and pulleys - Frame, graphite powder coat
+19:43:15 | INFO: Blender create Mesh node Stack tower frame, top arm and pulleys - Pulleys, black nylon
+19:43:15 | INFO: Blender create Mesh node Weight stack, 16 plain plates and head plate - Chrome guide rods and bars
+19:43:15 | INFO: Blender create Mesh node Weight stack, 16 plain plates and head plate - Steel (carriages, hooks, eyes, knurl)
+19:43:15 | INFO: Blender create Mesh node Weight stack, 16 plain plates and head plate - Weight stack plates, plain steel (no numbers)
+19:43:15 | INFO: glTF import finished in 0.06s
+00:01.108  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64694_86ec2e839ea81fe9d35add5038db293d.png.png"
+Info: Saved copy as "legcurl.blend"
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/lib/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/lib/libbf_intern_meshopt_bridge.dylib
+19:43:15 | INFO: Starting glTF 2.0 export
+19:43:15 | INFO: Extracting primitive: Cylinder
+19:43:15 | INFO: Primitives created: 1
+19:43:15 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:15 | INFO: Primitives created: 4
+19:43:15 | INFO: Extracting primitive: Knee lever, cam and roller
+19:43:15 | INFO: Primitives created: 2
+19:43:15 | INFO: Extracting primitive: Cylinder.001
+19:43:15 | INFO: Primitives created: 1
+19:43:15 | INFO: Extracting primitive: Selected plates
+19:43:15 | INFO: Primitives created: 2
+19:43:15 | INFO: Extracting primitive: Cylinder.002
+19:43:15 | INFO: Primitives created: 1
+19:43:15 | INFO: Extracting primitive: Station frame
+19:43:15 | INFO: Primitives created: 4
+19:43:15 | INFO: Finished glTF 2.0 export in 0.22259211540222168 s
+
+Baked legcurl 856
+/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/produce.py:43: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  item.use_nodes = True
+19:43:15 | INFO: Data are loaded, start creating Blender stuff
+19:43:15 | INFO: Blender create Mesh node Cable - Cable, black nylon coated
+19:43:15 | INFO: Blender create Mesh node Frame, pivot post, thigh-pad post and handles - Frame, graphite powder coat
+19:43:15 | INFO: Blender create Mesh node Guide rods and bumpers - Chrome guide rods and bars
+19:43:15 | INFO: Blender create Mesh node Guide rods and bumpers - Rubber bumpers and treads
+19:43:15 | INFO: Blender create Mesh node Handle grips - Foam grips
+19:43:15 | INFO: Blender create Mesh node Lever arm with cam (leg extension) - Frame, graphite powder coat
+19:43:15 | INFO: Blender create Mesh node Lower-leg roller pad - Upholstery, black vinyl
+19:43:15 | INFO: Blender create Mesh node Seat, back and thigh pad - Upholstery, black vinyl
+19:43:15 | INFO: Blender create Mesh node Selector pin - Pin knobs and safety levers, red
+19:43:15 | INFO: Blender create Mesh node Selector pin - Steel (carriages, hooks, eyes, knurl)
+19:43:15 | INFO: Blender create Mesh node Stack shroud - Stack shroud, black powder coat
+19:43:15 | INFO: Blender create Mesh node Stack tower frame, top arm and pulleys - Frame, graphite powder coat
+19:43:15 | INFO: Blender create Mesh node Stack tower frame, top arm and pulleys - Pulleys, black nylon
+19:43:15 | INFO: Blender create Mesh node Weight stack, 16 plain plates and head plate - Chrome guide rods and bars
+19:43:15 | INFO: Blender create Mesh node Weight stack, 16 plain plates and head plate - Steel (carriages, hooks, eyes, knurl)
+19:43:15 | INFO: Blender create Mesh node Weight stack, 16 plain plates and head plate - Weight stack plates, plain steel (no numbers)
+19:43:15 | INFO: glTF import finished in 0.05s
+00:01.668  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64694_3d10606aa9a5c0ef801cdd189f19b31b.png.png"
+Info: Saved copy as "leg-extension.blend"
+19:43:16 | INFO: Starting glTF 2.0 export
+19:43:16 | INFO: Extracting primitive: Cylinder.003
+19:43:16 | INFO: Primitives created: 1
+19:43:16 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:16 | INFO: Primitives created: 4
+19:43:16 | INFO: Extracting primitive: Knee lever, cam and roller.001
+19:43:16 | INFO: Primitives created: 2
+19:43:16 | INFO: Extracting primitive: Cylinder.004
+19:43:16 | INFO: Primitives created: 1
+19:43:16 | INFO: Extracting primitive: Selected plates.001
+19:43:16 | INFO: Primitives created: 2
+19:43:16 | INFO: Extracting primitive: Cylinder.005
+19:43:16 | INFO: Primitives created: 1
+19:43:16 | INFO: Extracting primitive: Station frame.001
+19:43:16 | INFO: Primitives created: 4
+19:43:16 | INFO: Finished glTF 2.0 export in 0.20400500297546387 s
+
+Baked leg-extension 856
+19:43:16 | INFO: Data are loaded, start creating Blender stuff
+19:43:16 | INFO: Blender create Mesh node Cable - Cable, black nylon coated
+19:43:16 | INFO: Blender create Mesh node Frame, tower, pulleys and footplate support - Frame, graphite powder coat
+19:43:16 | INFO: Blender create Mesh node Frame, tower, pulleys and footplate support - Pulleys, black nylon
+19:43:16 | INFO: Blender create Mesh node Guide rods and bumpers - Chrome guide rods and bars
+19:43:16 | INFO: Blender create Mesh node Guide rods and bumpers - Rubber bumpers and treads
+19:43:16 | INFO: Blender create Mesh node Seat pad - Upholstery, black vinyl
+19:43:16 | INFO: Blender create Mesh node Selector pin - Pin knobs and safety levers, red
+19:43:16 | INFO: Blender create Mesh node Selector pin - Steel (carriages, hooks, eyes, knurl)
+19:43:16 | INFO: Blender create Mesh node Split footplate with rubber treads - Frame, graphite powder coat
+19:43:16 | INFO: Blender create Mesh node Split footplate with rubber treads - Rubber bumpers and treads
+19:43:16 | INFO: Blender create Mesh node Stack shroud - Stack shroud, black powder coat
+19:43:16 | INFO: Blender create Mesh node V-handle grips - Foam grips
+19:43:16 | INFO: Blender create Mesh node V-handle with snap eye - Chrome guide rods and bars
+19:43:16 | INFO: Blender create Mesh node V-handle with snap eye - Steel (carriages, hooks, eyes, knurl)
+19:43:16 | INFO: Blender create Mesh node Weight stack, 18 plain plates and head plate - Chrome guide rods and bars
+19:43:16 | INFO: Blender create Mesh node Weight stack, 18 plain plates and head plate - Steel (carriages, hooks, eyes, knurl)
+19:43:16 | INFO: Blender create Mesh node Weight stack, 18 plain plates and head plate - Weight stack plates, plain steel (no numbers)
+19:43:16 | INFO: glTF import finished in 0.05s
+00:02.214  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64694_1433585a8b3188b257704f9fec6d0fd0.png.png"
+Info: Saved copy as "row.blend"
+19:43:16 | INFO: Starting glTF 2.0 export
+19:43:16 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:16 | INFO: Primitives created: 4
+19:43:16 | INFO: Extracting primitive: Cylinder
+19:43:16 | INFO: Primitives created: 1
+19:43:16 | INFO: Extracting primitive: Selected plates
+19:43:16 | INFO: Primitives created: 2
+19:43:16 | INFO: Extracting primitive: Cylinder.001
+19:43:16 | INFO: Primitives created: 1
+19:43:16 | INFO: Extracting primitive: Station frame
+19:43:16 | INFO: Primitives created: 4
+19:43:16 | INFO: Extracting primitive: V-handle
+19:43:16 | INFO: Primitives created: 2
+19:43:16 | INFO: Finished glTF 2.0 export in 0.1927928924560547 s
+
+Baked row 856
+19:43:16 | INFO: Data are loaded, start creating Blender stuff
+19:43:16 | INFO: Blender create Mesh node Shoulder press - Cable, black nylon coated
+19:43:16 | INFO: Blender create Mesh node Shoulder press - Chrome guide rods and bars
+19:43:16 | INFO: Blender create Mesh node Shoulder press - Foam grips
+19:43:16 | INFO: Blender create Mesh node Shoulder press - Frame, graphite powder coat
+19:43:16 | INFO: Blender create Mesh node Shoulder press - Pad base board, black
+19:43:16 | INFO: Blender create Mesh node Shoulder press - Pulleys and end caps, black nylon
+19:43:16 | INFO: Blender create Mesh node Shoulder press - Red pin knobs
+19:43:16 | INFO: Blender create Mesh node Shoulder press - Rubber feet and bumpers
+19:43:16 | INFO: Blender create Mesh node Shoulder press - Stack shroud, black powder coat
+19:43:16 | INFO: Blender create Mesh node Shoulder press - Top stitching
+19:43:16 | INFO: Blender create Mesh node Shoulder press - Upholstery, black vinyl
+19:43:16 | INFO: Blender create Mesh node Shoulder press - Weight stack head plate, steel
+19:43:16 | INFO: Blender create Mesh node Shoulder press - Weight stack plates, steel with numbers
+19:43:16 | INFO: Blender create Mesh node Shoulder press - Zinc-plated steel (bolts, brackets)
+19:43:16 | INFO: glTF import finished in 0.05s
+00:02.702  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64694_41522e139ec5e617ad595d075ebe153f.png.png"
+Info: Saved copy as "shoulderpress.blend"
+19:43:17 | INFO: Starting glTF 2.0 export
+19:43:17 | INFO: Extracting primitive: Cylinder.002
+19:43:17 | INFO: Primitives created: 1
+19:43:17 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:17 | INFO: Primitives created: 4
+19:43:17 | INFO: Extracting primitive: Press arms
+19:43:17 | INFO: Primitives created: 2
+19:43:17 | INFO: Extracting primitive: Selected plates.001
+19:43:17 | INFO: Primitives created: 2
+19:43:17 | INFO: Extracting primitive: Cylinder.003
+19:43:17 | INFO: Primitives created: 1
+19:43:17 | INFO: Extracting primitive: Station frame.001
+19:43:17 | INFO: Primitives created: 5
+19:43:17 | INFO: Finished glTF 2.0 export in 0.20664501190185547 s
+
+Baked shoulderpress 856
+19:43:17 | INFO: Data are loaded, start creating Blender stuff
+19:43:17 | INFO: Blender create Mesh node Pec deck machine - Cable, black nylon coated
+19:43:17 | INFO: Blender create Mesh node Pec deck machine - Chrome guide rods and bars
+19:43:17 | INFO: Blender create Mesh node Pec deck machine - Foam grips
+19:43:17 | INFO: Blender create Mesh node Pec deck machine - Frame, graphite powder coat
+19:43:17 | INFO: Blender create Mesh node Pec deck machine - Pad base board, black
+19:43:17 | INFO: Blender create Mesh node Pec deck machine - Pulleys and end caps, black nylon
+19:43:17 | INFO: Blender create Mesh node Pec deck machine - Red pin knobs
+19:43:17 | INFO: Blender create Mesh node Pec deck machine - Rubber feet and bumpers
+19:43:17 | INFO: Blender create Mesh node Pec deck machine - Stack shroud, black powder coat
+19:43:17 | INFO: Blender create Mesh node Pec deck machine - Top stitching
+19:43:17 | INFO: Blender create Mesh node Pec deck machine - Upholstery, black vinyl
+19:43:17 | INFO: Blender create Mesh node Pec deck machine - Weight stack head plate, steel
+19:43:17 | INFO: Blender create Mesh node Pec deck machine - Weight stack plates, steel with numbers
+19:43:17 | INFO: Blender create Mesh node Pec deck machine - Zinc-plated steel (bolts, brackets)
+19:43:17 | INFO: glTF import finished in 0.06s
+00:03.226  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64694_2a038b6ea81dc05329357685bcf5a5f0.png.png"
+Info: Saved copy as "pec-deck.blend"
+19:43:17 | INFO: Starting glTF 2.0 export
+19:43:17 | INFO: Extracting primitive: Cylinder
+19:43:17 | INFO: Primitives created: 1
+19:43:17 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:17 | INFO: Primitives created: 4
+19:43:17 | INFO: Extracting primitive: Left swing arm
+19:43:17 | INFO: Primitives created: 3
+19:43:17 | INFO: Extracting primitive: Cylinder.001
+19:43:17 | INFO: Primitives created: 1
+19:43:17 | INFO: Extracting primitive: Right swing arm
+19:43:17 | INFO: Primitives created: 3
+19:43:17 | INFO: Extracting primitive: Selected plates
+19:43:17 | INFO: Primitives created: 2
+19:43:17 | INFO: Extracting primitive: Cylinder.004
+19:43:17 | INFO: Primitives created: 1
+19:43:17 | INFO: Extracting primitive: Station frame
+19:43:17 | INFO: Primitives created: 5
+19:43:17 | INFO: Finished glTF 2.0 export in 0.2065410614013672 s
+
+Baked pec-deck 856
+00:03.557  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64694_4b9a8957d8fcb22fccf082e78cb533a7.png.png"
+Info: Saved copy as "lying-leg-curl.blend"
+19:43:18 | INFO: Starting glTF 2.0 export
+19:43:18 | INFO: Extracting primitive: Cube
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cube.001
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cube.002
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cube.003
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cube.004
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cube.005
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cube.006
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cube.007
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cube.008
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cube.009
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cylinder.002
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cylinder.003
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cylinder.005
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cylinder.006
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:18 | INFO: Primitives created: 4
+19:43:18 | INFO: Finished glTF 2.0 export in 0.2007908821105957 s
+
+Baked lying-leg-curl 856
+00:03.867  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64694_526fbede721686059ca1e57ec7e005e6.png.png"
+Info: Saved copy as "seated-calf.blend"
+19:43:18 | INFO: Starting glTF 2.0 export
+19:43:18 | INFO: Extracting primitive: Cube.010
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cube.011
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cube.012
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cube.013
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cube.014
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cube.015
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cylinder
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cylinder.001
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cylinder.004
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cylinder.007
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cylinder.008
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:18 | INFO: Primitives created: 4
+19:43:18 | INFO: Finished glTF 2.0 export in 0.20921111106872559 s
+
+Baked seated-calf 856
+00:04.228  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64694_1a5a6983ce688eb2c4d8c8b133056c25.png.png"
+Info: Saved copy as "pullup.blend"
+19:43:18 | INFO: Starting glTF 2.0 export
+19:43:18 | INFO: Extracting primitive: Cube
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cube.001
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cube.002
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cube.003
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cube.004
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cylinder.002
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cylinder.003
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cube.005
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cube.006
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cube.007
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cube.008
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cube.009
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cube.016
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cube.017
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cube.018
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cube.019
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cylinder.005
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cylinder.006
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cube.020
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cube.021
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cylinder.009
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cylinder.010
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cube.022
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cylinder.011
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cube.023
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: Cylinder.012
+19:43:18 | INFO: Primitives created: 1
+19:43:18 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:18 | INFO: Primitives created: 4
+19:43:18 | INFO: Finished glTF 2.0 export in 0.24962377548217773 s
+
+Baked pullup 856
+00:04.632  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64694_9b5582775de6d3243ab4228a56e079d6.png.png"
+Info: Saved copy as "assisted-dip.blend"
+19:43:19 | INFO: Starting glTF 2.0 export
+19:43:19 | INFO: Extracting primitive: Cube.010
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.011
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.012
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.013
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.014
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cylinder
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cylinder.001
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.015
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.024
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.025
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.026
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.027
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.028
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.029
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.030
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.031
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cylinder.004
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cylinder.007
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.032
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.033
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cylinder.008
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cylinder.013
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.034
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.035
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cylinder.014
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:19 | INFO: Primitives created: 4
+19:43:19 | INFO: Finished glTF 2.0 export in 0.2505300045013428 s
+
+Baked assisted-dip 856
+00:05.007  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64694_1104e9dc7aafe6973c8c35a9cab2ebc5.png.png"
+Info: Saved copy as "hack-squat.blend"
+19:43:19 | INFO: Starting glTF 2.0 export
+19:43:19 | INFO: Extracting primitive: Cube
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.001
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.002
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cylinder.002
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cylinder.003
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.003
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cylinder.005
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cylinder.006
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cylinder.009
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cylinder.010
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.004
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cylinder.011
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cylinder.012
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.005
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.006
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:19 | INFO: Primitives created: 4
+19:43:19 | INFO: Finished glTF 2.0 export in 0.23762798309326172 s
+
+Baked hack-squat 856
+00:05.399  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64694_f950d70cdf9290a374c876266b0bb786.png.png"
+Info: Saved copy as "belt-squat.blend"
+19:43:19 | INFO: Starting glTF 2.0 export
+19:43:19 | INFO: Extracting primitive: Cube.007
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.008
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.009
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.010
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.011
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.012
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.013
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cylinder
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cylinder.001
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.014
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.015
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.016
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.017
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.018
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.019
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.020
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.021
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.022
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cube.023
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cylinder.004
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cylinder.007
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cylinder.008
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cylinder.013
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cylinder.014
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cylinder.015
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: Cylinder.016
+19:43:19 | INFO: Primitives created: 1
+19:43:19 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:19 | INFO: Primitives created: 4
+19:43:20 | INFO: Finished glTF 2.0 export in 0.2536609172821045 s
+
+Baked belt-squat 856
+00:05.798  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64694_036a1cc21a0331a7cf3377982bb9b5c0.png.png"
+Info: Saved copy as "standing-leg-curl.blend"
+19:43:20 | INFO: Starting glTF 2.0 export
+19:43:20 | INFO: Extracting primitive: Cube
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.001
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.002
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.003
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.004
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cylinder.002
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cylinder.003
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.005
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.006
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.024
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.025
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.026
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.027
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.028
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.029
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.030
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cylinder.005
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cylinder.006
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.031
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.032
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cylinder.009
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cylinder.010
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:20 | INFO: Primitives created: 4
+19:43:20 | INFO: Finished glTF 2.0 export in 0.23727083206176758 s
+
+Baked standing-leg-curl 856
+00:06.189  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64694_acae1da7bc247012a133482983aaaddf.png.png"
+Info: Saved copy as "hip-abductor.blend"
+19:43:20 | INFO: Starting glTF 2.0 export
+19:43:20 | INFO: Extracting primitive: Cube.007
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.008
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.009
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.010
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.011
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cylinder
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cylinder.001
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.012
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.013
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.014
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.015
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.016
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.017
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.018
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.019
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.020
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.021
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cylinder.004
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.022
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.023
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cylinder.007
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cylinder.008
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.033
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cube.034
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: Cylinder.011
+19:43:20 | INFO: Primitives created: 1
+19:43:20 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:20 | INFO: Primitives created: 4
+19:43:20 | INFO: Finished glTF 2.0 export in 0.2676210403442383 s
+
+Baked hip-abductor 856
+00:06.612  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64694_a92a0231d0e27563046864f4f5f055ea.png.png"
+Info: Saved copy as "hip-adductor.blend"
+19:43:21 | INFO: Starting glTF 2.0 export
+19:43:21 | INFO: Extracting primitive: Cube
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.001
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.002
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.003
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.004
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cylinder.002
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cylinder.003
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.005
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.006
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.024
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.025
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.026
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.027
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.028
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.029
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.030
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.031
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cylinder.005
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.032
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.035
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cylinder.006
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cylinder.009
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.036
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.037
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cylinder.010
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:21 | INFO: Primitives created: 4
+19:43:21 | INFO: Finished glTF 2.0 export in 0.2504007816314697 s
+
+Baked hip-adductor 856
+00:06.978  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64694_511c3019d207bc8b5617b8419a73d964.png.png"
+Info: Saved copy as "machine-hip-thrust.blend"
+19:43:21 | INFO: Starting glTF 2.0 export
+19:43:21 | INFO: Extracting primitive: Cube.007
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.008
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.009
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.010
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.011
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cylinder
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cylinder.001
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cylinder.004
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cylinder.007
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cylinder.008
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:21 | INFO: Primitives created: 4
+19:43:21 | INFO: Finished glTF 2.0 export in 0.21504521369934082 s
+
+Baked machine-hip-thrust 856
+00:07.337  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64694_163282ccdc05d7cfcbb2c9ea8807f6aa.png.png"
+Info: Saved copy as "machine-standing-calf.blend"
+19:43:21 | INFO: Starting glTF 2.0 export
+19:43:21 | INFO: Extracting primitive: Cube
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.001
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.002
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.003
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.004
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cylinder.002
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cylinder.003
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.005
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.006
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.012
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.013
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.014
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.015
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.016
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.017
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cylinder.005
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.018
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cylinder.006
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cylinder.009
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.019
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cylinder.010
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: Cube.020
+19:43:21 | INFO: Primitives created: 1
+19:43:21 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:21 | INFO: Primitives created: 4
+19:43:22 | INFO: Finished glTF 2.0 export in 0.26670408248901367 s
+
+Baked machine-standing-calf 856
+00:07.748  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64694_831ca730d56fd805d37f6c089767238f.png.png"
+Info: Saved copy as "machine-incline-press.blend"
+19:43:22 | INFO: Starting glTF 2.0 export
+19:43:22 | INFO: Extracting primitive: Cube.007
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cube.008
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cube.009
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cube.010
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cube.011
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cylinder
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cylinder.001
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cube.021
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cube.022
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cube.023
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cube.024
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cube.025
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cube.026
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cube.027
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cube.028
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cube.029
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cube.030
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cylinder.004
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cylinder.007
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cylinder.008
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cylinder.011
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:22 | INFO: Primitives created: 4
+19:43:22 | INFO: Finished glTF 2.0 export in 0.28971290588378906 s
+
+Baked machine-incline-press 856
+00:08.199  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64694_dae313b90420cd4006cd5f4d11ec50c6.png.png"
+Info: Saved copy as "machine-high-row.blend"
+19:43:22 | INFO: Starting glTF 2.0 export
+19:43:22 | INFO: Extracting primitive: Cube
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cube.001
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cube.002
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cube.003
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cube.004
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cylinder.002
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cylinder.003
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cube.005
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cube.006
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cube.012
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cube.013
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cube.014
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cube.015
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cube.016
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cube.017
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cube.018
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cube.019
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cylinder.005
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cylinder.006
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cylinder.009
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: Cylinder.010
+19:43:22 | INFO: Primitives created: 1
+19:43:22 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:22 | INFO: Primitives created: 4
+19:43:22 | INFO: Finished glTF 2.0 export in 0.2598390579223633 s
+
+Baked machine-high-row 856
+00:08.617  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64694_47de19c5881e88d5bb8858a9aefe2c84.png.png"
+Info: Saved copy as "machine-preacher-curl.blend"
+19:43:23 | INFO: Starting glTF 2.0 export
+19:43:23 | INFO: Extracting primitive: Cube.007
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cube.008
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cube.009
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cube.010
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cube.011
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cylinder
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cylinder.001
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cube.020
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cube.021
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cube.022
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cube.023
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cube.024
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cube.025
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cube.026
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cube.027
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cube.028
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cube.029
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cylinder.004
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cylinder.007
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cylinder.008
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cylinder.011
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:23 | INFO: Primitives created: 4
+19:43:23 | INFO: Finished glTF 2.0 export in 0.26492905616760254 s
+
+Baked machine-preacher-curl 856
+00:09.021  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64694_f176fc6e8c5c5a44fc9e447ba00b1b65.png.png"
+Info: Saved copy as "machine-crunch.blend"
+19:43:23 | INFO: Starting glTF 2.0 export
+19:43:23 | INFO: Extracting primitive: Cube
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cube.001
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cube.002
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cube.003
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cube.004
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cylinder.002
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cylinder.003
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cube.005
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cube.006
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cube.012
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cube.013
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cube.014
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cube.015
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cube.016
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cube.017
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cube.018
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cylinder.005
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:23 | INFO: Primitives created: 4
+19:43:23 | INFO: Finished glTF 2.0 export in 0.2271261215209961 s
+
+Baked machine-crunch 856
+00:09.357  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64694_2b11a7270dea75e758df4a197f870c97.png.png"
+Info: Saved copy as "machine-back-extension.blend"
+19:43:23 | INFO: Starting glTF 2.0 export
+19:43:23 | INFO: Extracting primitive: Cube.007
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cube.008
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cube.009
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cube.010
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cube.011
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: Cube.019
+19:43:23 | INFO: Primitives created: 1
+19:43:23 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:23 | INFO: Primitives created: 4
+19:43:24 | INFO: Finished glTF 2.0 export in 0.19772601127624512 s
+
+Baked machine-back-extension 856
+00:09.697  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64694_83b84d331bf50b623bd53513cdb2490c.png.png"
+Info: Saved copy as "reverse-pec-deck.blend"
+19:43:24 | INFO: Starting glTF 2.0 export
+19:43:24 | INFO: Extracting primitive: Cube
+19:43:24 | INFO: Primitives created: 1
+19:43:24 | INFO: Extracting primitive: Cube.001
+19:43:24 | INFO: Primitives created: 1
+19:43:24 | INFO: Extracting primitive: Cube.002
+19:43:24 | INFO: Primitives created: 1
+19:43:24 | INFO: Extracting primitive: Cube.003
+19:43:24 | INFO: Primitives created: 1
+19:43:24 | INFO: Extracting primitive: Cube.004
+19:43:24 | INFO: Primitives created: 1
+19:43:24 | INFO: Extracting primitive: Cylinder
+19:43:24 | INFO: Primitives created: 1
+19:43:24 | INFO: Extracting primitive: Cylinder.001
+19:43:24 | INFO: Primitives created: 1
+19:43:24 | INFO: Extracting primitive: Cube.005
+19:43:24 | INFO: Primitives created: 1
+19:43:24 | INFO: Extracting primitive: Cube.006
+19:43:24 | INFO: Primitives created: 1
+19:43:24 | INFO: Extracting primitive: Cube.012
+19:43:24 | INFO: Primitives created: 1
+19:43:24 | INFO: Extracting primitive: Cube.013
+19:43:24 | INFO: Primitives created: 1
+19:43:24 | INFO: Extracting primitive: Cube.014
+19:43:24 | INFO: Primitives created: 1
+19:43:24 | INFO: Extracting primitive: Cube.015
+19:43:24 | INFO: Primitives created: 1
+19:43:24 | INFO: Extracting primitive: Cube.016
+19:43:24 | INFO: Primitives created: 1
+19:43:24 | INFO: Extracting primitive: Cube.017
+19:43:24 | INFO: Primitives created: 1
+19:43:24 | INFO: Extracting primitive: Cube.018
+19:43:24 | INFO: Primitives created: 1
+19:43:24 | INFO: Extracting primitive: Cube.020
+19:43:24 | INFO: Primitives created: 1
+19:43:24 | INFO: Extracting primitive: Cylinder.002
+19:43:24 | INFO: Primitives created: 1
+19:43:24 | INFO: Extracting primitive: Cylinder.003
+19:43:24 | INFO: Primitives created: 1
+19:43:24 | INFO: Extracting primitive: Cylinder.004
+19:43:24 | INFO: Primitives created: 1
+19:43:24 | INFO: Extracting primitive: Cylinder.005
+19:43:24 | INFO: Primitives created: 1
+19:43:24 | INFO: Extracting primitive: Cylinder.006
+19:43:24 | INFO: Primitives created: 1
+19:43:24 | INFO: Extracting primitive: MPFB body, mobile topology
+19:43:24 | INFO: Primitives created: 4
+19:43:24 | INFO: Finished glTF 2.0 export in 0.274216890335083 s
+
+Baked reverse-pec-deck 856
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit

@@ -5,8 +5,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { ExercisePreview } from './studio/Preview';
-import { StudioEntry } from './studio/Player';
-import { Demonstration, MuscleDiagram } from './Visuals';
+import { StudioEntry } from './studio/Entry';
+import { MuscleDiagram } from './Visuals';
 
 const engine = require('../engine');
 const library = require('./library');
@@ -14,6 +14,10 @@ const workout = require('../workouts/model');
 const exerciseColors = colors => ({ ...colors, midnight: colors.bg, panel: colors.card, border: colors.line, volt: colors.lime, aqua: colors.cyan });
 const previewAssets = require('./studio/preview-assets');
 const empty = [];
+function DevelopmentMediaDashboard(props) {
+  const { MediaDashboard } = require('./studio/MediaDashboard');
+  return <MediaDashboard {...props}/>;
+}
 const views = [
   { id: 'all', label: 'Explore' },
   { id: 'saved', label: 'Favourites' },
@@ -185,7 +189,6 @@ function Detail({ exercise, user, onOpen, onFavourite, onSaveNote, onAdd, onSele
   const persisted = user.exerciseNotes?.[exercise.id] || '';
   const [note, setNote] = useState(persisted);
   const [savedNote, setSavedNote] = useState(false);
-  const [studioActive, setStudioActive] = useState(false);
   const saved = user.saved?.includes(exercise.id) || false;
   const previous = useMemo(() => engine.prior(user, exercise.id), [user.history, exercise.id]);
   const currentEntry = user.active?.entries.find(entry => entry.id === exercise.id && entry.pain) ||
@@ -204,8 +207,7 @@ function Detail({ exercise, user, onOpen, onFavourite, onSaveNote, onAdd, onSele
         <IconButton icon={saved ? 'bookmark' : 'bookmark-outline'} selected={saved} label={saved ? 'Remove favourite' : 'Favourite exercise'}
           onPress={() => onFavourite(exercise.id)} />
       </View>
-      <StudioEntry exercise={exercise} onActive={setStudioActive} />
-      {!studioActive && <Demonstration exercise={exercise} />}
+      <StudioEntry exercise={exercise} showUnavailable />
       {onSelect ? <Button label={actionLabel} icon={actionLabel === 'Replace exercise' ? 'swap-horizontal' : 'add'} emphasis onPress={() => onSelect(exercise.id)} />
         : <AddToWorkout user={user} onAdd={routineId => onAdd(exercise.id, routineId)} />}
       <Steps title="Equipment and setup" steps={exercise.setup} />
@@ -249,6 +251,7 @@ function Detail({ exercise, user, onOpen, onFavourite, onSaveNote, onAdd, onSele
 
 export function ExerciseHub({ route, user, onClose, onBack, onOpen, onFavourite, onSaveNote, onAdd, footer }) {
   const styles = useExerciseStyles();
+  const [audit, setAudit] = useState(false);
 
   const exercise = engine.exercise(route.path.at(-1));
   const detailOpen = route.path.length > 0;
@@ -262,6 +265,7 @@ export function ExerciseHub({ route, user, onClose, onBack, onOpen, onFavourite,
       </View>
       <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         {route.fromLibrary && <View style={detailOpen ? styles.hidden : styles.flex} accessibilityElementsHidden={detailOpen} importantForAccessibility={detailOpen ? 'no-hide-descendants' : 'auto'}>
+          {__DEV__ && !route.onSelect && <Button label="Media audit" onPress={() => setAudit(true)}/>}
           <Library user={user} onOpen={onOpen} onFavourite={onFavourite} onSelect={route.onSelect} purpose={route.actionLabel} />
         </View>}
         {detailOpen && (exercise ? <Detail key={exercise.id} exercise={exercise} user={user} onOpen={onOpen} onFavourite={onFavourite}
@@ -270,6 +274,7 @@ export function ExerciseHub({ route, user, onClose, onBack, onOpen, onFavourite,
             <Button label="Go back" onPress={canGoBack ? onBack : onClose} /></View>)}
       </KeyboardAvoidingView>
       {footer}
+      {__DEV__ && audit && <DevelopmentMediaDashboard close={() => setAudit(false)} open={onOpen}/>}
     </SafeAreaView>
   </Modal>;
 }

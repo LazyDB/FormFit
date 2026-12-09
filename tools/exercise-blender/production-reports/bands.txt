@@ -1,0 +1,321 @@
+ ArchWarn: ARCH_CACHE_LINE_SIZE != Arch_ObtainCacheLineSize()
+ Function: Arch_ValidateAssumptions
+     File: /Users/jonas/blender-dev-deps/build_darwin/deps_arm64/build/usd/src/external_usd/pxr/base/arch/assumptions.cpp
+     Line: 140
+/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/produce.py:43: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  item.use_nodes = True
+19:49:25 | INFO: Data are loaded, start creating Blender stuff
+19:49:25 | INFO: Blender create Mesh node neutral-human-skin
+19:49:26 | INFO: Blender create Mesh node band-anchor
+19:49:26 | INFO: Blender create Mesh node elastic-band
+19:49:26 | INFO: glTF import finished in 0.09s
+/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/produce.py:43: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  item.use_nodes = True
+00:01.016  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66466_06f42add8f8e1c31c7a4fe504a37afde.png.png"
+Info: Saved copy as "bandrow.blend"
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/lib/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/lib/libbf_intern_meshopt_bridge.dylib
+19:49:26 | INFO: Starting glTF 2.0 export
+19:49:26 | INFO: Extracting primitive: Cylinder
+19:49:26 | INFO: Primitives created: 1
+19:49:26 | INFO: Extracting primitive: band-anchor.001
+19:49:26 | INFO: Primitives created: 1
+19:49:26 | INFO: Extracting primitive: MPFB body, mobile topology
+19:49:26 | INFO: Primitives created: 4
+19:49:26 | INFO: Finished glTF 2.0 export in 0.2086489200592041 s
+
+Baked bandrow 856
+19:49:26 | INFO: Data are loaded, start creating Blender stuff
+19:49:26 | INFO: Blender create Mesh node neutral-human-skin
+19:49:26 | INFO: Blender create Mesh node band-anchor
+19:49:26 | INFO: Blender create Mesh node elastic-band
+19:49:26 | INFO: glTF import finished in 0.04s
+00:01.416  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66466_d34f4fcba56ab5f68b10acb78c504509.png.png"
+Info: Saved copy as "band-chest-press.blend"
+19:49:26 | INFO: Starting glTF 2.0 export
+19:49:26 | INFO: Extracting primitive: Cylinder.001
+19:49:26 | INFO: Primitives created: 1
+19:49:26 | INFO: Extracting primitive: band-anchor.002
+19:49:26 | INFO: Primitives created: 1
+19:49:26 | INFO: Extracting primitive: MPFB body, mobile topology
+19:49:26 | INFO: Primitives created: 4
+19:49:26 | INFO: Finished glTF 2.0 export in 0.2949180603027344 s
+
+Baked band-chest-press 856
+19:49:26 | INFO: Data are loaded, start creating Blender stuff
+19:49:26 | INFO: Blender create Mesh node neutral-human-skin
+19:49:26 | INFO: Blender create Mesh node elastic-band
+19:49:26 | INFO: glTF import finished in 0.04s
+00:01.867  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66466_053b2b2a258b7fa94adbb076dcb0005d.png.png"
+Info: Saved copy as "band-pull-apart.blend"
+19:49:27 | INFO: Starting glTF 2.0 export
+19:49:27 | INFO: Extracting primitive: Cylinder
+19:49:27 | INFO: Primitives created: 1
+19:49:27 | INFO: Extracting primitive: MPFB body, mobile topology
+19:49:27 | INFO: Primitives created: 4
+19:49:27 | INFO: Finished glTF 2.0 export in 0.24524617195129395 s
+
+Baked band-pull-apart 856
+19:49:27 | INFO: Data are loaded, start creating Blender stuff
+19:49:27 | INFO: Blender create Mesh node neutral-human-skin
+19:49:27 | INFO: Blender create Mesh node band-anchor
+19:49:27 | INFO: Blender create Mesh node elastic-band
+19:49:27 | INFO: glTF import finished in 0.04s
+00:02.257  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66466_dc17b1fd15be6301421932d020215836.png.png"
+Info: Saved copy as "band-external-rotation.blend"
+19:49:27 | INFO: Starting glTF 2.0 export
+19:49:27 | INFO: Extracting primitive: Cylinder.001
+19:49:27 | INFO: Primitives created: 1
+19:49:27 | INFO: Extracting primitive: band-anchor.001
+19:49:27 | INFO: Primitives created: 1
+19:49:27 | INFO: Extracting primitive: MPFB body, mobile topology
+19:49:27 | INFO: Primitives created: 4
+19:49:27 | INFO: Finished glTF 2.0 export in 0.26572299003601074 s
+
+Baked band-external-rotation 856
+19:49:27 | INFO: Data are loaded, start creating Blender stuff
+19:49:27 | INFO: Blender create Mesh node neutral-human-skin
+19:49:27 | INFO: Blender create Mesh node band-anchor
+19:49:27 | INFO: Blender create Mesh node elastic-band
+19:49:27 | INFO: Blender create Mesh node band-handle
+19:49:27 | INFO: glTF import finished in 0.04s
+00:02.683  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66466_79e5065b27fafacf84e961a333debffb.png.png"
+Info: Saved copy as "band-pallof.blend"
+19:49:27 | INFO: Starting glTF 2.0 export
+19:49:27 | INFO: Extracting primitive: band-handle.001
+19:49:27 | INFO: Primitives created: 1
+19:49:27 | INFO: Extracting primitive: Cylinder
+19:49:27 | INFO: Primitives created: 1
+19:49:27 | INFO: Extracting primitive: band-anchor.002
+19:49:27 | INFO: Primitives created: 1
+19:49:27 | INFO: Extracting primitive: MPFB body, mobile topology
+19:49:27 | INFO: Primitives created: 4
+19:49:28 | INFO: Finished glTF 2.0 export in 0.2787809371948242 s
+
+Baked band-pallof 856
+19:49:28 | INFO: Data are loaded, start creating Blender stuff
+19:49:28 | INFO: Blender create Mesh node neutral-human-skin
+19:49:28 | INFO: Blender create Mesh node band-anchor
+19:49:28 | INFO: Blender create Mesh node elastic-band
+19:49:28 | INFO: glTF import finished in 0.04s
+00:03.106  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66466_61a5113980fc605ebdccffea5b7d0daf.png.png"
+Info: Saved copy as "band-triceps.blend"
+19:49:28 | INFO: Starting glTF 2.0 export
+19:49:28 | INFO: Extracting primitive: Cylinder.001
+19:49:28 | INFO: Primitives created: 1
+19:49:28 | INFO: Extracting primitive: band-anchor.001
+19:49:28 | INFO: Primitives created: 1
+19:49:28 | INFO: Extracting primitive: MPFB body, mobile topology
+19:49:28 | INFO: Primitives created: 4
+19:49:28 | INFO: Finished glTF 2.0 export in 0.30517101287841797 s
+
+Baked band-triceps 856
+19:49:28 | INFO: Data are loaded, start creating Blender stuff
+19:49:28 | INFO: Blender create Mesh node band-strap
+19:49:28 | INFO: Blender create Mesh node neutral-human-skin
+19:49:28 | INFO: Blender create Mesh node band-anchor
+19:49:28 | INFO: Blender create Mesh node bench
+19:49:28 | INFO: Blender create Mesh node elastic-band
+19:49:28 | INFO: glTF import finished in 0.04s
+00:03.571  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66466_033aa09d5c1e23173d655aa5552693a0.png.png"
+Info: Saved copy as "band-ankle-flexion.blend"
+19:49:28 | INFO: Starting glTF 2.0 export
+19:49:28 | INFO: Extracting primitive: band-strap.001
+19:49:28 | INFO: Primitives created: 1
+19:49:28 | INFO: Extracting primitive: Cylinder
+19:49:28 | INFO: Primitives created: 1
+19:49:28 | INFO: Extracting primitive: band-anchor.002
+19:49:28 | INFO: Primitives created: 1
+19:49:28 | INFO: Extracting primitive: bench.001
+19:49:28 | INFO: Primitives created: 1
+19:49:28 | INFO: Extracting primitive: MPFB body, mobile topology
+19:49:28 | INFO: Primitives created: 4
+19:49:29 | INFO: Finished glTF 2.0 export in 0.26122093200683594 s
+
+Baked band-ankle-flexion 856
+19:49:29 | INFO: Data are loaded, start creating Blender stuff
+19:49:29 | INFO: Blender create Mesh node neutral-human-skin
+19:49:29 | INFO: glTF import finished in 0.03s
+00:03.982  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66466_c8d015f5b8e4293a8c06dfd534a7ed37.png.png"
+Info: Saved copy as "band-squat.blend"
+19:49:29 | INFO: Starting glTF 2.0 export
+19:49:29 | INFO: Extracting primitive: MPFB body, mobile topology
+19:49:29 | INFO: Primitives created: 4
+19:49:29 | INFO: Extracting primitive: Cylinder.001
+19:49:29 | INFO: Primitives created: 1
+19:49:29 | INFO: Extracting primitive: Cylinder.002
+19:49:29 | INFO: Primitives created: 1
+19:49:29 | INFO: Extracting primitive: Cylinder.003
+19:49:29 | INFO: Primitives created: 1
+19:49:29 | INFO: Extracting primitive: Cylinder.004
+19:49:29 | INFO: Primitives created: 1
+19:49:29 | INFO: Finished glTF 2.0 export in 0.2656562328338623 s
+
+Baked band-squat 856
+19:49:29 | INFO: Data are loaded, start creating Blender stuff
+19:49:29 | INFO: Blender create Mesh node neutral-human-skin
+19:49:29 | INFO: Blender create Mesh node barbell
+19:49:29 | INFO: glTF import finished in 0.04s
+00:04.400  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66466_e599769e3d80d5e47504bc0bea12b76c.png.png"
+Info: Saved copy as "band-good-morning.blend"
+19:49:29 | INFO: Starting glTF 2.0 export
+19:49:29 | INFO: Extracting primitive: MPFB body, mobile topology
+19:49:29 | INFO: Primitives created: 4
+19:49:29 | INFO: Extracting primitive: Cylinder
+19:49:29 | INFO: Primitives created: 1
+19:49:29 | INFO: Extracting primitive: Cylinder.005
+19:49:29 | INFO: Primitives created: 1
+19:49:29 | INFO: Extracting primitive: Cylinder.006
+19:49:29 | INFO: Primitives created: 1
+19:49:29 | INFO: Extracting primitive: Cylinder.007
+19:49:29 | INFO: Primitives created: 1
+19:49:29 | INFO: Finished glTF 2.0 export in 0.2461080551147461 s
+
+Baked band-good-morning 856
+19:49:29 | INFO: Data are loaded, start creating Blender stuff
+19:49:29 | INFO: Blender create Mesh node neutral-human-skin
+19:49:29 | INFO: glTF import finished in 0.03s
+00:04.794  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66466_9917224a64353540544bcf1ab4c68028.png.png"
+Info: Saved copy as "band-bridge.blend"
+19:49:29 | INFO: Starting glTF 2.0 export
+19:49:29 | INFO: Extracting primitive: MPFB body, mobile topology
+19:49:30 | INFO: Primitives created: 4
+19:49:30 | INFO: Extracting primitive: Cylinder.001
+19:49:30 | INFO: Primitives created: 1
+19:49:30 | INFO: Extracting primitive: Cylinder.002
+19:49:30 | INFO: Primitives created: 1
+19:49:30 | INFO: Extracting primitive: Cylinder.003
+19:49:30 | INFO: Primitives created: 1
+19:49:30 | INFO: Extracting primitive: Cylinder.004
+19:49:30 | INFO: Primitives created: 1
+19:49:30 | INFO: Finished glTF 2.0 export in 0.2886950969696045 s
+
+Baked band-bridge 856
+19:49:30 | INFO: Data are loaded, start creating Blender stuff
+19:49:30 | INFO: Blender create Mesh node neutral-human-skin
+19:49:30 | INFO: glTF import finished in 0.03s
+00:05.228  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66466_d0100b12fd2827f1dacc22f887b4ca8d.png.png"
+Info: Saved copy as "band-clamshell.blend"
+19:49:30 | INFO: Starting glTF 2.0 export
+19:49:30 | INFO: Extracting primitive: MPFB body, mobile topology
+19:49:30 | INFO: Primitives created: 4
+19:49:30 | INFO: Extracting primitive: Cylinder
+19:49:30 | INFO: Primitives created: 1
+19:49:30 | INFO: Extracting primitive: Cylinder.005
+19:49:30 | INFO: Primitives created: 1
+19:49:30 | INFO: Extracting primitive: Cylinder.006
+19:49:30 | INFO: Primitives created: 1
+19:49:30 | INFO: Extracting primitive: Cylinder.007
+19:49:30 | INFO: Primitives created: 1
+19:49:30 | INFO: Finished glTF 2.0 export in 0.2912311553955078 s
+
+Baked band-clamshell 856
+19:49:30 | INFO: Data are loaded, start creating Blender stuff
+19:49:30 | INFO: Blender create Mesh node dumbbell
+19:49:30 | INFO: Blender create Mesh node neutral-human-skin
+19:49:30 | INFO: glTF import finished in 0.03s
+00:05.672  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66466_4dab1e0e27527aac5e514426add18060.png.png"
+Info: Saved copy as "band-overhead-press.blend"
+19:49:30 | INFO: Starting glTF 2.0 export
+19:49:30 | INFO: Extracting primitive: MPFB body, mobile topology
+19:49:30 | INFO: Primitives created: 4
+19:49:30 | INFO: Extracting primitive: Cylinder.001
+19:49:30 | INFO: Primitives created: 1
+19:49:30 | INFO: Extracting primitive: Cylinder.002
+19:49:30 | INFO: Primitives created: 1
+19:49:30 | INFO: Extracting primitive: Cylinder.003
+19:49:30 | INFO: Primitives created: 1
+19:49:30 | INFO: Extracting primitive: Cylinder.004
+19:49:30 | INFO: Primitives created: 1
+19:49:31 | INFO: Finished glTF 2.0 export in 0.28427696228027344 s
+
+Baked band-overhead-press 856
+00:06.057  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66466_df0fcabdf28570085dc10dfd70da29c5.png.png"
+Info: Saved copy as "band-shrug.blend"
+19:49:31 | INFO: Starting glTF 2.0 export
+19:49:31 | INFO: Extracting primitive: Cylinder
+19:49:31 | INFO: Primitives created: 1
+19:49:31 | INFO: Extracting primitive: Cylinder.005
+19:49:31 | INFO: Primitives created: 1
+19:49:31 | INFO: Extracting primitive: MPFB body, mobile topology
+19:49:31 | INFO: Primitives created: 4
+19:49:31 | INFO: Finished glTF 2.0 export in 0.22931575775146484 s
+
+Baked band-shrug 856
+00:06.381  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66466_90a47f7b441417b4f0cf4dc2a5f903f1.png.png"
+Info: Saved copy as "bandcurl.blend"
+19:49:31 | INFO: Starting glTF 2.0 export
+19:49:31 | INFO: Extracting primitive: Cylinder.001
+19:49:31 | INFO: Primitives created: 1
+19:49:31 | INFO: Extracting primitive: Cylinder.002
+19:49:31 | INFO: Primitives created: 1
+19:49:31 | INFO: Extracting primitive: MPFB body, mobile topology
+19:49:31 | INFO: Primitives created: 4
+19:49:31 | INFO: Finished glTF 2.0 export in 0.25713396072387695 s
+
+Baked bandcurl 856
+00:06.740  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66466_f0b5730f4290c4c7187d6fe15665663b.png.png"
+Info: Saved copy as "band-lat-pulldown.blend"
+19:49:31 | INFO: Starting glTF 2.0 export
+19:49:31 | INFO: Extracting primitive: Cube
+19:49:31 | INFO: Primitives created: 1
+19:49:31 | INFO: Extracting primitive: Cube.001
+19:49:31 | INFO: Primitives created: 1
+19:49:31 | INFO: Extracting primitive: Cylinder
+19:49:31 | INFO: Primitives created: 1
+19:49:31 | INFO: Extracting primitive: Cylinder.003
+19:49:31 | INFO: Primitives created: 1
+19:49:31 | INFO: Extracting primitive: Cylinder.004
+19:49:31 | INFO: Primitives created: 1
+19:49:31 | INFO: Extracting primitive: MPFB body, mobile topology
+19:49:31 | INFO: Primitives created: 4
+19:49:32 | INFO: Finished glTF 2.0 export in 0.3319878578186035 s
+
+Baked band-lat-pulldown 856
+00:07.187  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66466_a931832670a333f394ddab9ef1e7abdf.png.png"
+Info: Saved copy as "band-seated-row.blend"
+19:49:32 | INFO: Starting glTF 2.0 export
+19:49:32 | INFO: Extracting primitive: Cube.002
+19:49:32 | INFO: Primitives created: 1
+19:49:32 | INFO: Extracting primitive: Cube.003
+19:49:32 | INFO: Primitives created: 1
+19:49:32 | INFO: Extracting primitive: Cube.004
+19:49:32 | INFO: Primitives created: 1
+19:49:32 | INFO: Extracting primitive: Cube.005
+19:49:32 | INFO: Primitives created: 1
+19:49:32 | INFO: Extracting primitive: Cube.006
+19:49:32 | INFO: Primitives created: 1
+19:49:32 | INFO: Extracting primitive: Cube.007
+19:49:32 | INFO: Primitives created: 1
+19:49:32 | INFO: Extracting primitive: Cube.008
+19:49:32 | INFO: Primitives created: 1
+19:49:32 | INFO: Extracting primitive: Cylinder.001
+19:49:32 | INFO: Primitives created: 1
+19:49:32 | INFO: Extracting primitive: Cylinder.002
+19:49:32 | INFO: Primitives created: 1
+19:49:32 | INFO: Extracting primitive: Cylinder.005
+19:49:32 | INFO: Primitives created: 1
+19:49:32 | INFO: Extracting primitive: MPFB body, mobile topology
+19:49:32 | INFO: Primitives created: 4
+19:49:32 | INFO: Finished glTF 2.0 export in 0.2926919460296631 s
+
+Baked band-seated-row 856
+00:07.578  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66466_7baa0afaa0ad0157c69ec5dd8038b643.png.png"
+Info: Saved copy as "band-lateral-walk.blend"
+19:49:32 | INFO: Starting glTF 2.0 export
+19:49:32 | INFO: Extracting primitive: Cylinder
+19:49:32 | INFO: Primitives created: 1
+19:49:32 | INFO: Extracting primitive: Cylinder.003
+19:49:32 | INFO: Primitives created: 1
+19:49:32 | INFO: Extracting primitive: Cylinder.004
+19:49:32 | INFO: Primitives created: 1
+19:49:32 | INFO: Extracting primitive: Cylinder.006
+19:49:32 | INFO: Primitives created: 1
+19:49:32 | INFO: Extracting primitive: MPFB body, mobile topology
+19:49:32 | INFO: Primitives created: 4
+19:49:33 | INFO: Finished glTF 2.0 export in 0.28546619415283203 s
+
+Baked band-lateral-walk 856
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit

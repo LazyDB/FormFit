@@ -138,7 +138,164 @@ function pushdown(t) {
   };
 }
 
+function shoulderPress(t) {
+  const angle = -.34 + .94*t;
+  const pivot = [0,1.22,-.50];
+  const handle = [0,pivot[1]+Math.sin(angle)*.53,pivot[2]+Math.cos(angle)*.53];
+  const equipment = [
+    ...seat(.46,-.29,true), ...tower(-.70,t*.29,1.45),
+    rod([-.39,pivot[1],pivot[2]],[.39,pivot[1],pivot[2]],.034),
+    ...sides.flatMap(s => [
+      rod([s*.385,pivot[1],pivot[2]],add(handle,[s*.385,0,0]),.031),
+      rod(add(handle,[s*.385,0,0]),add(handle,[s*.276,0,0]),.022,'moving'),
+    ]),
+  ];
+  return seated((s,shoulder)=>{
+    const hand=add(handle,[s*.327,0,0]);
+    const wrist=add(hand,[0,-.021,-.012]);
+    return {hand,wrist,elbow:bend(shoulder,wrist,.309,.267,[s*.75,-1,0])};
+  },equipment,{primary:'shoulders',secondary:'arms'});
+}
+
+function latPulldown(t) {
+  const bar = [0,1.56-.49*t,-.05+.095*t];
+  const pulley = [0,1.97,-.035];
+  return seated((s,shoulder)=>{
+    const hand=add(bar,[s*.37,-.019,0]);
+    const wrist=add(hand,[0,-.023,-.011]);
+    return {hand,wrist,elbow:bend(shoulder,wrist,.309,.267,[s*.72,-1,-.35])};
+  },[
+    ...seat(.46,-.29,false), ...tower(.48,.28*t,1.98),
+    rod([0,1.97,.48],pulley,.041),
+    rod(pulley,bar,.008,'cable'),
+    rod(add(bar,[-.31,0,0]),add(bar,[.31,0,0]),.021,'moving'),
+    ...sides.flatMap(s=>[
+      rod(add(bar,[s*.31,0,0]),add(bar,[s*.43,-.038,0]),.021,'moving'),
+      rod([s*.28,.25,.074],[s*.28,.67,.074],.03),
+      rod([s*.28,.667,.074],[s*.049,.667,.074],.056,'upholstery'),
+    ]),
+  ],{primary:'back',secondary:'arms'});
+}
+
+function seatedLegCurl(t) {
+  const pivot=[0,.542,.112];
+  const angle=1.23-1.66*t;
+  const direction=[0,-Math.cos(angle),Math.sin(angle)];
+  const normal=[0,Math.sin(angle),Math.cos(angle)];
+  const roller=add(pivot,add(direction.map(v=>v*.333),normal.map(v=>v*-.084)));
+  return seated((s,shoulder)=>{
+    const wrist=[s*.285,.56,.029];
+    return {wrist,hand:wrist,elbow:bend(shoulder,wrist,.309,.267,[s*.42,0,-1])};
+  },[
+    ...seat(.46,-.29,true), ...tower(-.68,.26*t,1.27),
+    block([.32,.27,pivot[2]],[.073,.55,.09]),
+    rod([.32,pivot[1],pivot[2]],[.32,roller[1],roller[2]],.032),
+    rod([-.28,roller[1],roller[2]],[.32,roller[1],roller[2]],.053,'moving'),
+    rod([-.28,.669,.042],[.31,.669,.042],.057,'upholstery'),
+    ...sides.map(s=>rod([s*.285,.56,-.04],[s*.285,.56,.10],.020,'moving')),
+  ],{primary:'hamstrings',legs:(s,knee)=>{
+    const ankle=add(knee,direction.map(v=>v*.435));
+    const toe=add(ankle,add(normal.map(v=>v*.15),direction.map(v=>v*.038)));
+    return {ankle,toe,equipmentContact:add(roller,[s*.119,0,0])};
+  }});
+}
+
+function stationaryBike(t) {
+  const hip=[0,.96,-.29],chest=[0,1.32,-.11],neck=[0,1.46,-.055];
+  const crank=[0,.44,.075];
+  const pedal=s=>add(crank,[s*.162,Math.cos(t*2*Math.PI+(s<0?Math.PI:0))*.146,Math.sin(t*2*Math.PI+(s<0?Math.PI:0))*.146]);
+  return {rig:'machine',hip,chest,neck,head:add(neck,[0,.095,.015]),primary:'legs',equipment:[
+    block([0,.045,.08],[.56,.09,1.28]),
+    block([0,.115,-.43],[.59,.06,.10]),block([0,.115,.57],[.59,.06,.10]),
+    rod([0,.14,-.27],[0,.83,-.31],.066),
+    rod([0,.14,.48],[0,1.21,.46],.044),
+    block([0,.841,-.29],[.35,.067,.37],'upholstery'),
+    rod([-.32,1.20,.40],[.32,1.20,.40],.027,'moving'),
+    rod([-.12,.44,.075],[.12,.44,.075],.17,'plate'),
+    ...sides.flatMap(s=>{
+      const [x,y,z]=pedal(s);
+      return [rod([s*.17,crank[1],crank[2]],[x,y,z],.022),block([x,y,z],[.18,.037,.165],'moving')];
+    }),
+  ],side(s) {
+    const shoulder=add(chest,[s*.215,.018,0]);
+    const hand=[s*.284,1.20,.40], wrist=add(hand,[0,.017,-.027]);
+    const thigh=add(hip,[s*.114,0,0]);
+    const [x,y,z]=pedal(s);
+    const ankle=[x,y+.078,z-.048],toe=[x,y+.048,z+.095];
+    return {shoulder,elbow:bend(shoulder,wrist,.309,.267,[s*.45,-1,0]),wrist,hand,hip:thigh,
+      knee:bend(thigh,ankle,.42,.41,[0,0,1]),ankle,toe,equipmentContact:[x,y,z]};
+  }};
+}
+
+function lyingLegCurl(t) {
+  const hip=[0,.637,.06],chest=[0,.605,.449],neck=[0,.622,.56];
+  const pivot=[0,.582,-.35];
+  const angle=.12+1.30*t;
+  const direction=[0,Math.sin(angle),-Math.cos(angle)];
+  const normal=[0,Math.cos(angle),Math.sin(angle)];
+  const roller=add(pivot,add(direction.map(v=>v*.355),normal.map(v=>v*.084)));
+  return {rig:'machine',hip,chest,neck,head:[0,.66,.653],primary:'hamstrings',equipment:[
+    block([0,.044,.07],[.59,.086,1.42]),
+    block([0,.255,.24],[.14,.51,.11]),
+    block([0,.50,.14],[.48,.127,.94],'upholstery'),
+    ...tower(-.79,.25*t,1.18),
+    block([.325,.291,pivot[2]],[.065,.582,.10]),
+    rod([.325,pivot[1],pivot[2]],[.325,roller[1],roller[2]],.028),
+    rod([-.28,roller[1],roller[2]],[.325,roller[1],roller[2]],.051,'moving'),
+    ...sides.map(s=>rod([s*.29,.45,.42],[s*.29,.45,.64],.022,'moving')),
+  ],side(s) {
+    const shoulder=add(chest,[s*.201,0,0]);
+    const wrist=[s*.29,.45,.57], knee=add(pivot,[s*.119,0,0]);
+    const ankle=add(knee,direction.map(v=>v*.435));
+    const toe=add(ankle,add(normal.map(v=>v*-.142),direction.map(v=>v*.045)));
+    return {shoulder,elbow:bend(shoulder,wrist,.309,.267,[s*.28,-.8,-1]),wrist,hand:wrist,
+      hip:add(hip,[s*.119,0,0]),knee,ankle,toe,equipmentContact:add(roller,[s*.119,0,0])};
+  }};
+}
+
+function seatedCalf(t) {
+  const heelLift=.09*t;
+  const seatZ=-.38;
+  const padY=.467+heelLift*.65;
+  const toeZ=.30;
+  const leverPivot=[0,.575,.58];
+  const pad=[0,padY,.033];
+  return seated((s,shoulder)=>{
+    const hand=[s*.287,.65,.21], wrist=add(hand,[0,0,-.024]);
+    return {hand,wrist,elbow:bend(shoulder,wrist,.309,.267,[s*.45,-1,0])};
+  },[
+    ...seat(.35,seatZ,false),
+    block([0,.052,.20],[.49,.095,.86]),
+    block([0,.132,toeZ],[.48,.12,.15],'plate'),
+    block([0,.247,.52],[.10,.48,.13]),
+    rod(leverPivot,pad,.035),
+    ...sides.map(s=>rod([s*.049,padY,.033],[s*.246,padY,.033],.056,'moving')),
+    ...sides.map(s=>rod([s*.287,.65,.15],[s*.287,.65,.27],.024,'moving')),
+  ],{seatHeight:.35,seatZ,primary:'calves',legs:(s,knee)=>{
+    const ankle=[s*.118,.225+heelLift,.164-.037*t];
+    return {ankle,knee:add(knee,[0,heelLift*.65,0]),toe:[s*.118,.227,toeZ]};
+  }});
+}
+
 const machineDefinitions = {
+  'seated-calf': {model:'seated-calf-lever',pose:seatedCalf,camera:-61,
+    setup:'Set the pad above your knees and place the balls of your feet on the step. Follow the machine instructions for releasing the catch.',
+    cue:'Raise the heels steadily, then lower through a comfortable range while keeping the forefeet supported.'},
+  bike: {model:'upright-stationary-bike',pose:stationaryBike,camera:56,scale:.92,cyclic:true,duration:1700,
+    setup:'Adjust the saddle so the knee stays slightly bent at the bottom of the pedal stroke.',
+    cue:'Pedal evenly and keep the shoulders relaxed. Pick a cadence and resistance you can sustain.'},
+  'lying-leg-curl': {model:'selectorized-prone-leg-curl',pose:lyingLegCurl,camera:-68,scale:.94,
+    setup:'Position your knees near the machine pivot and place the roller above the heels. Keep your pelvis on the pad.',
+    cue:'Curl your heels towards your hips, then lower slowly without lifting your pelvis.'},
+  shoulderpress: {model:'selectorized-overhead-press',pose:shoulderPress,camera:-46,scale:.93,
+    setup:'Set the seat so the handles begin near shoulder height. Sit against the pad and keep feet supported.',
+    cue:'Press upwards within a comfortable range, then lower without arching your lower back.'},
+  pulldown: {model:'high-cable-lat-pulldown',pose:latPulldown,camera:-53,scale:.93,
+    setup:'Set the thigh pads so your hips stay seated. Use a grip and width that feel comfortable.',
+    cue:'Pull the bar in front towards the upper chest and return slowly. Avoid leaning back to finish.'},
+  legcurl: {model:'selectorized-seated-leg-curl',pose:seatedLegCurl,camera:-65,scale:.95,
+    setup:'Align your knees with the pivot. Place the moving pad behind your lower legs and set the thigh restraint.',
+    cue:'Curl your heels down and back with the hips supported. Return without lifting the thighs.'},
   chestpress: {
     model: 'selectorized-chest-press', pose: chestPress, camera: -47, scale: .94, phase: 'Press the moving handles',
     setup: 'Use the seat adjustment to place the grips near mid-chest. Choose a comfortable start position and keep your back supported.',

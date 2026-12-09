@@ -3,7 +3,6 @@ const test = require('node:test');
 const { exercises } = require('../src/data');
 const E = require('../src/engine');
 const L = require('../src/exercises/library');
-const { exerciseVideo, resolveVideo } = require('../src/exercises/media');
 
 const legacyIds = 'legpress chestpress pulldown row shoulderpress legcurl chairsquat wallpush inclinepush kneepush pushup plank deadbug bridge dbrow dbpress dbbench goblet rdl lateral curl triceps bandrow bandcurl stepup calf walk bike sideplank squat bench deadlift pullup stretch split fullplank'.split(' ');
 
@@ -98,16 +97,4 @@ test('adding and replacing exercises preserves finished sessions and honours wor
   assert.equal(E.usesExternalLoad(E.exercise('bike')), false);
   assert.equal(cardio.history, finished.history);
   assert.equal(cardio.history[0].entries[0].id, 'wallpush');
-});
-
-test('media requires attribution and a permitted source, and missing entries stay absent', () => {
-  const rights = { credit: 'Example owner', licence: 'Permission recorded' };
-  assert.equal(exerciseVideo('wallpush', 'file:///documents/'), null);
-  assert.equal(resolveVideo({ url: 'https://example.invalid/clip.mp4' }, ''), null);
-  assert.equal(resolveVideo({ ...rights, path: 'demonstrations/../private.mp4' }, 'file:///documents/'), null);
-  assert.equal(resolveVideo({ ...rights, url: 'javascript:alert(1)' }, ''), null);
-  assert.deepEqual(resolveVideo({ ...rights, path: 'demonstrations/demo.mp4' }, 'file:///documents/'), {
-    ...rights, remote: false, uri: 'file:///documents/demonstrations/demo.mp4',
-  });
-  assert.equal(resolveVideo({ ...rights, url: 'https://example.invalid/clip.mp4' }, '').remote, true);
 });

@@ -1,0 +1,198 @@
+ ArchWarn: ARCH_CACHE_LINE_SIZE != Arch_ObtainCacheLineSize()
+ Function: Arch_ValidateAssumptions
+     File: /Users/jonas/blender-dev-deps/build_darwin/deps_arm64/build/usd/src/external_usd/pxr/base/arch/assumptions.cpp
+     Line: 140
+/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/produce.py:43: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  item.use_nodes = True
+19:51:37 | INFO: Data are loaded, start creating Blender stuff
+19:51:37 | INFO: Blender create Mesh node neutral-human-skin
+19:51:37 | INFO: glTF import finished in 0.06s
+/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/produce.py:43: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  item.use_nodes = True
+00:01.116  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66886_90fbfea761c2ab79d4b779a5680a1be4.png.png"
+Info: Saved copy as "cat-cow.blend"
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/lib/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/lib/libbf_intern_meshopt_bridge.dylib
+19:51:37 | INFO: Starting glTF 2.0 export
+19:51:37 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:37 | INFO: Primitives created: 4
+19:51:37 | INFO: Finished glTF 2.0 export in 0.36651015281677246 s
+
+Baked cat-cow 856
+19:51:37 | INFO: Data are loaded, start creating Blender stuff
+19:51:37 | INFO: Blender create Mesh node neutral-human-skin
+19:51:37 | INFO: glTF import finished in 0.07s
+00:01.707  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66886_ca1708629e2835c20d9b2d337b3f578e.png.png"
+Info: Saved copy as "open-book.blend"
+19:51:37 | INFO: Starting glTF 2.0 export
+19:51:37 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:37 | INFO: Primitives created: 4
+19:51:38 | INFO: Finished glTF 2.0 export in 0.31717991828918457 s
+
+Baked open-book 856
+19:51:38 | INFO: Data are loaded, start creating Blender stuff
+19:51:38 | INFO: Blender create Mesh node neutral-human-skin
+19:51:38 | INFO: glTF import finished in 0.05s
+00:02.260  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66886_b8804a2cc796f5e1b9cc8151e0abb45b.png.png"
+Info: Saved copy as "ankle-wall-rock.blend"
+19:51:38 | INFO: Starting glTF 2.0 export
+19:51:38 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:38 | INFO: Primitives created: 4
+19:51:38 | INFO: Finished glTF 2.0 export in 0.3077371120452881 s
+
+Baked ankle-wall-rock 856
+00:02.726  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66886_def58982ecaa4608c9388cfc961f1772.png.png"
+Info: Saved copy as "standing-hip-hinge.blend"
+19:51:38 | INFO: Starting glTF 2.0 export
+19:51:38 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:38 | INFO: Primitives created: 4
+19:51:39 | INFO: Finished glTF 2.0 export in 0.23700785636901855 s
+
+Baked standing-hip-hinge 856
+19:51:39 | INFO: Data are loaded, start creating Blender stuff
+19:51:39 | INFO: Blender create Mesh node neutral-human-skin
+19:51:39 | INFO: glTF import finished in 0.09s
+00:03.207  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66886_b79ce3d036866993834b30f9c80e7ad4.png.png"
+Info: Saved copy as "seated-hip-switch.blend"
+19:51:39 | INFO: Starting glTF 2.0 export
+19:51:39 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:39 | INFO: Primitives created: 4
+19:51:39 | INFO: Finished glTF 2.0 export in 0.3536560535430908 s
+
+Baked seated-hip-switch 856
+19:51:39 | INFO: Data are loaded, start creating Blender stuff
+19:51:39 | INFO: Blender create Mesh node neutral-human-skin
+19:51:39 | INFO: Blender create Mesh node wall
+19:51:39 | INFO: glTF import finished in 0.05s
+00:03.741  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66886_bdb3d87afd95ab36dc3814fa1842b449.png.png"
+Info: Saved copy as "wall-slide.blend"
+19:51:39 | INFO: Starting glTF 2.0 export
+19:51:39 | INFO: Extracting primitive: wall.001
+19:51:39 | INFO: Primitives created: 1
+19:51:39 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:39 | INFO: Primitives created: 4
+19:51:40 | INFO: Finished glTF 2.0 export in 0.2730400562286377 s
+
+Baked wall-slide 856
+19:51:40 | INFO: Data are loaded, start creating Blender stuff
+19:51:40 | INFO: Blender create Mesh node mannequin
+19:51:40 | INFO: glTF import finished in 0.05s
+00:04.351  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66886_08ecbe2d6035776a364407db1c6eae38.png.png"
+Info: Saved copy as "supine-hamstring-stretch.blend"
+19:51:40 | INFO: Starting glTF 2.0 export
+19:51:40 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:40 | INFO: Primitives created: 4
+19:51:41 | INFO: Finished glTF 2.0 export in 0.5467367172241211 s
+
+Baked supine-hamstring-stretch 856
+19:51:41 | INFO: Data are loaded, start creating Blender stuff
+19:51:41 | INFO: Blender create Mesh node mannequin
+19:51:41 | INFO: glTF import finished in 0.06s
+00:05.293  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66886_4a378479befddd242c4799cd2c6130aa.png.png"
+Info: Saved copy as "supine-figure-four.blend"
+19:51:41 | INFO: Starting glTF 2.0 export
+19:51:41 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:41 | INFO: Primitives created: 4
+19:51:41 | INFO: Finished glTF 2.0 export in 0.2529897689819336 s
+
+Baked supine-figure-four 856
+19:51:41 | INFO: Data are loaded, start creating Blender stuff
+19:51:41 | INFO: Blender create Mesh node mannequin
+19:51:41 | INFO: glTF import finished in 0.05s
+00:05.886  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66886_f995adc1dea8d42910e7bff43ac5cd30.png.png"
+Info: Saved copy as "quadruped-thread-needle.blend"
+19:51:42 | INFO: Starting glTF 2.0 export
+19:51:42 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:42 | INFO: Primitives created: 4
+19:51:42 | INFO: Finished glTF 2.0 export in 0.3287208080291748 s
+
+Baked quadruped-thread-needle 856
+00:06.309  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66886_c36032c9838c566eadc63d4ba55ee688.png.png"
+Info: Saved copy as "hip-flexor-rock.blend"
+19:51:42 | INFO: Starting glTF 2.0 export
+19:51:42 | INFO: Extracting primitive: Cube
+19:51:42 | INFO: Primitives created: 1
+19:51:42 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:42 | INFO: Primitives created: 4
+19:51:42 | INFO: Finished glTF 2.0 export in 0.24984502792358398 s
+
+Baked hip-flexor-rock 856
+00:06.674  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66886_6b5f4310aa366371f504488ff80e28c5.png.png"
+Info: Saved copy as "adductor-rock.blend"
+19:51:42 | INFO: Starting glTF 2.0 export
+19:51:42 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:42 | INFO: Primitives created: 4
+19:51:43 | INFO: Finished glTF 2.0 export in 0.2129979133605957 s
+
+Baked adductor-rock 856
+00:06.978  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66886_57cfd04679a4482340219b5683cae91f.png.png"
+Info: Saved copy as "scapular-wall-push.blend"
+19:51:43 | INFO: Starting glTF 2.0 export
+19:51:43 | INFO: Extracting primitive: Cube
+19:51:43 | INFO: Primitives created: 1
+19:51:43 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:43 | INFO: Primitives created: 4
+19:51:43 | INFO: Finished glTF 2.0 export in 0.20154500007629395 s
+
+Baked scapular-wall-push 856
+00:07.269  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66886_f632dbdf1db58cdbdc96b123e07ee2ff.png.png"
+Info: Saved copy as "supported-calf-stretch.blend"
+19:51:43 | INFO: Starting glTF 2.0 export
+19:51:43 | INFO: Extracting primitive: Cube.001
+19:51:43 | INFO: Primitives created: 1
+19:51:43 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:43 | INFO: Primitives created: 4
+19:51:43 | INFO: Finished glTF 2.0 export in 0.19350981712341309 s
+
+Baked supported-calf-stretch 856
+00:07.566  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66886_42a317dea3dd2a5d7facb26cabafa357.png.png"
+Info: Saved copy as "thoracic-chair-extension.blend"
+19:51:43 | INFO: Starting glTF 2.0 export
+19:51:43 | INFO: Extracting primitive: Cube
+19:51:43 | INFO: Primitives created: 1
+19:51:43 | INFO: Extracting primitive: Cube.002
+19:51:43 | INFO: Primitives created: 1
+19:51:43 | INFO: Extracting primitive: Cube.003
+19:51:43 | INFO: Primitives created: 1
+19:51:43 | INFO: Extracting primitive: Cube.004
+19:51:43 | INFO: Primitives created: 1
+19:51:43 | INFO: Extracting primitive: Cube.005
+19:51:43 | INFO: Primitives created: 1
+19:51:43 | INFO: Extracting primitive: Cube.006
+19:51:43 | INFO: Primitives created: 1
+19:51:43 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:43 | INFO: Primitives created: 4
+19:51:43 | INFO: Finished glTF 2.0 export in 0.21477818489074707 s
+
+Baked thoracic-chair-extension 856
+00:07.883  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66886_10a123d687a4f9aac6660795cde59e5e.png.png"
+Info: Saved copy as "wrist-rock.blend"
+19:51:44 | INFO: Starting glTF 2.0 export
+19:51:44 | INFO: Extracting primitive: Cube.001
+19:51:44 | INFO: Primitives created: 1
+19:51:44 | INFO: Extracting primitive: Cube.007
+19:51:44 | INFO: Primitives created: 1
+19:51:44 | INFO: Extracting primitive: Cube.008
+19:51:44 | INFO: Primitives created: 1
+19:51:44 | INFO: Extracting primitive: Cube.009
+19:51:44 | INFO: Primitives created: 1
+19:51:44 | INFO: Extracting primitive: Cube.010
+19:51:44 | INFO: Primitives created: 1
+19:51:44 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:44 | INFO: Primitives created: 4
+19:51:44 | INFO: Finished glTF 2.0 export in 0.22468781471252441 s
+
+Baked wrist-rock 856
+00:08.199  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_66886_277df2d74ecc414d5117347d82c4188b.png.png"
+Info: Saved copy as "stretch.blend"
+19:51:44 | INFO: Starting glTF 2.0 export
+19:51:44 | INFO: Extracting primitive: Cube
+19:51:44 | INFO: Primitives created: 1
+19:51:44 | INFO: Extracting primitive: MPFB body, mobile topology
+19:51:44 | INFO: Primitives created: 4
+19:51:44 | INFO: Finished glTF 2.0 export in 0.4544839859008789 s
+
+Baked stretch 856
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit

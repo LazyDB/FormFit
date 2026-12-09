@@ -1,0 +1,300 @@
+ ArchWarn: ARCH_CACHE_LINE_SIZE != Arch_ObtainCacheLineSize()
+ Function: Arch_ValidateAssumptions
+     File: /Users/jonas/blender-dev-deps/build_darwin/deps_arm64/build/usd/src/external_usd/pxr/base/arch/assumptions.cpp
+     Line: 140
+/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/produce.py:43: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  item.use_nodes = True
+00:00.477  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64789_f323a1b2335a1ac6f41d8c13084a314f.png.png"
+Info: Saved copy as "march.blend"
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/lib/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/lib/libbf_intern_meshopt_bridge.dylib
+19:44:09 | INFO: Starting glTF 2.0 export
+19:44:09 | INFO: Extracting primitive: MPFB body, mobile topology
+19:44:09 | INFO: Primitives created: 4
+19:44:10 | INFO: Finished glTF 2.0 export in 0.10703206062316895 s
+
+Baked march 856
+/Users/dipeshbaral/Downloads/formfit/tools/exercise-blender/produce.py:43: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  item.use_nodes = True
+00:00.736  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64789_24ba38d026081ccf9f5b444161a17728.png.png"
+Info: Saved copy as "seated-march.blend"
+19:44:10 | INFO: Starting glTF 2.0 export
+19:44:10 | INFO: Extracting primitive: Cube
+19:44:10 | INFO: Primitives created: 1
+19:44:10 | INFO: Extracting primitive: Cube.001
+19:44:10 | INFO: Primitives created: 1
+19:44:10 | INFO: Extracting primitive: Cube.002
+19:44:10 | INFO: Primitives created: 1
+19:44:10 | INFO: Extracting primitive: Cube.003
+19:44:10 | INFO: Primitives created: 1
+19:44:10 | INFO: Extracting primitive: Cube.004
+19:44:10 | INFO: Primitives created: 1
+19:44:10 | INFO: Extracting primitive: MPFB body, mobile topology
+19:44:10 | INFO: Primitives created: 4
+19:44:10 | INFO: Finished glTF 2.0 export in 0.14512276649475098 s
+
+Baked seated-march 856
+19:44:10 | INFO: Data are loaded, start creating Blender stuff
+19:44:10 | INFO: Blender create Mesh node exercise-bike-upright_0
+19:44:10 | INFO: Blender create Mesh node exercise-bike-upright_1
+19:44:10 | INFO: Blender create Mesh node exercise-bike-upright_2
+19:44:10 | INFO: Blender create Mesh node exercise-bike-upright_3
+19:44:10 | INFO: Blender create Mesh node exercise-bike-upright_4
+19:44:10 | INFO: Blender create Mesh node flywheel/metal
+19:44:10 | INFO: Blender create Mesh node flywheel/frame
+19:44:10 | INFO: Blender create Mesh node console/dark
+19:44:10 | INFO: Blender create Mesh node console/screen
+19:44:10 | INFO: Blender create Mesh node console/accent
+19:44:10 | INFO: glTF import finished in 0.02s
+00:01.015  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64789_d3dc09c2f082e53884a35887fd4ade65.png.png"
+Info: Saved copy as "bike.blend"
+19:44:10 | INFO: Starting glTF 2.0 export
+19:44:10 | INFO: Extracting primitive: Bike frame
+19:44:10 | INFO: Primitives created: 5
+19:44:10 | INFO: Extracting primitive: Flywheel
+19:44:10 | INFO: Primitives created: 2
+19:44:10 | INFO: Extracting primitive: MPFB body, mobile topology
+19:44:10 | INFO: Primitives created: 4
+19:44:10 | INFO: Extracting primitive: Cylinder.001
+19:44:10 | INFO: Primitives created: 1
+19:44:10 | INFO: Extracting primitive: Left pedal
+19:44:10 | INFO: Primitives created: 1
+19:44:10 | INFO: Extracting primitive: Cylinder
+19:44:10 | INFO: Primitives created: 1
+19:44:10 | INFO: Extracting primitive: Right pedal
+19:44:10 | INFO: Primitives created: 1
+19:44:10 | INFO: Finished glTF 2.0 export in 0.11087393760681152 s
+
+Baked bike 856
+19:44:10 | INFO: Data are loaded, start creating Blender stuff
+19:44:10 | INFO: Blender create Mesh node rowing-machine_0
+19:44:10 | INFO: Blender create Mesh node rowing-machine_1
+19:44:10 | INFO: Blender create Mesh node rowing-machine_2
+19:44:10 | INFO: Blender create Mesh node flywheel/metal
+19:44:10 | INFO: Blender create Mesh node flywheel/frame
+19:44:10 | INFO: Blender create Mesh node rowing-machine_5
+19:44:10 | INFO: Blender create Mesh node rowing-machine_6
+19:44:10 | INFO: Blender create Mesh node row-seat/frame
+19:44:10 | INFO: Blender create Mesh node row-seat/dark
+19:44:10 | INFO: Blender create Mesh node row-seat/pad
+19:44:10 | INFO: glTF import finished in 0.02s
+00:01.262  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64789_6037a3faafe08ba50ddea73e17497585.png.png"
+Info: Saved copy as "rower.blend"
+19:44:10 | INFO: Starting glTF 2.0 export
+19:44:10 | INFO: Extracting primitive: Cylinder.002
+19:44:10 | INFO: Primitives created: 1
+19:44:10 | INFO: Extracting primitive: Flywheel.001
+19:44:10 | INFO: Primitives created: 2
+19:44:10 | INFO: Extracting primitive: MPFB body, mobile topology
+19:44:10 | INFO: Primitives created: 4
+19:44:10 | INFO: Extracting primitive: Cylinder.003
+19:44:10 | INFO: Primitives created: 1
+19:44:10 | INFO: Extracting primitive: Rower frame
+19:44:10 | INFO: Primitives created: 4
+19:44:10 | INFO: Extracting primitive: Sliding seat
+19:44:10 | INFO: Primitives created: 3
+19:44:10 | INFO: Finished glTF 2.0 export in 0.16622304916381836 s
+
+Baked rower 856
+19:44:10 | INFO: Data are loaded, start creating Blender stuff
+19:44:10 | INFO: Blender create Mesh node treadmill_0
+19:44:10 | INFO: Blender create Mesh node treadmill_1
+19:44:10 | INFO: Blender create Mesh node treadmill_2
+19:44:10 | INFO: Blender create Mesh node treadmill_3
+19:44:10 | INFO: Blender create Mesh node treadmill_4
+19:44:10 | INFO: Blender create Mesh node console/dark
+19:44:10 | INFO: Blender create Mesh node console/screen
+19:44:10 | INFO: Blender create Mesh node console/accent
+19:44:10 | INFO: glTF import finished in 0.01s
+00:01.545  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64789_be1ea45ca885946c9aff5c5e622545ab.png.png"
+Info: Saved copy as "treadmill-walk.blend"
+19:44:11 | INFO: Starting glTF 2.0 export
+19:44:11 | INFO: Extracting primitive: Belt
+19:44:11 | INFO: Primitives created: 1
+19:44:11 | INFO: Extracting primitive: MPFB body, mobile topology
+19:44:11 | INFO: Primitives created: 4
+19:44:11 | INFO: Extracting primitive: Treadmill frame
+19:44:11 | INFO: Primitives created: 4
+19:44:11 | INFO: Finished glTF 2.0 export in 0.10277986526489258 s
+
+Baked treadmill-walk 856
+19:44:11 | INFO: Data are loaded, start creating Blender stuff
+19:44:11 | INFO: Blender create Mesh node treadmill_0
+19:44:11 | INFO: Blender create Mesh node treadmill_1
+19:44:11 | INFO: Blender create Mesh node treadmill_2
+19:44:11 | INFO: Blender create Mesh node treadmill_3
+19:44:11 | INFO: Blender create Mesh node treadmill_4
+19:44:11 | INFO: Blender create Mesh node console/dark
+19:44:11 | INFO: Blender create Mesh node console/screen
+19:44:11 | INFO: Blender create Mesh node console/accent
+19:44:11 | INFO: glTF import finished in 0.01s
+00:01.761  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64789_7494d585d88044abb74a7f4fafdf1437.png.png"
+Info: Saved copy as "incline-treadmill-walk.blend"
+19:44:11 | INFO: Starting glTF 2.0 export
+19:44:11 | INFO: Extracting primitive: Belt.001
+19:44:11 | INFO: Primitives created: 1
+19:44:11 | INFO: Extracting primitive: MPFB body, mobile topology
+19:44:11 | INFO: Primitives created: 4
+19:44:11 | INFO: Extracting primitive: Treadmill frame.001
+19:44:11 | INFO: Primitives created: 4
+19:44:11 | INFO: Finished glTF 2.0 export in 0.12109017372131348 s
+
+Baked incline-treadmill-walk 856
+00:01.977  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64789_560fffb384b0cd5eb3c7210a0066d13c.png.png"
+Info: Saved copy as "walk.blend"
+19:44:11 | INFO: Starting glTF 2.0 export
+19:44:11 | INFO: Extracting primitive: MPFB body, mobile topology
+19:44:11 | INFO: Primitives created: 4
+19:44:11 | INFO: Finished glTF 2.0 export in 0.09927797317504883 s
+
+Baked walk 856
+00:02.167  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64789_c5cacf0e9817101fc02a1f412a3b343c.png.png"
+Info: Saved copy as "walk-jog.blend"
+19:44:11 | INFO: Starting glTF 2.0 export
+19:44:11 | INFO: Extracting primitive: MPFB body, mobile topology
+19:44:11 | INFO: Primitives created: 4
+19:44:11 | INFO: Finished glTF 2.0 export in 0.19373202323913574 s
+
+Baked walk-jog 856
+19:44:12 | INFO: Data are loaded, start creating Blender stuff
+19:44:12 | INFO: Blender create Mesh node mannequin
+19:44:12 | INFO: glTF import finished in 0.05s
+00:02.703  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64789_e72486a0a54f199a48c7d0d2ac23cf23.png.png"
+Info: Saved copy as "step-touch.blend"
+19:44:12 | INFO: Starting glTF 2.0 export
+19:44:12 | INFO: Extracting primitive: MPFB body, mobile topology
+19:44:12 | INFO: Primitives created: 4
+19:44:12 | INFO: Finished glTF 2.0 export in 0.18755793571472168 s
+
+Baked step-touch 856
+00:03.014  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64789_c39d3a1cdc72115e5cc44d76c4ef744e.png.png"
+Info: Saved copy as "elliptical.blend"
+19:44:12 | INFO: Starting glTF 2.0 export
+19:44:12 | INFO: Extracting primitive: Cube
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: Cube.001
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: Cube.002
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: Cube.003
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: Cube.004
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: Cylinder
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: Cylinder.001
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: Cube.005
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: Cylinder.002
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: Cylinder.003
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: Cylinder.004
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: Cube.006
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: Cylinder.005
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: Cylinder.006
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: Cube.007
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: Cylinder.007
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: MPFB body, mobile topology
+19:44:12 | INFO: Primitives created: 4
+19:44:12 | INFO: Finished glTF 2.0 export in 0.1345832347869873 s
+
+Baked elliptical 856
+00:03.278  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64789_bb508eb9a6ce7c5b086a5bb25ef8500e.png.png"
+Info: Saved copy as "recumbent-bike.blend"
+19:44:12 | INFO: Starting glTF 2.0 export
+19:44:12 | INFO: Extracting primitive: Cube.008
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: Cube.009
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: Cube.010
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: Cube.011
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: Cube.012
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: Cube.013
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: Cube.014
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: Cube.015
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: Cube.016
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: Cylinder.008
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: Cube.017
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: Cylinder.009
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: Cube.018
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: Cylinder.010
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: Cylinder.011
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: Cube.019
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: Cylinder.012
+19:44:12 | INFO: Primitives created: 1
+19:44:12 | INFO: Extracting primitive: MPFB body, mobile topology
+19:44:12 | INFO: Primitives created: 4
+19:44:12 | INFO: Finished glTF 2.0 export in 0.13334202766418457 s
+
+Baked recumbent-bike 856
+00:03.548  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/dipeshbaral/.thumbnails/large/blender_64789_0e1924b0c4182470826ccf14f417a99a.png.png"
+Info: Saved copy as "stairmill.blend"
+19:44:13 | INFO: Starting glTF 2.0 export
+19:44:13 | INFO: Extracting primitive: Cube
+19:44:13 | INFO: Primitives created: 1
+19:44:13 | INFO: Extracting primitive: Cube.001
+19:44:13 | INFO: Primitives created: 1
+19:44:13 | INFO: Extracting primitive: Cube.002
+19:44:13 | INFO: Primitives created: 1
+19:44:13 | INFO: Extracting primitive: Cube.003
+19:44:13 | INFO: Primitives created: 1
+19:44:13 | INFO: Extracting primitive: Cube.004
+19:44:13 | INFO: Primitives created: 1
+19:44:13 | INFO: Extracting primitive: Cube.005
+19:44:13 | INFO: Primitives created: 1
+19:44:13 | INFO: Extracting primitive: Cylinder
+19:44:13 | INFO: Primitives created: 1
+19:44:13 | INFO: Extracting primitive: Cylinder.001
+19:44:13 | INFO: Primitives created: 1
+19:44:13 | INFO: Extracting primitive: Cylinder.002
+19:44:13 | INFO: Primitives created: 1
+19:44:13 | INFO: Extracting primitive: Cylinder.003
+19:44:13 | INFO: Primitives created: 1
+19:44:13 | INFO: Extracting primitive: Cylinder.004
+19:44:13 | INFO: Primitives created: 1
+19:44:13 | INFO: Extracting primitive: Cylinder.005
+19:44:13 | INFO: Primitives created: 1
+19:44:13 | INFO: Extracting primitive: Cube.006
+19:44:13 | INFO: Primitives created: 1
+19:44:13 | INFO: Extracting primitive: Cube.007
+19:44:13 | INFO: Primitives created: 1
+19:44:13 | INFO: Extracting primitive: Cube.020
+19:44:13 | INFO: Primitives created: 1
+19:44:13 | INFO: Extracting primitive: Cube.021
+19:44:13 | INFO: Primitives created: 1
+19:44:13 | INFO: Extracting primitive: Cube.022
+19:44:13 | INFO: Primitives created: 1
+19:44:13 | INFO: Extracting primitive: Cube.023
+19:44:13 | INFO: Primitives created: 1
+19:44:13 | INFO: Extracting primitive: Cube.024
+19:44:13 | INFO: Primitives created: 1
+19:44:13 | INFO: Extracting primitive: MPFB body, mobile topology
+19:44:13 | INFO: Primitives created: 4
+19:44:13 | INFO: Finished glTF 2.0 export in 0.16503500938415527 s
+
+Baked stairmill 856
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit
