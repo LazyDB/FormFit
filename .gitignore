@@ -5,6 +5,13 @@ ios/
 *.jks
 *.keystore
 .env*
+!.env.example
 dist/
 coverage/
 *.log
+
+supabase/.temp/
+supabase/.branches/
+
+**/*.md
+!README.md
