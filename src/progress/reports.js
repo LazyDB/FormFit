@@ -119,7 +119,7 @@ function milestones(user,index) {
 function reportText(report, options={}) {
   const {training,nutrition,range}=report;
   const top=Object.values(report.muscles).filter(item=>item.sets>0).sort((a,b)=>b.sets-a.sets).slice(0,3);
-  const lines=[`FormFit report · ${range.start} to ${range.end}`,`Workouts: ${training.workouts} across ${training.dayCount} days`,
+  const lines=[`Athlune report · ${range.start} to ${range.end}`,`Workouts: ${training.workouts} across ${training.dayCount} days`,
     `Working sets: ${training.working} · Warm-up sets: ${training.warmup}`,
     training.durationRows?`Recorded training: ${Math.round(training.duration/60000)} min (${training.durationRows} workouts)`:'Recorded duration unavailable',
     training.volumeRows?`Working-set volume: ${W.formatStat(training.volume,'volume',options.units)}`:'Applicable volume unavailable',

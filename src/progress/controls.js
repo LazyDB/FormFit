@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../design/Text';
 import { useWorkoutTheme, Button, Field, Sheet, s } from '../workouts/ui';
 const M=require('./measurements');
 const D=require('../nutrition/diary');

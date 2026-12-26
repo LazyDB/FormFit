@@ -1,6 +1,8 @@
 import React, { Component, useEffect, useState } from 'react';
-import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text } from 'react-native';
+import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet } from 'react-native';
+import { Text } from '../../design/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../design/theme';
 
 const { checkpointIds } = require('./checkpoint');
@@ -32,7 +34,7 @@ class StudioBoundary extends Component {
   static getDerivedStateFromError() { return { failed: true }; }
 
   componentDidCatch(error, info) {
-    console.warn('[FormFit studio] Player failed', error, info.componentStack);
+    console.warn('[Athlune Studio] Player failed', error, info.componentStack);
   }
 
   render() {
@@ -44,8 +46,9 @@ class StudioBoundary extends Component {
 function Action({ label, onPress }) {
   const { colors } = useTheme();
   return <Pressable accessibilityRole="button" onPress={onPress}
-    style={({ pressed }) => [styles.action, { backgroundColor: colors.interactive, opacity: pressed ? .75 : 1 }]}>
-    <Text style={{ color: colors.text, fontWeight: '700', fontSize: 15 }}>{label}</Text>
+    style={({ pressed }) => [styles.action, { backgroundColor: pressed ? colors.raised : colors.surface, borderColor: colors.border }]}>
+    <Ionicons name={label === 'Open 3D demonstration' ? 'cube-outline' : 'close-outline'} size={18} color={colors.accent} accessible={false}/>
+    <Text style={[styles.actionLabel, { color: colors.text }]}>{label}</Text>
   </Pressable>;
 }
 
@@ -62,7 +65,7 @@ function OpenPlayer({ exercise, onExit, colors }) {
       if (!active) return;
       active = false;
       clearTimeout(timeout);
-      console.warn('[FormFit studio] Could not load player', reason);
+      console.warn('[Athlune Studio] Could not load player', reason);
       setMessage(message);
     }
 
@@ -103,6 +106,7 @@ export function StudioEntry({ exercise, showUnavailable = false }) {
 }
 
 const styles = StyleSheet.create({
-  action: { minHeight: 48, padding: 12, borderRadius: 10, justifyContent: 'center' },
+  action: { minHeight: 48, padding: 12, borderRadius: 8, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 8 },
+  actionLabel: { flex: 1, fontWeight: '600', fontSize: 14 },
   fallback: { flex: 1, padding: 20, gap: 16 },
 });

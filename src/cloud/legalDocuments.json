@@ -1,0 +1,419 @@
+{
+  "status": "draft",
+  "privacy": {
+    "version": "draft-3.0.2",
+    "blocks": [
+      {
+        "kind": "h2",
+        "parts": [
+          {
+            "text": "Who operates Athlune"
+          }
+        ]
+      },
+      {
+        "kind": "p",
+        "parts": [
+          {
+            "text": "Dipesh operates Athlune. For privacy questions, access or correction requests, or complaints, email "
+          },
+          {
+            "text": "dipeshbaral2016@gmail.com",
+            "href": "mailto:dipeshbaral2016@gmail.com"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      {
+        "kind": "h2",
+        "parts": [
+          {
+            "text": "Account and fitness setup"
+          }
+        ]
+      },
+      {
+        "kind": "p",
+        "parts": [
+          {
+            "text": "Supabase Authentication processes your email address, password, account ID, email verification and session information for sign-up, sign-in, password recovery and account management. Athlune stores legal document versions and an acceptance time for new registrations."
+          }
+        ]
+      },
+      {
+        "kind": "p",
+        "parts": [
+          {
+            "text": "Athlune uses your onboarding answers to create and restore your first fitness profile. Those answers include a profile name, age, body measurements, fitness goals, experience, training preferences and any answers you provide about exercise concerns. Supabase stores the setup draft and the resulting first cloud profile. The app keeps a local copy for use on the device."
+          }
+        ]
+      },
+      {
+        "kind": "h2",
+        "parts": [
+          {
+            "text": "Local records and cloud synchronisation"
+          }
+        ]
+      },
+      {
+        "kind": "p",
+        "parts": [
+          {
+            "text": "The app keeps your workout routines and completed workouts, sets, nutrition diaries, body measurements, goals, preferences, progress photos and manual check-ins on your device as you use those features. Athlune keeps active workouts, detailed meal plans, pantry and grocery data, reminders, Coach and Adventure state, rewards and derived health summaries local."
+          }
+        ]
+      },
+      {
+        "kind": "p",
+        "parts": [
+          {
+            "text": "Cloud & Sync copies eligible records for a linked profile. They include profile details and preferences, routines, completed workouts, exercise notes, saved exercises, nutrition diary entries and custom foods, manually entered body measurements, water, steps and sleep. A new profile created at fitness setup is linked to the account. Athlune asks separately before backing up an existing local profile. You can control automatic sync in the app. Fitness tracking can continue on the device within the app’s offline account access window."
+          }
+        ]
+      },
+      {
+        "kind": "h2",
+        "parts": [
+          {
+            "text": "Progress photos"
+          }
+        ]
+      },
+      {
+        "kind": "p",
+        "parts": [
+          {
+            "text": "Photos you take or select for your progress journal are stored in app-private device storage. Cloud backup for photos is optional and separately enabled for the selected profile on the device. When enabled, Athlune re-encodes photos as JPEGs to discard original metadata such as GPS tags and uploads private copies and related journal details to Supabase Storage. The account receives short-lived links to view backed-up photos. Cloud account deletion removes those copies."
+          }
+        ]
+      },
+      {
+        "kind": "h2",
+        "parts": [
+          {
+            "text": "Health Connect"
+          }
+        ]
+      },
+      {
+        "kind": "p",
+        "parts": [
+          {
+            "text": "Health Connect is optional. If you connect it, Athlune requests read access only to the metrics you select from steps, distance, sleep sessions, heart rate, resting heart rate, weight, exercise sessions, active calories burned and hydration. Athlune uses those readings to show trends and activity, including records made available through Samsung Health. Imported records, source identifiers, caches, totals and health-derived coaching and rewards data stay on the device and are excluded from Athlune cloud sync."
+          }
+        ]
+      },
+      {
+        "kind": "p",
+        "parts": [
+          {
+            "text": "You can disconnect and clear the Athlune cache on the Health screen. In Android’s Health Connect settings, open App permissions, choose Athlune and turn off access. You can manage records held in Health Connect or Samsung Health in those services."
+          }
+        ]
+      },
+      {
+        "kind": "h2",
+        "parts": [
+          {
+            "text": "Service providers and network requests"
+          }
+        ]
+      },
+      {
+        "kind": "p",
+        "parts": [
+          {
+            "text": "Supabase provides authentication, the account database, storage and account-deletion processing. Email delivery supports account verification, sign-in security and password reset. Providers handle the network and operational information necessary to deliver their services."
+          }
+        ]
+      },
+      {
+        "kind": "p",
+        "parts": [
+          {
+            "text": "When you use online food lookup, Athlune sends the product text you submit or the barcode you request to Open Food Facts. The app may load product images from Open Food Facts. These requests use product details and network information such as an IP address. Athlune’s lookup requests omit your account email, diary and Health Connect records."
+          }
+        ]
+      },
+      {
+        "kind": "p",
+        "parts": [
+          {
+            "text": "GitHub Pages hosts this legal site. GitHub may log network information when you visit. The site has no advertising, analytics scripts or site-set tracking cookies."
+          }
+        ]
+      },
+      {
+        "kind": "p",
+        "parts": [
+          {
+            "text": "Before approval, confirm the production Supabase region, the email delivery provider and relevant countries of processing or disclosure."
+          }
+        ]
+      },
+      {
+        "kind": "h2",
+        "parts": [
+          {
+            "text": "Security and retention"
+          }
+        ]
+      },
+      {
+        "kind": "p",
+        "parts": [
+          {
+            "text": "Athlune uses HTTPS for cloud requests. Platform-backed secure storage protects saved session credentials on the device. Cloud access policies restrict customer access by account and keep photo storage private. Authorised administrators can access cloud systems for operations and support. Local fitness records use Android’s app storage and have no additional app-level encryption."
+          }
+        ]
+      },
+      {
+        "kind": "p",
+        "parts": [
+          {
+            "text": "Athlune keeps local records while they remain in the installed app. Cloud records form part of your account until they are deleted. Account deletion removes active account records, drafts, synced records and private cloud photo copies. Residual backups, provider logs and support correspondence can have separate retention rules. Copies you export remain with whoever has them."
+          }
+        ]
+      },
+      {
+        "kind": "p",
+        "parts": [
+          {
+            "text": "Before approval, confirm backup expiry, operational and security log retention, support record retention, and any legal or security exceptions."
+          }
+        ]
+      },
+      {
+        "kind": "h2",
+        "parts": [
+          {
+            "text": "Access, correction, export and complaints"
+          }
+        ]
+      },
+      {
+        "kind": "p",
+        "parts": [
+          {
+            "text": "Edit your profile and supported records in the app. Use Settings → Data & privacy for the local JSON export, or Cloud & Sync → Privacy and account data for the cloud export. The cloud JSON includes active eligible records and available photo metadata. Photos are handled separately. See "
+          },
+          {
+            "text": "Delete your account",
+            "href": "delete-account.html"
+          },
+          {
+            "text": " for removal options."
+          }
+        ]
+      },
+      {
+        "kind": "p",
+        "parts": [
+          {
+            "text": "Email "
+          },
+          {
+            "text": "dipeshbaral2016@gmail.com",
+            "href": "mailto:dipeshbaral2016@gmail.com"
+          },
+          {
+            "text": " to request access, correct information you cannot update, or make a privacy complaint. Athlune may ask you to verify ownership of the account. Athlune will review the request and reply with the outcome or any further steps. If an Australian privacy complaint remains unresolved, you can check whether the Office of the Australian Information Commissioner can consider it. "
+          },
+          {
+            "text": "OAIC privacy complaints",
+            "href": "https://www.oaic.gov.au/privacy/privacy-complaints/lodge-a-privacy-complaint-with-us"
+          }
+        ]
+      },
+      {
+        "kind": "h2",
+        "parts": [
+          {
+            "text": "Children and policy changes"
+          }
+        ]
+      },
+      {
+        "kind": "p",
+        "parts": [
+          {
+            "text": "Athlune’s fitness guidance is designed for adults. Fitness profile setup requires you to enter an age of at least 18. If you believe a child has provided information, contact Dipesh so it can be reviewed. The app displays the published policy version at registration. Material changes will be reflected in the published policy and communicated as required."
+          }
+        ]
+      },
+      {
+        "kind": "p",
+        "parts": [
+          {
+            "text": "Before approval, confirm account age eligibility and the intended distribution audience."
+          }
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "version": "draft-3.0.2",
+    "blocks": [
+      {
+        "kind": "h2",
+        "parts": [
+          {
+            "text": "Your account"
+          }
+        ]
+      },
+      {
+        "kind": "p",
+        "parts": [
+          {
+            "text": "Dipesh provides Athlune. Register with an email address you control and verify it before continuing into the app. Fitness profile setup is for adults aged 18 and over. Keep your password private, use accurate account information, and contact Athlune if you suspect unauthorised access. Only connect local profiles or records you are authorised to use."
+          }
+        ]
+      },
+      {
+        "kind": "p",
+        "parts": [
+          {
+            "text": "Before approval, confirm who is eligible to create an account and the distribution markets."
+          }
+        ]
+      },
+      {
+        "kind": "h2",
+        "parts": [
+          {
+            "text": "Acceptable use"
+          }
+        ]
+      },
+      {
+        "kind": "p",
+        "parts": [
+          {
+            "text": "Use Athlune lawfully. Respect other people’s privacy and intellectual property. Do not attempt to access another account, upload material you lack permission to share, deliver harmful code or interfere with the service."
+          }
+        ]
+      },
+      {
+        "kind": "h2",
+        "parts": [
+          {
+            "text": "Fitness, nutrition and coaching"
+          }
+        ]
+      },
+      {
+        "kind": "p",
+        "parts": [
+          {
+            "text": "Athlune is a fitness and wellness application. It does not provide medical advice, diagnosis or treatment. Seek advice from an appropriately qualified practitioner about medical concerns, injuries, dietary needs or a change in activity that may affect your health. Choose exercises and intensity appropriate for you. Stop exercising if you experience pain or concerning symptoms and seek appropriate care."
+          }
+        ]
+      },
+      {
+        "kind": "p",
+        "parts": [
+          {
+            "text": "Workout plans, 3D exercise demonstrations, automated coaching prompts and progress estimates provide general guidance based on inputs, selections and app rules. They cannot assess your form, diagnose an injury, or replace individual advice from a qualified professional. Nutrition targets, portions and food data are estimates. Check product labels for ingredients, allergens and nutrition before relying on them."
+          }
+        ]
+      },
+      {
+        "kind": "h2",
+        "parts": [
+          {
+            "text": "App material and your content"
+          }
+        ]
+      },
+      {
+        "kind": "p",
+        "parts": [
+          {
+            "text": "Athlune’s branding, software and original materials are protected by applicable intellectual property laws. Third-party material continues to be governed by its licence. You may use the app for your personal fitness activities under these terms."
+          }
+        ]
+      },
+      {
+        "kind": "p",
+        "parts": [
+          {
+            "text": "You retain your rights in the information and images you provide. You give Athlune permission to process that content to deliver the features you use, including synchronisation and photo backup when enabled. These terms do not grant permission to use your content for advertising. See the "
+          },
+          {
+            "text": "privacy policy",
+            "href": "privacy.html"
+          },
+          {
+            "text": " for data handling."
+          }
+        ]
+      },
+      {
+        "kind": "h2",
+        "parts": [
+          {
+            "text": "Availability, suspension and deletion"
+          }
+        ]
+      },
+      {
+        "kind": "p",
+        "parts": [
+          {
+            "text": "Cloud features depend on connectivity and service providers. Maintenance, errors and third-party interruptions can affect availability. Use the export tools if you want to keep a copy of your records."
+          }
+        ]
+      },
+      {
+        "kind": "p",
+        "parts": [
+          {
+            "text": "Athlune may restrict or suspend access where reasonably necessary to address a security incident, serious misuse or legal obligation. When reasonable and lawful, Athlune will explain the restriction and how to contact support. You can "
+          },
+          {
+            "text": "request account deletion",
+            "href": "delete-account.html"
+          },
+          {
+            "text": " at any time. Deleting your account removes access to synchronised data. Copies already on devices or exported elsewhere may need separate removal."
+          }
+        ]
+      },
+      {
+        "kind": "h2",
+        "parts": [
+          {
+            "text": "Consumer rights and changes"
+          }
+        ]
+      },
+      {
+        "kind": "p",
+        "parts": [
+          {
+            "text": "Nothing in these terms excludes, restricts or modifies rights or remedies that cannot lawfully be excluded, including applicable guarantees and remedies under the Australian Consumer Law."
+          }
+        ]
+      },
+      {
+        "kind": "p",
+        "parts": [
+          {
+            "text": "Athlune will update the published version when terms change and give notice of material changes as required. For questions about these terms or a concern about the service, email "
+          },
+          {
+            "text": "dipeshbaral2016@gmail.com",
+            "href": "mailto:dipeshbaral2016@gmail.com"
+          },
+          {
+            "text": "."
+          }
+        ]
+      }
+    ]
+  }
+}

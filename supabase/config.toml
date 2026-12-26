@@ -1,0 +1,18 @@
+project_id = "athlune-v3-local"
+
+[auth]
+minimum_password_length = 8
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = [
+  "com.formfit.fitness://auth/confirm", "com.formfit.fitness://auth/recover",
+  "com.formfit.fitness.dev://auth/confirm", "com.formfit.fitness.dev://auth/recover"
+]
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+
+[functions.delete-athlune-account]
+verify_jwt = false
+entrypoint = "./functions/delete-athlune-account/index.js"

@@ -1,6 +1,7 @@
 import React,{useMemo,useState} from 'react';
-import { StyleSheet,Text,View } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+import { StyleSheet, View } from 'react-native';
+import { Text } from '../design/Text';
+import { SectionTabs } from '../design/apex';
 import { useWorkoutTheme, Button,Enter,Field,Sheet,feedback,palette,s } from '../workouts/ui';
 import { BodyTracker,MeasurementEditor } from './Body';
 import { MuscleLab,Performance,TrainingHistory } from './TrainingScreens';
@@ -41,24 +42,24 @@ function Overview({user,date,index,records,update,go,openPerformance}){
     user.profile.goal==='Muscle gain'?'Review strength alongside your weight trend.':
       user.profile.goal==='Fat loss'?'Compare your recorded trends across several weeks.':'Review training consistency and your recorded body trends.';
   return <View style={s.stack}>
-    <LinearGradient colors={[palette.hero,palette.heroEnd]} style={s.hero}>
-      <Text style={s.kicker}>TRANSFORMATION LAB</Text>
-      <Text accessibilityRole="header" style={s.title}>{user.profile.name ? `${user.profile.name}’s progress`:'Your progress'}</Text>
+    <View style={s.hero}>
+      <Text style={s.kicker}>PERIOD SUMMARY</Text>
+      <Text accessibilityRole="header" style={s.heading}>{user.profile.name ? `${user.profile.name}’s progress`:'Your progress'}</Text>
       <Text style={s.body}>{user.profile.goal} · {goal}</Text>
       <View style={s.wrap}><Button compact label="Week" selected={days===7} onPress={()=>setDays(7)} />
         <Button compact label="Month" selected={days===30} onPress={()=>setDays(30)} /></View>
       <View style={s.wrap}><Stat label="Completed workouts" value={report.training.workouts} detail={`${report.training.dayCount} training days`} />
         <Stat label="Working sets" value={report.training.working} detail={`${report.training.warmup} warm-up sets`} /></View>
       <Button primary label="Log measurements" icon="add" onPress={()=>setQuick(true)} />
-    </LinearGradient>
+    </View>
     <View style={s.wrap}><Button compact label="Dashboard widgets" icon="options-outline" onPress={()=>setCustomize(true)} />
       <Button compact label="Open reports" icon="document-text-outline" onPress={()=>go('Reports')} /></View>
-    {shown.includes('Body trends')&&<View style={s.panel}>
+    {shown.includes('Body trends')&&<View style={s.rule}>
       <View style={s.row}><Text style={[s.heading,s.flex]}>Body trend</Text><Button compact label="Measurements" onPress={()=>go('Body')} /></View>
       <View style={s.wrap}>{['waist','weight','chest','hips'].map(id=><Button key={id} compact label={M.byId.get(id).label} selected={metric===id} onPress={()=>setMetric(id)} />)}</View>
       <TrendChart key={metric} points={points} overlay={overlay} title={M.byId.get(metric).label} format={value=>M.format(metric,value,units)} maxGap={14} />
     </View>}
-    {shown.includes('Training')&&<View style={s.panel}>
+    {shown.includes('Training')&&<View style={s.rule}>
       <Text style={s.heading}>Training consistency</Text>
       <View style={s.wrap}><Stat label="Strength records" value={report.records.filter(item=>item.key==='load'||item.key==='reps').length} />
         <Stat label="Working volume" value={report.training.volumeRows?`${M.round(M.displayValue('weight',report.training.volume,units))} ${M.units('weight',units)}·reps`:'—'} /></View>
@@ -119,7 +120,7 @@ function Skills({user,date,update,openExercise}){
   </View>;
 }
 
-export function Progress({user,date,update,openExercise,openTrain,initialSection,health}){
+export function Progress({user,date,update,openExercise,openTrain,initialSection,health,onShareWorkout}){
   const { s } = useWorkoutTheme();
 
   const [tab,setTab]=useState(initialSection||'Overview');
@@ -129,12 +130,13 @@ export function Progress({user,date,update,openExercise,openTrain,initialSection
   function openPerformance(id){setExerciseId(id);setTab('Strength');}
   const shared={user,date,update,index,records,openExercise,openPerformance};
   return <Enter>
-    <View style={s.wrap}>{routes.map(option=><Button compact key={option} label={option} selected={tab===option} onPress={()=>setTab(option)} />)}</View>
+    <Text accessibilityRole="header" style={s.title}>Progress</Text>
+    <SectionTabs label="Progress sections" items={routes} selected={tab} onChange={setTab}/>
     {tab==='Overview'&&<Overview {...shared} go={setTab} />}
     {tab==='Body'&&<BodyTracker {...shared} />}
     {tab==='Strength'&&<Performance key={exerciseId||'performance'} {...shared} initialId={exerciseId} />}
     {tab==='Muscles'&&<MuscleLab {...shared} />}
-    {tab==='Workouts'&&<TrainingHistory {...shared} />}
+    {tab==='Workouts'&&<TrainingHistory {...shared} onShareWorkout={onShareWorkout} />}
     {tab==='Photos'&&<PhotoStudio {...shared} />}
     {tab==='Calendar'&&<ActivityCalendar {...shared} />}
     {tab==='Recovery'&&<RecoveryLab {...shared} openTrain={openTrain} health={health} />}

@@ -1,8 +1,10 @@
 import { Disclosure } from '../design/Disclosure';
 import React,{useEffect,useMemo,useState} from 'react';
-import { Alert,AppState,Linking,Modal,ScrollView,Text,View } from 'react-native';
+import { Alert, AppState, Linking, Modal, View } from 'react-native';
+import { Text } from '../design/Text';
+import { SectionTabs } from '../design/apex';
+import { KeyboardScrollView } from '../design/KeyboardScrollView';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useWorkoutTheme, Button,Enter,Field,Sheet,feedback,palette,s } from '../workouts/ui';
 
 const E=require('../engine');
@@ -16,17 +18,17 @@ const {offlineProvider,prompts}=require('./provider');
 export function CoachEntry({onOpen}){
   const { s, palette } = useWorkoutTheme();
 
-  return <LinearGradient colors={[palette.hero,palette.heroEnd]} style={[s.hero,{padding:14}]}>
-    <View style={s.row}><View style={s.flex}><Text style={s.kicker}>FORMFIT COACH</Text>
+  return <View style={[s.hero,{padding:14}]}>
+    <View style={s.row}><View style={s.flex}><Text style={s.kicker}>ATHLUNE COACH</Text>
       <Text style={s.heading}>Today’s briefing</Text></View>
       <Button compact primary label="Open coach" icon="chatbubble-ellipses-outline" onPress={onOpen} /></View>
-  </LinearGradient>;
+  </View>;
 }
 
 function Card({rec,date,update,onAction,compact=false,readOnly=false}){
   const { s, palette } = useWorkoutTheme();
 
-  return <View style={[s.panel,rec.category==='safety'&&{borderColor:palette.red}]}>
+  return <View style={rec.category==='safety' ? [s.panel, {borderColor:palette.error}] : s.rule}>
     <Text style={s.kicker}>{rec.category.toUpperCase()} · {rec.confidence}</Text>
     <Text style={s.heading}>{rec.title}</Text><Text style={s.body}>{rec.explanation}</Text>
     {!!rec.evidence.length&&<Disclosure title="Why this suggestion"><Text style={s.muted}>{rec.evidence.join(' · ')}</Text></Disclosure>}
@@ -176,11 +178,11 @@ export function CoachHub({user,health,initial='Briefing',update,close,navigate})
   const confirmClear=scope=>Alert.alert(scope==='all'?'Reset coach settings and history?':'Clear coach conversations?',
     'Fitness records are kept.',[{text:'Cancel'},{text:'Clear',style:'destructive',onPress:()=>update(current=>S.clear(current,scope))}]);
   return <Modal visible presentationStyle="fullScreen" onRequestClose={close}><SafeAreaView style={s.full}>
-    <View style={s.sheetHeader}><Text accessibilityRole="header" style={[s.heading,s.flex]}>FormFit Coach</Text>
+    <View style={s.sheetHeader}><Text accessibilityRole="header" style={[s.heading,s.flex]}>Athlune Coach</Text>
       <Button compact icon="close" accessibilityLabel="Close coach" onPress={close} /></View>
-    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.sheet}><Enter>
-      <Text style={s.kicker}>OFFLINE · RULE-BASED</Text>
-      <View style={s.wrap}>{['Briefing','Ask','Review','Adjust','History','Settings'].map(tab=><Button key={tab} compact label={tab} selected={view===tab} onPress={()=>{setView(tab);setNotice('');}} />)}</View>
+    <KeyboardScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.sheet}><Enter>
+      <SectionTabs label="Coach sections" items={['Briefing','Ask','Review','Adjust','History','Settings']} selected={view}
+        onChange={tab=>{setView(tab);setNotice('');}}/>
       {!!notice&&<Text style={s.body} accessibilityLiveRegion="polite">{notice}</Text>}
       {!!safety&&<Card rec={safety} date={today} compact update={update} onAction={open} />}
       {view==='Briefing'&&<>
@@ -189,13 +191,13 @@ export function CoachHub({user,health,initial='Briefing',update,close,navigate})
           <Text style={s.body}>{ctx.healthContext.steps.value==null?'Steps unavailable':`${ctx.healthContext.steps.value.toLocaleString()} steps · ${ctx.healthContext.steps.source}`}</Text>
           {preferences.recovery&&ctx.healthContext.sleep&&<Text style={s.muted}>Health Connect recorded a {ctx.healthContext.sleep.value.toFixed(1)} h session. Compare it with how you feel in your manual recovery check-in before planning effort.</Text>}
         </View>}
-        <LinearGradient colors={[palette.hero,palette.heroEnd]} style={s.hero}>
-          <Text style={s.kicker}>{today}</Text><Text accessibilityRole="header" style={s.title}>Your daily briefing</Text>
+        <View style={s.hero}>
+          <Text style={s.kicker}>{today}</Text><Text accessibilityRole="header" style={s.title}>Daily briefing</Text>
           {preferences.briefing&&ctx.caution!=='urgent'&&<><Text style={s.heading}>{brief.plan}</Text>
             <Text style={s.body}>{brief.focus}</Text>{preferences.tone==='Supportive'&&<Text style={s.muted}>Choose one priority that fits your day.</Text>}<Text style={s.muted}>Informal readiness · {brief.readiness}</Text>
             {!!brief.pending&&<Text style={s.muted}>{brief.pending}</Text>}</>}
           {!preferences.briefing&&<Text style={s.muted}>Briefing is hidden in settings.</Text>}
-        </LinearGradient>
+        </View>
         {preferences.briefing&&brief.cards.filter(card=>card.category!=='safety').map(card=><Card key={card.id} rec={card} date={today} update={update} onAction={open} />)}
         {preferences.reminders&&ctx.caution!=='urgent'&&Object.values(user.coach?.decisions||{}).some(item=>item.until===today)&&
           <Text style={s.muted}>A snoozed suggestion is eligible to appear again today.</Text>}
@@ -261,7 +263,7 @@ export function CoachHub({user,health,initial='Briefing',update,close,navigate})
           [{text:'Cancel'},{text:'Clear flag',onPress:()=>update(current=>S.clearSafety(current,today))}])} />}
         <Button danger label="Reset coach history and preferences" onPress={()=>confirmClear('all')} />
       </>}
-    </Enter></ScrollView>
+    </Enter></KeyboardScrollView>
     {!!draft&&<Proposal user={user} ctx={ctx} draft={draft.kind==='session'&&draft.mode==='busy'?{...draft,equipment:draft.available}:draft}
       setDraft={setDraft} rec={rec} update={update} close={message=>{setDraft(null);setRec(null);if(message)setNotice(message);}} />}
   </SafeAreaView></Modal>;

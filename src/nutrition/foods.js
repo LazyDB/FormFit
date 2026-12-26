@@ -34,7 +34,7 @@ const meta = [
 const catalog = legacy.map((food, index) => {
   const [amount, unit, category, diet, allergens, pack, keywords] = meta[index];
   return { ...food, amount, unit, category, diet, allergens, pack, keywords, groceryId: index === 22 ? 'f5' : food.id,
-    source: 'FormFit serving estimate' };
+    source: 'Athlune serving estimate' };
 });
 
 // USDA FoodData Central SR Legacy, per 100 g edible portion. Cooked rows are not dry-weight equivalents.

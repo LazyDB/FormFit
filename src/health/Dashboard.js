@@ -1,6 +1,8 @@
 import { themedStyles, useTheme } from '../design/theme';
 import React, { useEffect, useState } from 'react';
-import { Alert, Linking, Pressable, StyleSheet, Text, TextInput, TurboModuleRegistry, View } from 'react-native';
+import { Alert, Linking, Pressable, StyleSheet, TurboModuleRegistry, View } from 'react-native';
+import { Text, TextInput } from '../design/Text';
+import { SectionTabs } from '../design/apex';
 import Svg, { Circle } from 'react-native-svg';
 import * as Haptics from 'expo-haptics';
 const E = require('../engine');
@@ -11,7 +13,7 @@ const { metrics, daysEnding, recordsFor, stepReading, dailyHeartRate, bedtimeSpr
 const descriptions = {
   checking: 'Checking Health Connect…', available: 'Health Connect is ready to read. Check the sync result below for data availability.',
   permission: 'Choose which measurements to share or review your Android permissions.',
-  unavailable: 'Health Connect needs a supported Android device and a FormFit development or standalone build. Manual logs are available below.',
+  unavailable: 'Health Connect needs a supported Android device and a Athlune development or standalone build. Manual logs are available below.',
   update: 'Install or update Health Connect on Android and retry.',
   error: 'Health Connect could not be accessed. Review permissions and retry.',
 };
@@ -30,10 +32,10 @@ export function Action({ label, onPress, selected, disabled }) {
   </Pressable>;
 }
 
-export function Panel({ title, children }) {
+export function Panel({ title, children, featured = false }) {
   const styles = useLocalStyles();
 
-  return <View style={styles.panel}><Text accessibilityRole="header" style={styles.heading}>{title}</Text>{children}</View>;
+  return <View style={featured ? styles.feature : styles.panel}><Text accessibilityRole="header" style={styles.heading}>{title}</Text>{children}</View>;
 }
 
 export function Caption({ children }) {
@@ -52,13 +54,13 @@ function Diagnostics({ service, health, sources }) {
   const sourceList = [...new Set([...sources, ...Object.values(probes || {}).flatMap(item => item.sources || [])])];
   function copy() {
     const clipboard = TurboModuleRegistry.get('Clipboard');
-    if (!clipboard?.setString) return Alert.alert('Clipboard unavailable', 'Copy the report from a FormFit Android build.');
+    if (!clipboard?.setString) return Alert.alert('Clipboard unavailable', 'Copy the report from a Athlune Android build.');
     clipboard.setString(report(diagnostics, health, service.environment, service.runtime));
     setCopied(true);
   }
   return <Panel title="Health Connect Diagnostics">
     <Caption>Environment · {environments[service.environment]}</Caption>
-    {service.environment === 'expo-go' && <Caption>Health Connect requires a custom Android development build. Open FormFit Dev to run these checks. Manual tracking is available in Expo Go.</Caption>}
+    {service.environment === 'expo-go' && <Caption>Health Connect requires a custom Android development build. Open Athlune Dev to run these checks. Manual tracking is available in Expo Go.</Caption>}
     <Action label={expanded ? 'Hide diagnostics' : 'Show diagnostics'} onPress={() => setExpanded(!expanded)} />
     {expanded && <>
       <Caption>Health Connect library · {service.runtime.libraryVersion}</Caption>
@@ -144,18 +146,23 @@ export function HealthDashboard({ user, health, linkedElsewhere, service, date, 
     Alert.alert(title, message, [{ text: 'Cancel' }, { text: 'Continue', style: 'destructive', onPress: () => commit(health.epoch, change) }]);
   }
   return <>
-    <Panel title="Daily movement">
-      <Caption>{date} · Movement overview</Caption>
+    <Panel title="Daily movement" featured>
+      <View style={styles.summary}>
       <View accessible accessibilityLabel={`${format(reading.value)} steps. Goal ${goal}. ${reading.source}`} style={styles.ring}>
         <Svg width={112} height={112} viewBox="0 0 112 112">
-          <Circle cx={56} cy={56} r={47} fill="none" stroke="#29384C" strokeWidth={8} />
-          {ratio > 0 && <Circle cx={56} cy={56} r={47} fill="none" stroke={colors.cyan} strokeWidth={8}
+          <Circle cx={56} cy={56} r={47} fill="none" stroke={colors.outline} strokeOpacity={.6} strokeWidth={6} />
+          {ratio > 0 && <Circle cx={56} cy={56} r={47} fill="none" stroke={colors.health} strokeWidth={6}
             strokeDasharray={[295.31 * ratio, 295.31]} transform="rotate(-90 56 56)" strokeLinecap="round" />}
         </Svg>
         <Text style={styles.ringText}>{reading.value == null ? '—' : format(reading.value)}</Text>
       </View>
-      <Caption>{reading.source} · Goal {format(goal)} steps</Caption>
-      <Caption>Recorded distance {distance == null ? 'unavailable' : `${format(distance / 1000)} km`}</Caption>
+      <View style={styles.summaryDetails}>
+        <Caption>{date}</Caption>
+        <Text style={styles.text}>{reading.source}</Text>
+        <Caption>Goal {format(goal)} steps</Caption>
+        <Caption>Recorded distance {distance == null ? 'unavailable' : `${format(distance / 1000)} km`}</Caption>
+      </View>
+      </View>
       <Caption>Sleep session {latestSleep ? `${format(latestSleep.value)} h · ${latestSleep.source}` : 'unavailable'}. Manual sleep {user.days?.[date]?.sleep ? `${user.days[date].sleep} h` : 'unavailable'}.</Caption>
       {health?.granted.includes('Steps') && <Action label="Load hourly step counts" disabled={service.busy} onPress={readHours} />}
       {currentHourly && (currentHourly.records?.length ? <>
@@ -170,7 +177,7 @@ export function HealthDashboard({ user, health, linkedElsewhere, service, date, 
         {currentHourly.selected && <Caption>{currentHourly.selected}</Caption>}
       </> : <Caption>Hourly records unavailable.</Caption>)}
       <TextInput accessibilityLabel="Manual step count" value={manualSteps} onChangeText={setManualSteps}
-        keyboardType="number-pad" maxLength={6} placeholder="Manual steps" placeholderTextColor="#A5B2C9" style={styles.buttonInput} />
+        keyboardType="number-pad" maxLength={6} placeholder="Manual steps" placeholderTextColor={colors.secondary} style={styles.buttonInput} />
       <Action label="Save manual steps" onPress={() => {
         if (manualSteps && !/^\d{1,6}$/.test(manualSteps) || Number(manualSteps) > 100000) return Alert.alert('Check steps', 'Enter a step count between 0 and 100,000.');
         update(person => ({ ...person, days: { ...person.days, [date]: { ...E.getDay(person, date),
@@ -179,8 +186,8 @@ export function HealthDashboard({ user, health, linkedElsewhere, service, date, 
       <Action label="Compare with manual recovery check-in" onPress={onRecovery} />
     </Panel>
     <Panel title="Movement trends">
-      <View style={styles.row}>{['steps','distance'].map(option => <Action key={option} label={option === 'steps' ? 'Steps' : 'Distance'}
-        selected={trend === option} onPress={() => setTrend(option)} />)}</View>
+      <SectionTabs label="Movement metric" items={['Steps','Distance']} selected={trend === 'steps' ? 'Steps' : 'Distance'}
+        onChange={option => setTrend(option.toLowerCase())}/>
       <View style={styles.row}>{[1, 7, 30].map(days => <Action key={days} label={days === 1 ? 'Daily' : days === 7 ? 'Weekly' : 'Monthly'} selected={range === days}
         onPress={() => { setRange(days); focus(null); }} />)}</View>
       <View style={styles.chart}>{chartDays.map(day => {
@@ -236,9 +243,9 @@ export function HealthDashboard({ user, health, linkedElsewhere, service, date, 
         {user.adventure?.settings.enabled && <Action label={user.healthPrefs?.rewardsSince ? 'Disable movement goal XP' : 'Allow movement goal XP'}
           selected={!!user.healthPrefs?.rewardsSince} onPress={() => update(person => ({ ...person,
             healthPrefs: { ...person.healthPrefs, rewardsSince: person.healthPrefs?.rewardsSince ? null : Date.now() } }))} />}
-        <Action label="Clear imported data" onPress={() => confirm('Clear imported health data?', 'This clears FormFit’s cache and pauses automatic import. Original Health Connect records stay in Android.',
+        <Action label="Clear imported data" onPress={() => confirm('Clear imported health data?', 'This clears Athlune’s cache and pauses automatic import. Original Health Connect records stay in Android.',
           state => ({ ...state, epoch: Math.max(Date.now(), state.epoch + 1), auto: false, buckets: {}, granted: [], stepSources: [], stepOrigin: '', failed: [], syncErrors: {}, lastRead: null, lastSync: null, lastDataSync: null }))} />
-        <Action label="Disconnect and clear cache" onPress={() => confirm('Disconnect Health Connect?', 'FormFit will stop importing and clear its cache. Manage existing OS permissions in Android settings.', () => null)} />
+        <Action label="Disconnect and clear cache" onPress={() => confirm('Disconnect Health Connect?', 'Athlune will stop importing and clear its cache. Manage existing OS permissions in Android settings.', () => null)} />
       </>}
     </Panel>
     <Diagnostics service={service} health={health} sources={sources} />
@@ -262,18 +269,23 @@ export function HealthDashboard({ user, health, linkedElsewhere, service, date, 
 }
 
 const useLocalStyles = themedStyles(colors => StyleSheet.create({
-  panel: { backgroundColor: colors.card, borderRadius: 20, padding: 16, gap: 10, borderWidth: 1, borderColor: colors.line },
-  heading: { color: colors.text, fontSize: 21, fontWeight: '800' },
-  text: { color: colors.text, fontSize: 14, fontWeight: '700' },
-  caption: { color: colors.secondary, lineHeight: 20 },
-  button: { borderRadius: 12, padding: 10, minHeight: 48, justifyContent: 'center', backgroundColor: colors.interactive },
-  selected: { backgroundColor: colors.cyan }, selectedText: { color: colors.ink }, faded: { opacity: 0.55 },
+  panel: { paddingVertical: 12, gap: 12, borderTopWidth: 1, borderColor: colors.divider },
+  feature: { backgroundColor: colors.surface, borderRadius: 12, padding: 16, gap: 12, borderWidth: 1, borderColor: colors.border },
+  heading: { color: colors.text, fontSize: 20, fontWeight: '600' },
+  text: { color: colors.text, fontSize: 14, fontWeight: '600' },
+  caption: { color: colors.secondary, fontSize: 13, lineHeight: 20 },
+  button: { borderRadius: 8, padding: 12, minHeight: 48, justifyContent: 'center',
+    backgroundColor: colors.interactive, borderWidth: 1, borderColor: colors.border },
+  selected: { backgroundColor: colors.selected, borderColor: colors.accent }, selectedText: { color: colors.onSelected }, faded: { opacity: 0.65 },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 7 },
   ring: { alignSelf: 'center', justifyContent: 'center', alignItems: 'center' },
-  ringText: { position: 'absolute', color: colors.cyan, fontSize: 22, fontWeight: '900' },
+  ringText: { position: 'absolute', color: colors.health, fontSize: 22, fontWeight: '600', fontVariant: ['tabular-nums'] },
+  summary: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 16 },
+  summaryDetails: { flexGrow: 1, flexShrink: 1, flexBasis: 120, gap: 4 },
   chart: { flexDirection: 'row', height: 74, gap: 2, alignItems: 'flex-end' },
   barHit: { flex: 1, minHeight: 65, justifyContent: 'flex-end' },
   bar: { borderRadius: 4 },
-  buttonInput: { color: colors.text, backgroundColor: colors.interactive, borderRadius: 10, padding: 12 },
+  buttonInput: { color: colors.text, backgroundColor: colors.field, borderColor: colors.outline, borderWidth: 1,
+    minHeight: 48, borderRadius: 8, padding: 12, fontVariant: ['tabular-nums'] },
   record: { borderTopWidth: 1, borderTopColor: colors.line, paddingVertical: 7 },
 }));

@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { Alert, Share, Text, View } from 'react-native';
+import { Alert, Share, View } from 'react-native';
+import { Text } from '../design/Text';
 import { useWorkoutTheme, Button, Field, Sheet, s } from '../workouts/ui';
 import { amountText } from './FoodPicker';
 
@@ -220,7 +221,7 @@ export function Groceries({ user,update }) {
       <Text style={s.muted}>{money(plan.currency,costs.consumption)} known ingredient consumption · {costs.unpricedConsumption} unpriced ingredients · {costs.unpriced} unpriced rows</Text>
       <Text style={s.muted}>Budget {money(plan.currency,plan.budget)}. Package prices are estimates or your entries, excluding unpriced items.</Text></View>
     <View style={s.wrap}><Button compact label="Add item" onPress={()=>edit()} /><Button compact label="Reset checklist" onPress={()=>patchList(current=>({...current,checked:Object.fromEntries(displayed.map(row=>[row.id,false]))}))} />
-      <Button compact label="Share list" onPress={()=>Share.share({message:[`FormFit groceries · ${start}`,...displayed.map(row=>`${(list.checked?.[row.id]??user.grocery?.[row.id])?'[x]':'[ ]'} ${row.name} · ${amountText(row.toBuy)} ${row.unit} · ${money(plan.currency,row.purchaseCost)}`),list.note||''].join('\n')}).catch(()=>Alert.alert('Could not share list'))} /></View>
+      <Button compact label="Share list" onPress={()=>Share.share({message:[`Athlune groceries · ${start}`,...displayed.map(row=>`${(list.checked?.[row.id]??user.grocery?.[row.id])?'[x]':'[ ]'} ${row.name} · ${amountText(row.toBuy)} ${row.unit} · ${money(plan.currency,row.purchaseCost)}`),list.note||''].join('\n')}).catch(()=>Alert.alert('Could not share list'))} /></View>
     {displayed.map((row,index)=><View key={row.id} style={s.stack}>
       {(index===0||displayed[index-1].category!==row.category)&&<Text style={s.kicker}>{row.category.toUpperCase()}</Text>}
       <View style={s.panel}>

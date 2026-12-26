@@ -1,5 +1,6 @@
 import React,{useRef,useState} from 'react';
-import { ActivityIndicator,Alert,Image,Pressable,ScrollView,StyleSheet,Text,View } from 'react-native';
+import { ActivityIndicator, Alert, Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '../design/Text';
 import { useWorkoutTheme, Button,Field,Sheet,feedback,palette,s } from '../workouts/ui';
 import * as ImagePicker from 'expo-image-picker';
 import * as FS from 'expo-file-system/legacy';
@@ -140,7 +141,7 @@ export function PhotoStudio({user,date,update}){
     }finally{inFlight.current=false;setBusy(false);}
   }
   function remove(photo){
-    Alert.alert('Delete private photo?', 'This removes the copy stored inside FormFit.',[
+    Alert.alert('Delete private photo?', 'This removes the copy stored inside Athlune.',[
       {text:'Cancel'},
       {text:'Delete',style:'destructive',onPress:async()=>{
         if(inFlight.current)return;

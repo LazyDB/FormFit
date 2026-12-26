@@ -1,7 +1,7 @@
 import React,{useEffect,useMemo,useState} from 'react';
-import { AccessibilityInfo,Alert,AppState,Modal,ScrollView,Text,View } from 'react-native';
+import { AccessibilityInfo, Alert, AppState, Modal, ScrollView, View } from 'react-native';
+import { Text } from '../design/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useWorkoutTheme, Field,palette,s } from '../workouts/ui';
 import { Emblem,GameButton,Reveal,XPBar,pulse } from './Visuals';
 import { Journeys,QuestCard,Quests,Skills,Trophies } from './Collections';
@@ -21,15 +21,15 @@ export function AdventureEntry({user,onOpen}){
   const settings=user.adventure?.settings;
   const active=settings?.enabled;
   const current=active?L.progression(A.total(user.adventure.ledger)):null;
-  return <LinearGradient colors={[palette.hero,palette.heroEnd]} style={[s.hero,{padding:14}]}>
+  return <View style={[s.hero,{padding:14}]}>
     <View style={s.row}>
       <Emblem shape={current?.rank.shape||6} color={current?.rank.color||palette.aqua} size={48} />
-      <View style={s.flex}><Text style={s.heading}>Adventure Hub</Text>
+      <View style={s.flex}><Text style={s.heading}>Athlune Adventure</Text>
         <Text style={s.muted}>{current?`${current.rank.name} · Level ${current.level}`:'Optional fitness journey'}</Text>
       </View>
-      <GameButton label="Open" accessibilityLabel="Open Adventure Hub" primary settings={settings} onPress={onOpen} />
+      <GameButton label="Open" accessibilityLabel="Open Athlune Adventure" primary settings={settings} onPress={onOpen} />
     </View>
-  </LinearGradient>;
+  </View>;
 }
 
 function Character({user,status,update}){
@@ -42,14 +42,14 @@ function Character({user,status,update}){
   function pick(item){update(current=>A.equip(current,item.id,status));}
   return <View style={s.stack}>
     <Text style={s.title}>Character</Text>
-    <LinearGradient colors={[palette.hero,palette.heroEnd]} style={s.hero}>
+    <View style={s.hero}>
       <View style={s.row}>
         <Emblem shape={avatar?.shape} color={theme?.color} border={border?.id} size={86} />
         <View style={s.flex}><Text style={s.heading}>{user.profile.name}</Text><Text style={s.body}>{title?.label}</Text>
           <Text style={s.muted}>{status.level.rank.name} emblem</Text></View>
         <Emblem shape={status.level.rank.shape} color={status.level.rank.color} size={45} />
       </View>
-    </LinearGradient>
+    </View>
     <View style={s.wrap}>{[['avatar','Avatars'],['theme','Colour themes'],['border','Borders'],['title','Titles']].map(([key,label])=><GameButton settings={settings}
       key={key} label={label} selected={key===filter} onPress={()=>setFilter(key)} />)}</View>
     {items.map(item=>{
@@ -155,21 +155,21 @@ function Overview({user,status,update,clock,go}){
   const easy=Q.keepEasy(E.getDay(user,status.today));
   const candidate=today.find(item=>!item.earned&&!item.expired&&(!easy||!Q.movementQuest(item.rule)));
   return <View style={s.stack}>
-    <LinearGradient colors={[palette.hero,palette.heroEnd]} style={s.hero}>
-      <Text style={s.kicker}>FORMFIT ADVENTURE</Text>
+    <View style={s.hero}>
+      <Text style={s.kicker}>ATHLETE PROGRESSION</Text>
       <View style={s.row}>
         <Emblem shape={equipped.avatar?.shape} color={equipped.theme?.color} border={equipped.border?.id} size={86} />
         <View style={s.flex}><Text accessibilityRole="header" style={s.title}>{user.profile.name||'Your journey'}</Text>
           <Text style={s.body}>{equipped.title?.label} · Level {level.level}</Text>
-          <Text style={[s.heading,{color:level.rank.color}]}>{level.rank.name}</Text></View>
+          <Text style={s.heading}>{level.rank.name}</Text></View>
         <Emblem shape={level.rank.shape} color={level.rank.color} size={40} />
       </View>
       {settings.showXP&&<>
         <XPBar value={level.progress} settings={settings} label="Level experience" />
-        <Text style={s.body}>{level.xp.toLocaleString()} lifetime XP · {(level.next-level.xp).toLocaleString()} to next level</Text>
+        <Text style={[s.body,{fontVariant:['tabular-nums']}]}>{level.xp.toLocaleString()} lifetime XP · {(level.next-level.xp).toLocaleString()} to next level</Text>
       </>}
       <Text style={s.muted}>{level.nextRank?`${level.nextRank.name} unlocks at level ${level.nextRank.level}`:'Ascendant rank unlocked. Levels continue beyond 100.'}</Text>
-    </LinearGradient>
+    </View>
     {show&&<Reveal settings={settings}><View style={[s.panel,{borderColor:palette.volt}]}>
       <Text style={s.kicker}>{leveled?'LEVEL UP':'ACHIEVEMENT EARNED'}</Text>
       <View style={s.row}><Emblem shape={level.rank.shape} color={level.rank.color} size={52} />
@@ -244,8 +244,8 @@ export function AdventureHub({user,update,close,go:route,guide,practice,initialS
   }
   return <Modal visible onRequestClose={close} presentationStyle="fullScreen">
     <SafeAreaView style={s.full}>
-      <View style={s.sheetHeader}><Text style={[s.heading,s.flex]} accessibilityRole="header">Adventure Hub</Text>
-        <GameButton icon="×" accessibilityLabel="Close Adventure Hub" settings={settings} onPress={close} /></View>
+      <View style={s.sheetHeader}><Text style={[s.heading,s.flex]} accessibilityRole="header">Athlune Adventure</Text>
+        <GameButton icon="×" accessibilityLabel="Close Athlune Adventure" settings={settings} onPress={close} /></View>
       <ScrollView contentContainerStyle={s.sheet} keyboardShouldPersistTaps="handled">
         {status?<>
           <View style={s.wrap}>
@@ -260,7 +260,7 @@ export function AdventureHub({user,update,close,go:route,guide,practice,initialS
           {tab==='Character'&&<Character user={user} status={status} update={update} />}
           {tab==='History'&&<RewardHistory user={user} status={status} />}
           {tab==='Settings'&&<Settings user={user} status={status} update={update} clock={clock} />}
-        </>:<LinearGradient colors={[palette.hero,palette.heroEnd]} style={s.hero}>
+        </>:<View style={s.hero}>
           <Emblem shape={6} color={palette.aqua} size={92} />
           <Text style={s.kicker}>YOUR FITNESS JOURNEY</Text><Text style={s.title}>{settings?'Adventure is off':'Begin your adventure'}</Text>
           <Text style={s.body}>{settings?'Resume whenever you like. Your existing progress remains on this profile.':
@@ -270,7 +270,7 @@ export function AdventureHub({user,update,close,go:route,guide,practice,initialS
             const time=Date.now();update(current=>A.enable(current,time));setTab('Journey');setNow(time);
           }} />
           <GameButton settings={settings} label="Return to Today" onPress={close} />
-        </LinearGradient>}
+        </View>}
       </ScrollView>
     </SafeAreaView>
   </Modal>;

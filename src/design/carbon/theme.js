@@ -1,14 +1,9 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Text, useColorScheme } from 'react-native';
-import { useFonts } from 'expo-font';
+import { useTheme } from '../theme';
 
 export const { palette, space, shape, motion, type, columnsFor } = require('./tokens');
 
-const fonts = {
-  CarbonDisplay: require('../../../assets/carbon/BarlowCondensed-Bold.ttf'),
-  CarbonBody: require('../../../assets/carbon/Barlow-Regular.ttf'),
-  CarbonStrong: require('../../../assets/carbon/Barlow-SemiBold.ttf'),
-};
 export const CarbonOverlayFocus = createContext(null);
 
 const Carbon = createContext({ mode: 'dark', color: palette.dark, fontsReady: false, reducedMotion: true });
@@ -16,7 +11,7 @@ const Carbon = createContext({ mode: 'dark', color: palette.dark, fontsReady: fa
 export function CarbonProvider({ mode, children }) {
   const system = useColorScheme();
   const resolved = (mode ?? system) === 'light' ? 'light' : 'dark';
-  const [fontsReady, fontError] = useFonts(fonts);
+  const { fontsReady, fontError } = useTheme();
   const [reducedMotion, setReducedMotion] = useState(true);
   useEffect(() => {
     let active = true;
@@ -43,7 +38,7 @@ export const useCarbon = () => useContext(Carbon);
 export function useCarbonType(variant) {
   const { fontsReady } = useCarbon();
   const { family, ...style } = type[variant];
-  return [style, fontsReady ? { fontFamily: family } : { fontWeight: family === 'CarbonBody' ? '400' : '700' }];
+  return [style, fontsReady ? { fontFamily: family } : { fontWeight: family === 'ApexRegular' ? '400' : '700' }];
 }
 
 export function CarbonText({ variant = 'body', tone = 'text', style, ...props }) {

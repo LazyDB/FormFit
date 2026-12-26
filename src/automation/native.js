@@ -47,7 +47,7 @@ export const adapter = api => ({
   add: event => api.scheduleNotificationAsync({
     identifier: event.id,
     content: { title: event.title, body: event.body,
-      ...(event.kind !== 'rest' && { categoryIdentifier: 'formfit-reminder' }),
+      ...(!['rest','training'].includes(event.kind) && { categoryIdentifier: 'formfit-reminder' }),
       sound: event.channel.startsWith('rest-audible'),
       data: { namespace, profile: event.profile, kind: event.kind, route: event.route, audible: event.channel.startsWith('rest-audible'), signature: JSON.stringify(event) } },
     trigger: { type: api.SchedulableTriggerInputTypes.DATE, date: new Date(event.at), channelId: event.channel },

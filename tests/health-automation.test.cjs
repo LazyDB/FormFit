@@ -154,7 +154,7 @@ test('notification plan follows quiet hours, weekdays, plans, pauses and complet
   user.workoutSchedule = { routineId: user.plan[0].id, date };
   const planned = A.schedule(user, at(7));
   assert.deepEqual(planned.map(event => [event.kind, event.at, event.title]), [
-    ['workout', at(10,30), 'FormFit'], ['review', at(17), 'FormFit'],
+    ['workout', at(10,30), 'Athlune'], ['review', at(17), 'Athlune'],
   ]);
   assert.equal(A.inQuietHours(new Date(at(2)), A.settings(user)), true);
   assert.equal(A.schedule({ ...user, history: [{ date }] }, at(7)).some(event => event.kind === 'workout'), false);

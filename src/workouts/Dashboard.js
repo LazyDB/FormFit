@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Alert, Share, Text, View } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+import { Alert, Share, View } from 'react-native';
+import { Text } from '../design/Text';
+import { SectionTitle } from '../design/apex';
 import { useWorkoutTheme, palette, Button, Enter, Field, Sheet, s } from './ui';
 
 const E = require('../engine');
@@ -71,7 +72,7 @@ export function Preferences({ user, update }) {
   </View>;
 }
 
-export function Dashboard({ user, update, openLibrary, openExercise, onStart, onReview, openSkills }) {
+export function Dashboard({ user, update, openLibrary, openExercise, onStart, onReview, openSkills, onShareProgramme }) {
   const { s, palette } = useWorkoutTheme();
 
   const [panel, setPanel] = useState('');
@@ -83,6 +84,7 @@ export function Dashboard({ user, update, openLibrary, openExercise, onStart, on
   const [selectedRoutine, setSelectedRoutine] = useState(null);
   const [scheduleDate, setScheduleDate] = useState(offsetDate(1));
   const routines = user.plan;
+  const savedRoutine = routines.find(routine => routine.id === editId);
   const schedule = user.workoutSchedule;
   const scheduled = routines.find(routine => routine.id === schedule?.routineId);
   const next = scheduled || routines[user.history.length % routines.length];
@@ -119,14 +121,15 @@ export function Dashboard({ user, update, openLibrary, openExercise, onStart, on
   }
 
   return <Enter>
-    <LinearGradient colors={[palette.hero,palette.heroEnd]} style={s.hero}>
-      <Text accessibilityRole="header" style={s.title}>Next workout</Text>
-      {next ? <><Text style={s.heading}>{next.name}</Text><Text style={s.muted}>{next.exercises.length} exercises
+    <Text accessibilityRole="header" style={s.title}>Train</Text>
+    <View style={s.hero}>
+      <Text style={s.kicker}>NEXT WORKOUT</Text>
+      {next ? <><Text accessibilityRole="header" style={s.heading}>{next.name}</Text><Text style={s.muted}>{next.exercises.length} exercises
         {scheduled ? ` · ${schedule.date < offsetDate(0) ? 'Missed' : 'Scheduled'} ${schedule.date}` : ''}</Text>
         <Button primary label="Start workout" icon="play" disabled={!next.exercises.length} onPress={() => onStart(next)} />
         {!!scheduled && <Button label="Reschedule" icon="calendar-outline" onPress={() => scheduling(scheduled)} />}
       </> : <><Text style={s.muted}>Build a routine or find a movement to start with.</Text><Button primary label="Build a routine" onPress={() => edit()} /></>}
-    </LinearGradient>
+    </View>
     <View style={s.rule}>
       <Text accessibilityRole="header" style={s.heading}>Training week</Text>
       <Text style={s.body}>{trainingDays} training days in the last 7 days · {user.profile.days} sessions per week planned</Text>
@@ -138,15 +141,15 @@ export function Dashboard({ user, update, openLibrary, openExercise, onStart, on
       {!!openSkills && <Button label="Fitness skills" icon="git-branch-outline" onPress={openSkills} />}
       <Button label="Logging settings" icon="options-outline" onPress={() => setPanel('preferences')} />
     </View>
-    <View style={s.row}><Text style={[s.heading, s.flex]}>Saved routines</Text><Button compact label="New" icon="add" onPress={() => edit()} /></View>
-    {routines.map(routine => <View key={routine.id} style={s.panel}>
+    <SectionTitle action={<Button compact label="New" icon="add" onPress={() => edit()}/>}>Saved routines</SectionTitle>
+    {routines.map(routine => <View key={routine.id} style={s.rule}>
       <View style={s.row}><View style={s.flex}><Text style={s.heading}>{routine.name}</Text>
         <Text style={s.muted}>{routine.exercises.length ? routine.exercises.slice(0, 3).map(entry => E.exercise(entry.id)?.name || 'Exercise unavailable').join(' · ') : 'Add exercises to start this routine'}</Text>
       </View><Button compact icon="play" disabled={!routine.exercises.length} accessibilityLabel={`Start ${routine.name}`} onPress={() => onStart(routine)} /></View>
       <View style={s.wrap}>
         <Button compact label="Edit" onPress={() => edit(routine)} />
         <Button compact label="Schedule" disabled={!routine.exercises.length} onPress={() => scheduling(routine)} />
-        <Button compact label="Share" disabled={!routine.exercises.length} onPress={() => Share.share({ message: E.routineExport(routine) }).catch(() => Alert.alert('Could not share this routine'))} />
+        <Button compact label="Export routine" disabled={!routine.exercises.length} onPress={() => Share.share({ title: 'Athlune routine', message: E.routineExport(routine) }).catch(() => Alert.alert('Could not share this routine'))} />
         <Button compact icon="copy-outline" accessibilityLabel={`Duplicate ${routine.name}`} onPress={() => {
           edit({ ...routine, name: `${routine.name.slice(0, 95)} copy` }); setEditId(null);
         }} />
@@ -157,11 +160,21 @@ export function Dashboard({ user, update, openLibrary, openExercise, onStart, on
           })) },
         ])} />
       </View>
+      {!!onShareProgramme && <Button label="Share workout" icon="share-outline"
+        accessibilityLabel={`Share workout, ${routine.name}`} disabled={!routine.exercises.length} onPress={() => onShareProgramme(routine.id)} />}
     </View>)}
     <Button label="Import routine" icon="download-outline" onPress={() => setPanel('import')} />
     {!!user.history.length && <Button label="View last workout summary" icon="stats-chart-outline" onPress={() => onReview(user.history.at(-1).id)} />}
     {panel === 'builder' && <View style={s.panel}>
       <Text accessibilityRole="header" style={s.heading}>{editId ? 'Edit routine' : 'New routine'}</Text>
+      {!!onShareProgramme && !!savedRoutine?.exercises.length && <Button label="Share workout" icon="share-outline"
+        onPress={() => {
+          if (E.routineExport(draft) === E.routineExport(savedRoutine)) onShareProgramme(savedRoutine.id);
+          else Alert.alert('Share the saved workout?', 'Save your edits first to include them in the invitation.', [
+            {text:'Keep editing',style:'cancel'},
+            {text:'Share saved workout',onPress:()=>onShareProgramme(savedRoutine.id)},
+          ]);
+        }} />}
       <Field label="Routine name" value={draft.name} maxLength={100} onChange={name => setDraft(current => ({ ...current, name }))} />
       <Button compact label={advancedTargets ? 'Hide advanced targets' : 'Show advanced targets'} selected={advancedTargets} onPress={() => setAdvancedTargets(value => !value)} />
       {draft.exercises.map((entry, i) => <View key={`${entry.id}-${i}`} style={s.rule}>
@@ -189,7 +202,7 @@ export function Dashboard({ user, update, openLibrary, openExercise, onStart, on
     {panel === 'tools' && <Sheet title="Workout calculators" close={() => setPanel('')}><Tools /></Sheet>}
     {panel === 'preferences' && <Sheet title="Workout preferences" close={() => setPanel('')}><Preferences user={user} update={update} /></Sheet>}
     {panel === 'import' && <Sheet title="Import routine" close={() => setPanel('')}>
-      <Field label="Paste FormFit routine JSON" multiline value={importText} onChange={setImportText} />
+      <Field label="Paste Athlune routine JSON" multiline value={importText} onChange={setImportText} />
       <Button primary label="Import" onPress={() => {
         try {
           const routine = E.routineImport(importText);

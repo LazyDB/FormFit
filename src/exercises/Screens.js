@@ -1,12 +1,14 @@
 import { themedStyles, useTheme } from '../design/theme';
 import React, { memo, useEffect, useMemo, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, FlatList, Keyboard, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { AccessibilityInfo, Animated, FlatList, Keyboard, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Text, TextInput } from '../design/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { ExercisePreview } from './studio/Preview';
 import { StudioEntry } from './studio/Entry';
 import { MuscleDiagram } from './Visuals';
+import { SectionTabs } from '../design/apex';
 
 const engine = require('../engine');
 const library = require('./library');
@@ -115,7 +117,7 @@ function Library({ user, onOpen, onFavourite, onSelect, purpose }) {
     ListHeaderComponent={<View style={styles.stack}>
       <View style={styles.intro}>
         <Text style={styles.kicker}>{purpose || 'MOVEMENT LIBRARY'}</Text>
-        <Text style={styles.title}>{purpose ? 'Find an exercise' : 'Find your next move'}</Text>
+      <Text style={styles.title}>{purpose ? 'Find an exercise' : 'Browse exercises'}</Text>
       </View>
       <View style={styles.search}>
         <Ionicons name="search-outline" size={20} color={colors.aqua} />
@@ -124,7 +126,9 @@ function Library({ user, onOpen, onFavourite, onSelect, purpose }) {
           value={query} onChangeText={setQuery} style={[styles.input, styles.searchInput]} />
         {!!query && <IconButton icon="close-circle-outline" label="Clear search" onPress={() => setQuery('')} />}
       </View>
-      <View style={styles.wrap}>{views.map(entry => <Button key={entry.id} label={entry.label} selected={view === entry.id} onPress={() => selectView(entry.id)} />)}</View>
+    <SectionTabs label="Library views" items={views.map(entry => entry.label)}
+      selected={views.find(entry => entry.id === view)?.label}
+      onChange={label => selectView(views.find(entry => entry.label === label).id)}/>
       {(view === 'all' || !!collection) && <ScrollView horizontal keyboardShouldPersistTaps="handled" showsHorizontalScrollIndicator={false} contentContainerStyle={styles.wrapHorizontal}>
         {library.collections.map(entry => <Button key={entry.id} label={entry.label} icon={entry.icon} selected={view === entry.id}
           onPress={() => selectView(view === entry.id ? 'all' : entry.id)} />)}
@@ -283,39 +287,39 @@ const useExerciseStyles = themedStyles(theme => {
   const colors = exerciseColors(theme);
   return StyleSheet.create({
   shell: { flex: 1, backgroundColor: colors.midnight },
-  flex: { flex: 1 },
+  flex: { flex: 1, minWidth: 0 },
   hidden: { display: 'none' },
-  header: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingVertical: 6, borderBottomWidth: 1, borderColor: colors.border },
-  list: { padding: 16, paddingBottom: 36, gap: 9 },
-  detail: { padding: 16, paddingBottom: 36 },
-  stack: { gap: 13 },
+  header: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 20, paddingVertical: 4, borderBottomWidth: 1, borderColor: colors.divider },
+  list: { width: '100%', maxWidth: 760, alignSelf: 'center', paddingHorizontal: 20, paddingTop: 8, paddingBottom: 32 },
+  detail: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 20, paddingBottom: 32 },
+  stack: { gap: 12 },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   wrapHorizontal: { flexDirection: 'row', gap: 8, paddingRight: 8 },
-  intro: { paddingVertical: 10, gap: 5 },
-  title: { color: colors.text, fontSize: 31, fontWeight: '900', letterSpacing: -0.8 },
-  heading: { color: colors.text, fontSize: 18, fontWeight: '800' },
-  kicker: { color: colors.aqua, fontSize: 12, fontWeight: '800', letterSpacing: 1.15 },
+  intro: { paddingVertical: 8, gap: 4 },
+  title: { color: colors.text, fontSize: 28, fontWeight: '700', letterSpacing: -.6 },
+  heading: { color: colors.text, fontSize: 18, fontWeight: '600' },
+  kicker: { color: colors.secondary, fontSize: 11, fontWeight: '600', letterSpacing: 1.15 },
   body: { color: colors.text, fontSize: 15, lineHeight: 23 },
   meta: { color: colors.muted, fontSize: 13, lineHeight: 19 },
-  panel: { backgroundColor: colors.panel, borderColor: colors.border, borderWidth: 1, borderRadius: 18, padding: 16, gap: 10 },
-  search: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.panel, borderColor: colors.border, borderWidth: 1, borderRadius: 15, paddingHorizontal: 12, gap: 8 },
+  panel: { borderColor: colors.divider, borderTopWidth: 1, paddingVertical: 16, gap: 12 },
+  search: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.field, borderColor: colors.outline, borderWidth: 1, borderRadius: 8, paddingHorizontal: 12, gap: 8 },
   input: { color: colors.text, fontSize: 15 },
   searchInput: { flex: 1, minWidth: 0, minHeight: 50 },
-  note: { minHeight: 96, textAlignVertical: 'top', padding: 12, borderRadius: 12, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.midnight },
+  note: { minHeight: 96, textAlignVertical: 'top', padding: 12, borderRadius: 8, borderWidth: 1, borderColor: colors.outline, backgroundColor: colors.field },
   button: { minHeight: 48, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderWidth: 1, borderColor: colors.border,
-    borderRadius: 13, paddingVertical: 8, paddingHorizontal: 12, backgroundColor: colors.panel, flexShrink: 1 },
+    borderRadius: 8, paddingVertical: 8, paddingHorizontal: 12, backgroundColor: colors.panel, flexShrink: 1 },
   emphasis: { backgroundColor: colors.volt, borderColor: colors.volt },
-  active: { backgroundColor: colors.selected, borderColor: colors.aqua },
+  active: { backgroundColor: colors.selected, borderColor: colors.accent },
   buttonText: { color: colors.text, fontSize: 14, fontWeight: '700', flexShrink: 1, textAlign: 'center' },
   darkText: { color: colors.ink },
   iconButton: { minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
   pressed: { opacity: 0.67 },
   resultRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 3 },
-  filterPanel: { padding: 10, backgroundColor: colors.surface, borderRadius: 15 },
-  cardRow: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.panel, borderRadius: 15, borderWidth: 1, borderColor: colors.border },
-  cardBody: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: 12, padding: 10 },
-  glyph: { minWidth: 43, height: 43, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.interactive },
-  cardTitle: { color: colors.text, fontSize: 16, fontWeight: '800' },
+  filterPanel: { padding: 12, backgroundColor: colors.surface, borderRadius: 8 },
+  cardRow: { flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderColor: colors.divider },
+  cardBody: { flex: 1, minWidth: 0, minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8 },
+  glyph: { width: 48, height: 44, borderRadius: 6, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.interactive },
+  cardTitle: { color: colors.text, fontSize: 15, fontWeight: '600' },
   step: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
   stepNumber: { color: colors.volt, fontWeight: '800', minWidth: 23, lineHeight: 23 },
 });

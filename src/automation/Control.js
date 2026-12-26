@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Alert, Linking, TextInput, View } from 'react-native';
+import { Alert, Linking, View } from 'react-native';
+import { TextInput } from '../design/Text';
 import { Action, Caption, Panel } from '../health/Dashboard';
 const { categories, settings } = require('./rules');
 
@@ -35,7 +36,7 @@ export function ReminderControl({ user, update, automation }) {
   } } }));
   return <>
     <Panel title="Reminder control centre">
-      <Caption>Optional local alerts help you remember your plans. FormFit schedules the next seven days when you open the app or change a preference.</Caption>
+      <Caption>Optional local alerts help you remember your plans. Athlune schedules the next seven days when you open the app or change a preference.</Caption>
       <Caption>{({ enabled: 'Android notifications allowed.', permission: 'Android notification permission is needed.',
         unavailable: 'Local reminders are unavailable here.', error: 'Scheduling could not finish. Retry or review Android settings.',
         checking: 'Checking notification availability…' })[automation.status]}</Caption>

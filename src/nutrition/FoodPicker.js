@@ -1,5 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, FlatList, Image, Linking, Modal, ScrollView, Text, View } from 'react-native';
+import { ActivityIndicator, FlatList, Image, Linking, Modal, ScrollView, View } from 'react-native';
+import { Text } from '../design/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { useWorkoutTheme, Button, Field, s, palette } from '../workouts/ui';
@@ -14,7 +15,7 @@ export const amountText = value => Number.isFinite(value) ? String(Math.round(va
 function Source({ food }) {
   const { s } = useWorkoutTheme();
 
-  if (food.source !== 'Open Food Facts') return food.source ? <Text style={s.muted}>{food.source}</Text> : null;
+  if (food.source !== 'Open Food Facts') return food.source ? <Text style={s.muted}>{food.source === 'FormFit serving estimate' ? 'Athlune serving estimate' : food.source}</Text> : null;
   return <View style={s.wrap}>
     <Button compact label="Open Food Facts · ODbL" onPress={() => Linking.openURL(`https://world.openfoodfacts.org/product/${food.code || food.id?.replace('off-','')}`).catch(()=>{})} />
     {!!food.picture && <Button compact label="Image · CC BY-SA" onPress={() => Linking.openURL('https://creativecommons.org/licenses/by-sa/3.0/').catch(()=>{})} />}
@@ -140,7 +141,7 @@ export function FoodPicker({ user, categories, initialMeal, initial, initialScan
           {permission?.granted ? <CameraView style={{height:230,borderRadius:12,overflow:'hidden'}} facing="back"
             barcodeScannerSettings={{barcodeTypes:['ean13','ean8','upc_a','upc_e','itf14']}}
             onBarcodeScanned={loading?undefined:({data})=>{if(scanned.current)return;scanned.current=true;lookup('barcode',data);}} /> :
-            <View style={s.panel}><Text style={s.body}>Camera access lets FormFit read a barcode. You can also type the code below.</Text>
+            <View style={s.panel}><Text style={s.body}>Camera access lets Athlune read a barcode. You can also type the code below.</Text>
               <Button label={permission?.canAskAgain===false?'Open device settings':'Allow camera'} onPress={()=>(permission?.canAskAgain===false?Linking.openSettings():requestPermission()).catch(()=>setNotice('Camera permission is unavailable.'))} /></View>}
           <Field label="Barcode" value={code} onChange={setCode} number />
           <Button label="Look up barcode" disabled={loading} onPress={()=>lookup('barcode',code)} />

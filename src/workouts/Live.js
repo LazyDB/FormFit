@@ -1,7 +1,8 @@
 import { StudioEntry } from '../exercises/studio/Entry';
 import React, { memo, useMemo, useState } from 'react';
-import { Alert, Pressable, Text, View } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+import { Alert, Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '../design/Text';
+import { ProgressTrack } from '../design/apex';
 import { useWorkoutTheme, palette, Button, Enter, feedback, Field, Sheet, WorkoutClock, s } from './ui';
 import { Preferences, Tools } from './Dashboard';
 
@@ -29,26 +30,31 @@ function HistoryChart({ movement, history }) {
   return <View style={s.stack}><Text style={s.heading}>Performance history</Text>
     {points.length ? points.map(point => <View key={point.id} style={s.stack} accessible accessibilityLabel={`${point.date}, ${point.value} ${unit}`}>
       <View style={s.row}><Text style={[s.muted, s.flex]}>{point.date}</Text><Text style={s.body}>{point.value} {unit}</Text></View>
-      <View style={{ height: 6, backgroundColor: '#25394D', borderRadius: 4 }}><View style={{ height: 6, borderRadius: 4, backgroundColor: '#6EE9E4', width: `${(point.value / max) * 100}%` }} /></View>
+      <ProgressTrack label="Performance relative to the highest value shown" value={point.value / max}/>
     </View>) : <Text style={s.muted}>Completed sets will appear here after you save a workout.</Text>}
   </View>;
 }
 
 const SetRow = memo(function SetRow({ index, count, set, movement, previous, advanced, blocked, patch, onDone, onDelete, onMove }) {
-  const { s } = useWorkoutTheme();
+  const { s, palette } = useWorkoutTheme();
 
   const canLogDistance = movement.category === 'Cardio' || movement.pattern === 'Carry';
+  const completion = <Button compact primary={!set.done} icon={set.done ? 'checkmark-done' : 'checkmark'} accessibilityLabel={set.done ? 'Edit completed set' : 'Complete set'}
+        disabled={blocked} onPress={onDone} />
   return <View style={s.rule}>
     <View style={s.row}>
-      <View style={s.flex}><Text style={s.heading}>Set {index + 1} · {set.type}</Text>
+      <View style={[layout.setNumber, { backgroundColor: set.done ? palette.selected : palette.raised }]}>
+        <Text style={[s.kicker, { color: set.done ? palette.onSelected : palette.text }]}>SET {index + 1}</Text>
+      </View>
+      <View style={s.flex}><Text style={[s.body, layout.setType]}>{set.type}</Text>
         <Text style={s.muted}>{previous ? `Previous ${formatSet(previous, movement)}` : 'No previous set at this position'}</Text></View>
-      <Button compact primary={!set.done} icon={set.done ? 'checkmark-done' : 'checkmark'} accessibilityLabel={set.done ? 'Edit completed set' : 'Complete set'}
-        disabled={blocked} onPress={onDone} />
+      {set.done && completion}
     </View>
-    {set.done ? <Text style={s.body}>{formatSet(set, movement)}</Text> : <View style={s.wrap}>
+    {set.done ? <Text style={[s.body, layout.numeric]}>{formatSet(set, movement)}</Text> : <View style={[s.wrap, layout.fieldRow]}>
       {E.usesExternalLoad(movement) && <Field label={movement.id === 'pullup' ? 'Assist kg' : 'Weight kg'} number value={set.weight} onChange={value => patch({ weight: value })} editable={!blocked} />}
       <Field label={movement.kind === 'reps' ? 'Reps' : movement.kind === 'seconds' ? 'Seconds' : 'Minutes'} number value={set.reps} onChange={value => patch({ reps: value })} editable={!blocked} />
       {canLogDistance && <Field label="Distance km (optional)" number value={set.distance} onChange={value => patch({ distance: value })} editable={!blocked} />}
+      {completion}
     </View>}
     {!set.done && !blocked && advanced && <View style={s.stack}>
       <View style={s.wrap}>{W.types.map(type => <Button compact key={type} label={type === 'Drop' ? 'Drop set' : type} selected={set.type === type} onPress={() => patch({ type })} />)}</View>
@@ -71,7 +77,7 @@ function Adjustments({ apply, session }) {
   const [home, setHome] = useState('bodyweight');
   return <View style={s.stack}>
     <View style={s.panel}><Text style={s.heading}>Busy gym</Text>
-      <Text style={s.muted}>Select equipment you cannot use. FormFit swaps remaining sets for similar movements.</Text>
+      <Text style={s.muted}>Select equipment you cannot use. Athlune swaps remaining sets for similar movements.</Text>
       <View style={s.wrap}>{gymEquipment.map(item => <Button compact key={item} label={item} selected={equipment.includes(item)}
         onPress={() => setEquipment(current => current.includes(item) ? current.filter(value => value !== item) : [...current, item])} />)}</View>
       <Button label="Apply busy gym" disabled={!equipment.length} onPress={() => apply({ mode: 'busy', equipment: gymEquipment.filter(item => !equipment.includes(item)) })} />
@@ -128,19 +134,17 @@ export function Live({ user, update, openLibrary, openExercise, onFeedback, onFi
   }
 
   return <Enter>
-    <LinearGradient colors={[palette.hero,palette.heroEnd]} style={s.hero}>
+    <View style={s.hero}>
       <Text style={s.kicker}>{paused ? 'WORKOUT PAUSED' : 'LIVE WORKOUT'}</Text>
       <Text accessibilityRole="header" style={s.title}>{session.name}</Text>
-      <View style={s.wrap}><WorkoutClock session={session} /><Text style={s.body}>{completedSets}/{totalSets} sets · {Math.round(E.volume(session))} kg volume</Text></View>
-      <View style={{ height: 6, borderRadius: 4, backgroundColor: palette.interactive }}><View style={{
-        height: 6, width: `${totalSets ? completedSets * 100 / totalSets : 0}%`, borderRadius: 4, backgroundColor: palette.volt,
-      }} /></View>
+      <View style={s.wrap}><WorkoutClock session={session} /><Text style={[s.body, layout.numeric]}>{completedSets}/{totalSets} sets · {Math.round(E.volume(session))} kg volume</Text></View>
+      <ProgressTrack label="Sets completed" value={totalSets ? completedSets / totalSets : 0}/>
       <View style={s.wrap}>
         <Button compact label={paused ? 'Resume workout' : 'Pause workout'} icon={paused ? 'play' : 'pause'} onPress={() => change(current => T.togglePause(current, Date.now()))} />
         <Button compact label="Adjust" icon="options-outline" onPress={() => setPanel('adjust')} />
         {!!onFinish && <Button compact label="Finish workout" icon="checkmark" onPress={onFinish} />}
       </View>
-    </LinearGradient>
+    </View>
     {!session.entries.length && <View style={s.panel}><Text style={s.heading}>Choose your first exercise</Text><Text style={s.muted}>Open the library to add a movement to this workout.</Text></View>}
     {session.entries.map((entry, index) => {
       const movement = E.exercise(entry.id);
@@ -150,7 +154,7 @@ export function Live({ user, update, openLibrary, openExercise, onFeedback, onFi
       const complete = done > 0 && done === entry.sets.length;
       const past = open ? E.prior(user, entry.id) : [];
       const suggestion = open ? W.progression(user, entry, Date.now()) : null;
-      return <View key={entry.entryId} style={s.panel}>
+      return <View key={entry.entryId} style={open ? s.panel : s.rule}>
         <View style={s.row}>
           <Pressable accessibilityRole="button" accessibilityState={{ expanded: open }} onPress={() => { feedback(); setIssue(''); setExpandedId(open ? '' : entry.entryId); }} style={[s.flex, { minHeight: 48 }]}>
             <Text style={s.kicker}>{entry.pain ? 'STOPPED · PAIN REPORTED' : complete ? 'EXERCISE COMPLETE' : entry.superset ? `SUPERSET ${entry.superset}` : `EXERCISE ${index + 1}`}</Text>
@@ -177,7 +181,7 @@ export function Live({ user, update, openLibrary, openExercise, onFeedback, onFi
               if (entry.pain) Alert.alert('Pain flagged', 'Stop this movement if pain continues. Clear the flag only if you entered it by mistake.', [
                 { text: 'Keep flag' }, { text: 'Clear mistaken flag', onPress: () => changeEntry(entry.entryId, current => ({ ...current, pain: false })) },
               ]);
-              else Alert.alert('Stop this exercise?', 'FormFit will block further logging for this movement and keep your completed sets.', [
+              else Alert.alert('Stop this exercise?', 'Athlune will block further logging for this movement and keep your completed sets.', [
                 { text: 'Cancel' }, { text: 'Stop exercise', onPress: () => changeEntry(entry.entryId, current => ({ ...current, pain: true })) },
               ]);
             }} />
@@ -257,3 +261,10 @@ export function Live({ user, update, openLibrary, openExercise, onFeedback, onFi
     </Sheet>}
   </Enter>;
 }
+
+const layout = StyleSheet.create({
+  setNumber: { paddingVertical: 6, paddingHorizontal: 8, borderRadius: 4 },
+  setType: { fontWeight: '600' },
+  numeric: { fontVariant: ['tabular-nums'] },
+  fieldRow: { alignItems: 'flex-end' },
+});

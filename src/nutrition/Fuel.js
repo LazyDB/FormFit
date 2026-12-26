@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AccessibilityInfo, Alert, Animated, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+import { AccessibilityInfo, Alert, Animated, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '../design/Text';
+import { ProgressTrack, SectionTabs, SectionTitle } from '../design/apex';
+import { themedStyles } from '../design/theme';
 import Svg, { Circle } from 'react-native-svg';
 import { useWorkoutTheme, Button, Enter, Field, Sheet, feedback, palette, s } from '../workouts/ui';
 import { FoodPicker, amountText } from './FoodPicker';
@@ -16,10 +18,11 @@ const A=require('./analytics');
 
 const round=value=>Math.round(value).toLocaleString();
 const tabs=['Diary','Planner','Groceries','Trends','Pantry'];
-const macroColors={kcal:palette.volt,protein:palette.volt,carbs:palette.aqua,fat:'#B7A4FF'};
+const macroTones={kcal:'accent',protein:'accent',carbs:'health',fat:'recovery'};
 
 function Ring({value,max,color,unit,label,incomplete,onPress}) {
-  const { s } = useWorkoutTheme();
+  const { s, palette } = useWorkoutTheme();
+  const local = useLocalStyles();
 
   const radius=50, circumference=2*Math.PI*radius;
   const fraction=max?Math.min(1,Math.max(0,value/max)):0;
@@ -40,9 +43,9 @@ function Ring({value,max,color,unit,label,incomplete,onPress}) {
   },[fraction,progress]);
   return <Pressable accessibilityRole="button" accessibilityLabel={`${label}, ${round(value)} ${unit}. Open target settings`} onPress={onPress} style={local.ring}>
     <Svg width={120} height={120} viewBox="0 0 120 120" style={StyleSheet.absoluteFill}>
-      <Circle cx={60} cy={60} r={radius} stroke="#345061" strokeWidth={8} fill="none" />
-      <Circle cx={60} cy={60} r={radius} stroke={color} strokeWidth={8} fill="none" rotation={-90}
-        originX={60} originY={60} strokeDasharray={[circumference,circumference]} strokeDashoffset={circumference*(1-shown)} strokeLinecap="round" />
+      <Circle cx={60} cy={60} r={radius} stroke={palette.divider} strokeWidth={6} fill="none" />
+      <Circle cx={60} cy={60} r={radius} stroke={color} strokeWidth={6} fill="none" rotation={-90}
+        originX={60} originY={60} strokeDasharray={[circumference,circumference]} strokeDashoffset={circumference*(1-shown)} />
     </Svg>
     <Text numberOfLines={1} adjustsFontSizeToFit style={local.ringValue}>{round(value)}</Text>
     <Text style={s.muted}>{incomplete?'known ':''}{unit}</Text>
@@ -125,6 +128,7 @@ function CopySheet({ user,date,categories,defaultMeal,onCopy,onCombo,close }) {
 
 function TrendScreen({ user,date,target }) {
   const { s, palette } = useWorkoutTheme();
+  const local = useLocalStyles();
 
   const [range,setRange]=useState(7);
   const [metric,setMetric]=useState('kcal');
@@ -183,6 +187,7 @@ function DiaryNote({user,date,update,announce}) {
 
 export function Fuel({ user,update,date,setDate,initialRoute }) {
   const { s, palette } = useWorkoutTheme();
+  const local = useLocalStyles();
 
   const n=D.nutrition(user);
   const [tab,setTab]=useState(tabs.includes(initialRoute?.section)?initialRoute.section:'Diary');
@@ -229,19 +234,20 @@ export function Fuel({ user,update,date,setDate,initialRoute }) {
           <Button compact primary label="+250" accessibilityLabel="Add 250 millilitres" onPress={()=>update(current=>D.hydrate(current,date,250))} /></View>
       </View>);
   return <Enter>
+    <Text accessibilityRole="header" style={s.title}>Fuel</Text>
     <View style={s.row}>
       <Button compact icon="chevron-back" accessibilityLabel="Previous nutrition day" onPress={()=>{setDate(D.dateShift(date,-1));setNotice('');}} />
       <View style={s.flex}><Button label={date===today?`Today · ${date}`:date} icon="calendar-outline" onPress={()=>setPanel('calendar')} /></View>
       <Button compact icon="chevron-forward" accessibilityLabel="Next nutrition day" disabled={date>=today} onPress={()=>{setDate(D.dateShift(date,1));setNotice('');}} />
     </View>
-    <View style={s.wrap}>{tabs.map(option=><Button compact key={option} label={option} selected={tab===option} onPress={()=>{setTab(option);setNotice('');}} />)}</View>
+    <SectionTabs label="Fuel sections" items={tabs} selected={tab} onChange={option=>{setTab(option);setNotice('');}}/>
     {!!notice&&<Text accessibilityLiveRegion="polite" style={local.notice}>{notice}</Text>}
     {tab==='Diary'&&<>
       {initialRoute?.hydration&&hydration}
-      <LinearGradient colors={[palette.hero,palette.heroEnd]} style={s.hero}>
-        <Text style={s.kicker}>FUEL</Text><Text accessibilityRole="header" style={s.title}>Daily nutrition</Text>
+      <View style={s.hero}>
+        <Text accessibilityRole="header" style={s.heading}>Daily nutrition</Text>
         <View style={local.heroStats}>
-          <Ring value={consumed[metric]} max={target[metric]} color={macroColors[metric]} unit={F.nutrientUnit(metric)}
+          <Ring value={consumed[metric]} max={target[metric]} color={palette[macroTones[metric]]} unit={F.nutrientUnit(metric)}
             label={F.labels[metric]} incomplete={consumed.missing[metric]>0} onPress={()=>{feedback();setPanel('targets');}} />
           <View style={s.flex}><Text style={s.heading}>{F.labels[metric]}</Text>
             <Text style={s.body}>{target[metric]==null?'No active target':consumed.missing[metric]?'Remaining unavailable':
@@ -252,13 +258,12 @@ export function Fuel({ user,update,date,setDate,initialRoute }) {
         </View>
         <View style={s.wrap}>{F.macroKeys.map(key=><Button compact key={key} label={F.labels[key]} selected={metric===key} onPress={()=>setMetric(key)} />)}</View>
         <View style={s.wrap}>{F.macroKeys.slice(1).map(key=><View key={key} style={local.macro}>
-          <Text style={[s.muted,{color:macroColors[key]}]}>{F.labels[key]}</Text>
-          <View style={local.track}><View style={{height:5,borderRadius:3,backgroundColor:macroColors[key],
-            width:`${target[key]?Math.min(100,consumed[key]/target[key]*100):0}%`}} /></View>
-          <Text style={s.body}>{round(consumed[key])} g{target[key]!=null?` / ${target[key]}`:''}{consumed.missing[key]?' · partial':''}</Text></View>)}</View>
+          <Text style={s.muted}>{F.labels[key]}</Text>
+          {!!target[key] && <ProgressTrack label={`${F.labels[key]} target progress`} value={consumed[key]/target[key]} tone={macroTones[key]}/>}
+          <Text style={[s.body, local.numeric]}>{round(consumed[key])} g{target[key]!=null?` / ${target[key]}`:''}{consumed.missing[key]?' · partial':''}</Text></View>)}</View>
         <Button primary label="Log food" icon="add" onPress={()=>openPicker(meal)} />
         {!!target.warning&&<Text style={s.muted}>{target.warning}</Text>}
-      </LinearGradient>
+      </View>
       <View style={s.wrap}><Button compact label="Recipes" icon="book-outline" onPress={()=>setPanel('recipes')} />
         <Button compact label="Copy meals" icon="copy-outline" onPress={()=>setPanel('copy')} />
         <Button compact label="Targets" icon="options-outline" onPress={()=>setPanel('targets')} /></View>
@@ -267,8 +272,7 @@ export function Fuel({ user,update,date,setDate,initialRoute }) {
         <Text style={s.heading}>{week.currency} {spending.purchase.toFixed(2)} / {week.budget}</Text>
         <Text style={s.muted}>Known package estimates · {spending.unpriced} unpriced items</Text>
         <Button compact label="View planner" onPress={()=>setTab('Planner')} /></View>}
-      <View style={s.row}><Text style={[s.heading,s.flex]}>Daily timeline</Text>
-        <Button compact label="Add meal" onPress={()=>setPanel('category')} /></View>
+      <SectionTitle action={<Button compact label="Add meal" onPress={()=>setPanel('category')}/>}>Food diary</SectionTitle>
       {groupOptions.map(category=>{
         const items=day.foods.filter(item=>D.mealOf(item)===category);
         const planned=storedPlan?.meals.find(item=>item.slot===category);
@@ -320,14 +324,14 @@ export function Fuel({ user,update,date,setDate,initialRoute }) {
   </Enter>;
 }
 
-const local=StyleSheet.create({
+const useLocalStyles=themedStyles(colors=>StyleSheet.create({
   ring:{width:120,height:120,alignItems:'center',justifyContent:'center'},
-  ringValue:{color:palette.text,fontSize:28,fontWeight:'900',maxWidth:95},
-  heroStats:{flexDirection:'row',alignItems:'center',gap:14},
-  macro:{flexGrow:1,minWidth:75,gap:3},
-  track:{height:5,borderRadius:3,backgroundColor:'#385365'},
-  timeline:{borderLeftWidth:2,borderColor:'#31575B',paddingHorizontal:13,paddingVertical:10,gap:9,backgroundColor:palette.panel,borderRadius:10},
-  notice:{color:palette.volt,fontWeight:'700',padding:10},
+  ringValue:{color:colors.text,fontSize:32,fontWeight:'600',maxWidth:95,fontVariant:['tabular-nums']},
+  heroStats:{flexDirection:'row',alignItems:'center',gap:12},
+  macro:{flexGrow:1,minWidth:86,gap:6},
+  numeric:{fontVariant:['tabular-nums']},
+  timeline:{borderTopWidth:1,borderColor:colors.divider,paddingVertical:12,gap:8},
+  notice:{color:colors.accent,fontWeight:'600',paddingVertical:8},
   chart:{flexGrow:1,flexDirection:'row',height:114,alignItems:'flex-end',gap:2},
   chartSlot:{flexGrow:1,minWidth:44,justifyContent:'flex-end',minHeight:44,paddingHorizontal:2},
-});
+}));

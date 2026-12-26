@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { Alert, FlatList, Modal, ScrollView, Text, View } from 'react-native';
+import { Alert, FlatList, Modal, ScrollView, View } from 'react-native';
+import { Text } from '../design/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useWorkoutTheme, palette, Button, Field, s } from '../workouts/ui';
 import { amountText } from './FoodPicker';
 
@@ -20,13 +20,13 @@ export function RecipeDetail({ recipe, onLog, onFavourite, favourite, onDuplicat
   const {totals}=info;
   const items=R.recipeItems(recipe,servings);
   return <View style={s.stack}>
-    <LinearGradient colors={[palette.hero,palette.heroEnd]} style={s.hero}>
+    <View style={s.hero}>
       <Text style={s.kicker}>{recipe.cuisine} · {info.diet}</Text>
       <Text style={s.title}>{recipe.name}</Text>
       <Text style={s.body}>{recipe.prep} min prep · {recipe.cook} min cook · {recipe.equipment}</Text>
       <Text style={s.muted}>{totals.missing.kcal?'Partial nutrition · ':''}{amountText(totals.kcal)} kcal · {amountText(totals.protein)} g known protein per serving</Text>
       <Text style={s.muted}>{items.some(item=>item.cost==null)?'Partial estimate · ':''}AUD {totals.cost.toFixed(2)} ingredient cost per serving</Text>
-    </LinearGradient>
+    </View>
     <View style={s.panel}>
       <Text style={s.heading}>Ingredients</Text>
       <Field label="Scale recipe to servings" value={servings} number onChange={setServings} />

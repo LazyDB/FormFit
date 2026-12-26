@@ -1,5 +1,6 @@
 import React,{useMemo,useState} from 'react';
-import { Alert,FlatList,Modal,Text,View } from 'react-native';
+import { Alert, FlatList, Modal, View } from 'react-native';
+import { Text } from '../design/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useWorkoutTheme, Button,Field,Sheet,feedback,palette,s } from '../workouts/ui';
 import { Distribution,MuscleFigures,TrendChart } from './Visuals';
@@ -178,7 +179,7 @@ function HistoricalSetEditor({item,sessionId,index,movement,update,close}){
   </Sheet>;
 }
 
-export function TrainingHistory({user,index,date,update}){
+export function TrainingHistory({user,index,date,update,onShareWorkout}){
   const { s } = useWorkoutTheme();
 
   const units=P.preferences(user).units||'metric';
@@ -221,6 +222,7 @@ export function TrainingHistory({user,index,date,update}){
         <Button compact label={opened===item.id?'Hide details':'View and edit'} onPress={()=>{
           setOpened(opened===item.id?null:item.id);setNewDate(item.date);setNote(item.note||'');setError('');
         }} />
+        {!!onShareWorkout&&<Button compact label="Share workout" icon="share-outline" onPress={()=>onShareWorkout(item.id)}/>}
         <Button compact label="Delete workout" danger onPress={()=>Alert.alert('Delete workout?', 'Personal records will be recalculated.',[
           {text:'Cancel'},{text:'Delete',style:'destructive',onPress:()=>{update(current=>({...current,history:current.history.filter(value=>value.id!==item.id)}));setOpened(null);}},
         ])} />

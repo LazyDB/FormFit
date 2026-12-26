@@ -14,7 +14,7 @@ const environments = {
 function report(diagnostics, health, environment, runtime = {}) {
   const { inspection, probes, requestResult } = diagnostics;
   const lines = [
-    'FormFit Health Connect diagnostics',
+    'Athlune Health Connect diagnostics',
     `Bridge version ${runtime.libraryVersion || 'unknown'}`,
     `Package ${runtime.packageName || 'unknown'}`,
     `Environment ${environments[environment] || 'unknown'}`,

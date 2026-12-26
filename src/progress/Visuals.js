@@ -1,5 +1,6 @@
 import React, { memo, useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '../design/Text';
 import Svg, { Circle, Line, Path, Rect } from 'react-native-svg';
 import { useWorkoutTheme, Button, feedback, palette, s } from '../workouts/ui';
 
@@ -71,7 +72,7 @@ export const MuscleFigures=memo(function MuscleFigures({data,onSelect}){
   return <View style={styles.figures}><Figure side="Front" data={data} onSelect={onSelect} /><Figure side="Back" data={data} onSelect={onSelect} /></View>;
 });
 
-export const TrendChart=memo(function TrendChart({points, overlay, format=String, kind='line', maxGap=Infinity, accent=palette.aqua, title}){
+export const TrendChart=memo(function TrendChart({points, overlay, format=String, kind='line', maxGap=Infinity, accent, title}){
   const { s, palette } = useWorkoutTheme();
 
   const [width,setWidth]=useState(1);
@@ -108,26 +109,33 @@ export const TrendChart=memo(function TrendChart({points, overlay, format=String
   }
   const baseline=y({value:min<0&&max>0?0:min});
   const area=kind==='area'&&data.length>1&&maxGap===Infinity?`${line(data)} L ${x(data.at(-1))} 120 L ${x(data[0])} 120 Z`:null;
+  const color=accent ?? palette.accent;
+  const ticks=[0,1/3,2/3,1];
   return <View style={s.stack}>
+    <View style={styles.axes}>
+      <View style={styles.axisLabels} accessible={false} importantForAccessibility="no-hide-descendants">
+        {ticks.map(tick=><Text key={tick} style={[s.muted, styles.axisText]}>{format(Math.round((max-(max-min)*tick)*100)/100)}</Text>)}
+      </View>
     <Pressable accessibilityRole="adjustable" accessibilityLabel={title||'Progress chart'} accessibilityValue={{text:`${selectedPoint.date}: ${format(selectedPoint.value)}`}}
       accessibilityActions={[{name:'increment'},{name:'decrement'}]} onAccessibilityAction={event=>choose(current+(event.nativeEvent.actionName==='increment'?1:-1))}
-      onLayout={event=>setWidth(event.nativeEvent.layout.width)} onPress={event=>selectAt(event.nativeEvent.locationX)}>
+      style={s.flex} onLayout={event=>setWidth(event.nativeEvent.layout.width)} onPress={event=>selectAt(event.nativeEvent.locationX)}>
       <View pointerEvents="none"><Svg width="100%" height={145} viewBox="0 0 320 130" preserveAspectRatio="none">
-        {[22,54,86,118].map(v=><Line key={v} x1={10} y1={v} x2={310} y2={v} stroke="#30495E" strokeWidth={0.6} />)}
-        {!!area&&<Path d={area} fill={accent} fillOpacity={0.13} />}
+        {ticks.map(tick=><Line key={tick} x1={10} y1={12+108*tick} x2={310} y2={12+108*tick} stroke={palette.outline} strokeOpacity={.65} strokeWidth={0.6} />)}
+        {!!area&&<Path d={area} fill={color} fillOpacity={0.10} />}
         {kind==='bar'?data.map((point,i)=>{
           const size=Math.max(2,Math.min(28,260/data.length));
           return <Rect key={`${point.id||point.date}-${i}`} x={x(point)-size/2} y={Math.min(y(point),baseline)} width={size}
-            height={Math.max(1,Math.abs(baseline-y(point)))} fill={accent} opacity={0.65} rx={2} />;
-        }):<Path d={line(data)} stroke={accent} strokeWidth={2.3} fill="none" />}
-        {!!smooth.length&&<Path d={line(smooth)} stroke={palette.volt} strokeDasharray="5 4" strokeWidth={2} fill="none" />}
-        <Line x1={x(selectedPoint)} x2={x(selectedPoint)} y1={8} y2={122} stroke="#D5E1E9" strokeWidth={0.8} opacity={0.5} />
-        <Circle cx={x(selectedPoint)} cy={y(selectedPoint)} r={4.5} fill={palette.volt} stroke="#141D27" strokeWidth={1.5} />
+            height={Math.max(1,Math.abs(baseline-y(point)))} fill={color} opacity={0.8} rx={2} />;
+        }):<Path d={line(data)} stroke={color} strokeWidth={2.3} fill="none" />}
+        {!!smooth.length&&<Path d={line(smooth)} stroke={palette.health} strokeDasharray="5 4" strokeWidth={2} fill="none" />}
+        <Line x1={x(selectedPoint)} x2={x(selectedPoint)} y1={8} y2={122} stroke={palette.secondary} strokeWidth={0.8} opacity={0.5} />
+        <Circle cx={x(selectedPoint)} cy={y(selectedPoint)} r={4.5} fill={palette.accent} stroke={palette.surface} strokeWidth={1.5} />
       </Svg></View>
     </Pressable>
+    </View>
     <View style={s.row}><Text style={[s.muted,s.flex]}>{start}</Text>{end!==start&&<Text style={s.muted}>{end}</Text>}</View>
     <View style={s.row}><Button compact icon="chevron-back" accessibilityLabel="Previous recorded point" disabled={current===0} onPress={()=>choose(current-1)} />
-      <View style={s.flex}><Text style={s.heading}>{format(selectedPoint.value)}</Text><Text style={s.muted}>{selectedPoint.date}
+      <View style={s.flex}><Text style={[s.heading, styles.numeric]}>{format(selectedPoint.value)}</Text><Text style={s.muted}>{selectedPoint.date}
         {overlayPoint?` · 7-day average ${format(overlayPoint.value)} (${overlayPoint.count} readings)`:''}</Text></View>
       <Button compact icon="chevron-forward" accessibilityLabel="Next recorded point" disabled={current>=actual.length-1} onPress={()=>choose(current+1)} /></View>
   </View>;
@@ -159,6 +167,10 @@ export function ProgressRing({value,target,label}){
 }
 
 const styles=StyleSheet.create({
+  axes:{flexDirection:'row',alignItems:'stretch',gap:4},
+  axisLabels:{paddingVertical:3,justifyContent:'space-between',maxWidth:'34%'},
+  axisText:{fontSize:11,textAlign:'right',fontVariant:['tabular-nums']},
+  numeric:{fontVariant:['tabular-nums']},
   figures:{flexDirection:'row',gap:8,justifyContent:'space-evenly'},
   figure:{flex:1,maxWidth:155,alignItems:'center',gap:4},
   empty:{paddingVertical:20,alignItems:'center'},

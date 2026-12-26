@@ -32,7 +32,8 @@ function Control({ label, displayLabel = label, icon, kind, disabled, loading, s
       kind === 'chip' && styles.chip,
       kind === 'nav' && styles.navControl,
       style,
-      { backgroundColor: color[fill], borderColor: color[outline], opacity: pressed ? motion.pressedOpacity : 1 },
+      { backgroundColor: pressed && kind === 'primary' ? color.accentPressed : color[fill],
+        borderColor: color[outline], opacity: pressed && kind !== 'primary' ? motion.pressedOpacity : 1 },
     ]}>
     {loading ? <ActivityIndicator color={color[tone]} accessible={false}/> :
       icon && <CarbonIcon name={icon} tone={tone} size={kind === 'icon' || kind === 'nav' ? 22 : 18}/>}
@@ -133,12 +134,12 @@ export function Progress({ label, value, tone = 'activity' }) {
 const styles = StyleSheet.create({
   control: {
     minHeight: shape.touch, minWidth: shape.touch, maxWidth: '100%',
-    borderRadius: shape.button, borderWidth: 2, paddingHorizontal: space.md, paddingVertical: space.sm,
+    borderRadius: shape.button, borderWidth: 1, paddingHorizontal: space.md, paddingVertical: space.sm,
     flexDirection: 'row', gap: space.sm, alignItems: 'center', justifyContent: 'center',
   },
   controlText: { flexShrink: 1, textAlign: 'center' },
   iconControl: { paddingHorizontal: 0 },
-  chip: { borderRadius: shape.pill },
+  chip: { borderRadius: shape.button },
   segment: { padding: space.xs, borderRadius: shape.button },
   navigation: { borderTopWidth: StyleSheet.hairlineWidth, padding: space.sm },
   navGroup: { alignItems: 'stretch' },
@@ -146,7 +147,7 @@ const styles = StyleSheet.create({
   navControl: { flexDirection: 'column', paddingHorizontal: space.xs },
   field: {
     minHeight: shape.touch, flexDirection: 'row', alignItems: 'center', gap: space.sm,
-    borderWidth: 2, borderRadius: shape.button, paddingHorizontal: space.md,
+    borderWidth: 1, borderRadius: shape.button, paddingHorizontal: space.md,
   },
   input: { flex: 1, minWidth: 0, minHeight: 44, paddingVertical: space.sm },
   track: { height: space.md, borderRadius: shape.pill, borderWidth: 1 },

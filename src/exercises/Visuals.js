@@ -1,6 +1,7 @@
 import { themedStyles } from '../design/theme';
 import React, { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, AppState, Pressable, StyleSheet, Text, View } from 'react-native';
+import { AccessibilityInfo, Animated, AppState, Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '../design/Text';
 import Svg, { Circle, Line, Path, Polyline, Rect } from 'react-native-svg';
 import { canOpenStudio } from './studio/Entry';
 

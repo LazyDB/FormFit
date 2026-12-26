@@ -43,12 +43,12 @@ function makeEvent(user, kind, at, variant = '') {
   const rest = kind === 'rest';
   const [label, route] = rest ? ['Rest complete', 'Train'] : categories[kind];
   const id = `${namespace}/${encodeURIComponent(user.id)}/${kind}/${at}${variant}`;
-  return { id, at, profile: user.id, kind, route, title: prefs.previews ? label : 'FormFit',
+  return { id, at, profile: user.id, kind, route, title: prefs.previews ? label : 'Athlune',
     body: rest && prefs.previews ? 'Ready for your next set.' : 'Open your reminder when it suits you.',
     channel: rest ? `rest-${prefs.restSound ? 'audible' : 'silent'}-${user.workoutPrefs?.vibrate === false ? 'still' : 'vibrate'}` : 'formfit-reminders' };
 }
 
-function schedule(user, now) {
+function schedule(user, now, training = []) {
   if (!user) return [];
   const prefs = settings(user);
   const events = [];
@@ -91,13 +91,21 @@ function schedule(user, now) {
       events.push(makeEvent(user, pending.kind, pending.at, '/snooze'));
     }
   }
+  if (user.trainingReminders) for (const meeting of training) {
+    const at = Date.parse(meeting.starts_at)-30*60000;
+    if (!Number.isFinite(at) || at<=now || at<prefs.pausedUntil || inQuietHours(new Date(at),prefs)) continue;
+    const day = dateKey(new Date(at));
+    if (events.filter(event=>event.kind!=='rest'&&dateKey(new Date(event.at))===day).length>=prefs.limit) continue;
+    events.push({id:`${namespace}/${encodeURIComponent(user.id)}/training/${meeting.id}/${at}`,at,profile:user.id,kind:'training',
+      route:'Connect',title:'Athlune',body:'Open Athlune for your upcoming training.',channel:'formfit-reminders'});
+  }
   return events;
 }
 
 function payload(data, profile) {
   if (!profile || data?.namespace !== namespace || data.profile !== profile) return null;
   const { kind } = data;
-  const route = kind === 'rest' ? 'Train' : Object.hasOwn(categories, kind) ? categories[kind][1] : null;
+  const route = kind === 'training' ? 'Connect' : kind === 'rest' ? 'Train' : Object.hasOwn(categories, kind) ? categories[kind][1] : null;
   return route && route === data.route ? { route, kind } : null;
 }
 

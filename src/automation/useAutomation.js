@@ -3,11 +3,11 @@ import { AppState } from 'react-native';
 import { adapter, notifications, prepare } from './native';
 const { namespace, payload, reconcile, schedule } = require('./rules');
 
-export function useAutomation(user, ready, onOpen, onSnooze) {
+export function useAutomation(user, ready, onOpen, onSnooze, training = []) {
   const [status, setStatus] = useState('checking');
   const current = useRef(null);
   const queue = useRef(Promise.resolve());
-  current.current = { user, onOpen, onSnooze };
+  current.current = { user, onOpen, onSnooze, training };
   function refresh() {
     queue.current = queue.current.catch(() => {}).then(async () => {
       const api = notifications();
@@ -15,7 +15,7 @@ export function useAutomation(user, ready, onOpen, onSnooze) {
       try {
         const permission = await api.getPermissionsAsync();
         if (permission.granted) await prepare(api);
-        await reconcile(adapter(api), permission.granted ? schedule(current.current.user, Date.now()) : []);
+        await reconcile(adapter(api), permission.granted ? schedule(current.current.user, Date.now(),current.current.training) : []);
         const delivered = await api.getPresentedNotificationsAsync();
         for (const item of delivered) {
           const data = item.request.content.data;
@@ -43,8 +43,25 @@ export function useAutomation(user, ready, onOpen, onSnooze) {
   }
 
   const session = user?.active;
-  const desired = JSON.stringify(schedule(user, Date.now()));
+  const desired = JSON.stringify(schedule(user, Date.now(),training));
   useEffect(() => { if (ready) refresh(); }, [ready, user?.id, desired, session?.id]);
+  useEffect(()=>{
+    const profile = user?.id;
+    return ()=>{
+      queue.current = queue.current.catch(()=>{}).then(async()=>{
+        const api = notifications();
+        if (!profile || !api) return;
+        for (const item of await api.getAllScheduledNotificationsAsync()) {
+          const data = item.content.data;
+          if (data?.namespace===namespace&&data.kind==='training'&&data.profile===profile) await api.cancelScheduledNotificationAsync(item.identifier);
+        }
+        for (const item of await api.getPresentedNotificationsAsync()) {
+          const data = item.request.content.data;
+          if (data?.namespace===namespace&&data.kind==='training'&&data.profile===profile) await api.dismissNotificationAsync(item.request.identifier);
+        }
+      }).catch(()=>{});
+    };
+  },[user?.id]);
   useEffect(() => {
     if (!ready) return;
     const listener = AppState.addEventListener('change', state => { if (state === 'active') refresh(); });

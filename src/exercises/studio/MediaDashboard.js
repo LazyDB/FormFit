@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { FlatList, Modal, Share, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Modal, Share, StyleSheet, View } from 'react-native';
+import { Text } from '../../design/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTheme } from '../../design/theme';
 import { Button, Field } from '../../workouts/ui';

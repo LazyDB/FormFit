@@ -1,5 +1,6 @@
 import React,{useMemo,useState} from 'react';
-import { Alert,Text,View } from 'react-native';
+import { Alert, View } from 'react-native';
+import { Text } from '../design/Text';
 import { useWorkoutTheme, Button,Field,Sheet,feedback,s } from '../workouts/ui';
 import { MeasurementIllustration,TrendChart } from './Visuals';
 import { RangeControl,Stat } from './controls';
@@ -84,7 +85,7 @@ export function BodyTracker({user,date,update}){
     <RangeControl date={date} range={range} setRange={setRange} />
     <View style={s.panel}><Text style={s.heading}>{M.byId.get(metric)?.label}</Text>
       <TrendChart key={metric} points={points} overlay={smooth} format={value=>M.format(metric,value,system)} title={M.byId.get(metric)?.label} maxGap={14} />
-      {metric==='weight'&&<Text style={s.muted}>Actual readings are shown in aqua. The dashed 7-day average uses recorded days only and needs at least two readings.</Text>}
+      {metric==='weight'&&<Text style={s.muted}>Solid marks show recorded readings. The dashed 7-day average uses recorded days only and needs at least two readings.</Text>}
     </View>
     <View style={s.panel}>
       <View style={s.wrap}>

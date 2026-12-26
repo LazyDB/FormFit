@@ -19,9 +19,9 @@ function exportBackup(user) {
 function parseBackup(raw) {
   if (typeof raw !== 'string' || raw.length > 4_000_000) throw Error('Backup is too large.');
   let input;
-  try { input = JSON.parse(raw); } catch { throw Error('Paste a valid FormFit JSON backup.'); }
+  try { input = JSON.parse(raw); } catch { throw Error('Paste a valid Athlune JSON backup.'); }
   if (input?.format !== format || !plain(input.profile) || !plain(input.days) || !Array.isArray(input.routines) ||
-    !Array.isArray(input.measurements)) throw Error('Expected a FormFit portable profile backup.');
+    !Array.isArray(input.measurements)) throw Error('Expected a Athlune portable profile backup.');
   const profile = { ...E.defaultProfile };
   for (const key of Object.keys(profile)) {
     const value = input.profile[key];

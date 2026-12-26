@@ -35,6 +35,7 @@
     "development": {
       "extends": "base",
       "developmentClient": true,
+      "environment": "development",
       "distribution": "internal",
       "android": {
         "buildType": "apk"

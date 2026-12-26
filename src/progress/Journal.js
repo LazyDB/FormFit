@@ -1,5 +1,6 @@
 import React,{useMemo,useState} from 'react';
-import { Alert,Pressable,Share,StyleSheet,Text,View } from 'react-native';
+import { Alert, Pressable, Share, StyleSheet, View } from 'react-native';
+import { Text } from '../design/Text';
 import { useWorkoutTheme, Button,Field,Sheet,feedback,palette,s } from '../workouts/ui';
 import { Distribution,TrendChart } from './Visuals';
 import { RangeControl,Stat } from './controls';

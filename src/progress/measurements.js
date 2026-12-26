@@ -18,8 +18,8 @@ const fields = [
   ['leftCalf', 'Left calf', 'length', 5, 150, 'Measure the widest part of the calf with weight distributed evenly.'],
   ['rightCalf', 'Right calf', 'length', 5, 150, 'Measure the widest part of the calf with weight distributed evenly.'],
   ['bodyFat', 'Body fat (manual)', 'percent', 1, 75, 'Enter an existing estimate if you have one. Use the same method when comparing results.'],
-  ['arms', 'Arms (legacy)', 'length', 1, 500, 'Older FormFit records may not specify which side was measured.'],
-  ['thighs', 'Thighs (legacy)', 'length', 1, 500, 'Older FormFit records may not specify which side was measured.'],
+  ['arms', 'Arms (legacy)', 'length', 1, 500, 'Older Athlune records may not specify which side was measured.'],
+  ['thighs', 'Thighs (legacy)', 'length', 1, 500, 'Older Athlune records may not specify which side was measured.'],
 ].map(([id, label, kind, min, max, guidance]) => ({ id, label, kind, min, max, guidance }));
 const byId = new Map(fields.map(field => [field.id, field]));
 const defaults = ['weight', 'waist', 'chest', 'hips'];

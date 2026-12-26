@@ -29,7 +29,7 @@ function coach(user,date,target) {
   const n=D.nutrition(user);
   const plan=n.plans?.[P.weekKey(date)];
   const advice=[];
-  if(!week.logged) return ['Log a few meals to start a weekly review. FormFit uses your actual diary entries.'];
+  if(!week.logged) return ['Log a few meals to start a weekly review. Athlune uses your actual diary entries.'];
   advice.push(`You logged food on ${week.logged} of the last 7 days. Review how consistently you recorded food before interpreting the averages.`);
   if(!target.blocked&&week.protein?.count>=3&&week.protein.value<target.protein*.85) {
     advice.push('Recorded protein averaged below your estimate. If it suits your diet and budget, try adding a protein source across several meals.');

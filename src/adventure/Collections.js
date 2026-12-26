@@ -1,5 +1,6 @@
 import React,{useState} from 'react';
-import { Alert,Text,View } from 'react-native';
+import { Alert, View } from 'react-native';
+import { Text } from '../design/Text';
 import { useWorkoutTheme, Field,s } from '../workouts/ui';
 import { Emblem,GameButton,SkillGraph,XPBar,pulse } from './Visuals';
 

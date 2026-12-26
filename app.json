@@ -1,17 +1,22 @@
 {
   "expo": {
-    "name": "FormFit",
+    "name": "Athlune",
     "slug": "formfit",
+    "scheme": ["exp+formfit", "com.formfit.fitness"],
     "version": "2.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "icon": "./assets/icon.png",
+    "web": {
+      "favicon": "./assets/athlune/favicon.png"
+    },
     "android": {
       "package": "com.formfit.fitness",
       "versionCode": 2,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#0B101B",
+        "backgroundColor": "#101113",
+        "backgroundImage": "./assets/athlune/adaptive-background.png",
         "monochromeImage": "./assets/monochrome-icon.png"
       },
       "allowBackup": false,
@@ -33,6 +38,7 @@
       ]
     },
     "plugins": [
+      "expo-secure-store",
       [
         "expo-image-picker",
         {
@@ -52,13 +58,18 @@
         {
           "image": "./assets/splash.png",
           "imageWidth": 180,
-          "backgroundColor": "#0B101B",
+          "backgroundColor": "#101113",
           "resizeMode": "contain"
         }
       ],
       "./plugins/withHealthDisclosure",
       "react-native-health-connect",
-      "expo-notifications",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/athlune/notification-icon.png"
+        }
+      ],
       [
         "expo-build-properties",
         {
@@ -68,7 +79,7 @@
         }
       ]
     ],
-    "backgroundColor": "#0B101B",
+    "backgroundColor": "#101113",
     "runtimeVersion": {
       "policy": "fingerprint"
     },

@@ -1,5 +1,6 @@
 import React, { Component, memo, useEffect, useMemo, useRef, useState } from 'react';
-import { AccessibilityInfo, AppState, PanResponder, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, AppState, PanResponder, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Text } from '../../design/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import Svg, { Path } from 'react-native-svg';
@@ -15,7 +16,7 @@ class CanvasBoundary extends Component {
   state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
   componentDidCatch(error, info) {
-    console.warn('[FormFit studio] Stage failed', error, info.componentStack);
+    console.warn('[Athlune Studio] Stage failed', error, info.componentStack);
     this.props.onError();
   }
   render() { return this.state.failed ? null : this.props.children; }
@@ -77,10 +78,14 @@ const cameraActions = [
 
 function IconAction({ name, label, onPress, playing }) {
   const { colors } = useTheme();
+  const playback = playing !== undefined;
   return <Pressable accessibilityRole="button" accessibilityLabel={label}
     accessibilityState={playing===undefined ? undefined : { selected:playing }}
-    onPress={onPress} style={({pressed})=>[styles.icon,{ backgroundColor:colors.interactive, opacity:pressed ? .75 : 1 }]}>
-    <Ionicons accessible={false} name={name} color={colors.text} size={24}/>
+    onPress={onPress} style={({pressed})=>[styles.icon,{
+      backgroundColor: playback ? pressed ? colors.accentPressed : colors.accent : colors.surface,
+      borderColor: playback ? colors.accent : colors.border, opacity:pressed && !playback ? .75 : 1,
+    }]}>
+    <Ionicons accessible={false} name={name} color={playback ? colors.onAccent : colors.text} size={22}/>
   </Pressable>;
 }
 
@@ -92,7 +97,8 @@ export function Exercise3DPlayer({ exercise, onExit }) {
 
 function Player({ exercise, model, onExit }) {
   const { colors } = useTheme();
-  const { height } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
+  const viewportHeight = Math.max(248, Math.min(height*.53, width*.98, 480));
   const initial = useMemo(() => ({ yaw:model.camera, elevation:model.elevation ?? 14, zoom:1, x:0, y:0 }),[model]);
   const [camera,setCamera] = useState(initial);
   const currentCamera = useRef(initial);
@@ -162,7 +168,7 @@ function Player({ exercise, model, onExit }) {
     let active=true;
     const update=value=>{ if(active) { reduced.current=value; if(value) setPlaying(false); } };
     AccessibilityInfo.isReduceMotionEnabled().then(update).catch(error => {
-      console.warn('[FormFit studio] Could not read reduced-motion preference', error);
+      console.warn('[Athlune Studio] Could not read reduced-motion preference', error);
     });
     const motion=AccessibilityInfo.addEventListener('reduceMotionChanged',update);
     const app=AppState.addEventListener('change',state=>{ if(state!=='active') setPlaying(false); });
@@ -204,28 +210,32 @@ function Player({ exercise, model, onExit }) {
       if (playing && bounds && (contentOffset.y>=bounds.y+bounds.height || contentOffset.y+layoutMeasurement.height<=bounds.y)) setPlaying(false);
     }} scrollEventThrottle={64}>
       <View style={styles.header}>
-        <Text accessibilityRole="header" style={[styles.title,{color:colors.text}]}>{exercise.name}</Text>
+        <View style={styles.titleBlock}>
+          <Text style={[styles.technical, { color: colors.accent }]}>ATHLUNE STUDIO</Text>
+          <Text accessibilityRole="header" style={[styles.title,{color:colors.text}]}>{exercise.name}</Text>
+        </View>
         <IconAction name="close" label="Close studio" onPress={onExit}/>
       </View>
-      <Text style={{color:colors.secondary}}>Interactive 3D · technique review pending</Text>
+      <Text style={[styles.metadata, {color:colors.secondary}]}>{exercise.equipment} · Technique review pending</Text>
       {failed ? <>
         <Text accessibilityRole="alert" style={{color:colors.text}}>The 3D tutorial could not render. Use the written instructions below.</Text>
         <Pressable accessibilityRole="button" style={styles.icon} onPress={()=>{setRevision(v=>v+1);setFailed(false);}}>
           <Text style={{color:colors.text}}>Retry</Text>
         </Pressable>
       </> : <>
-        <View style={styles.stage} onLayout={event=>{stageBounds.current=event.nativeEvent.layout;}} accessible
+        <View style={[styles.stage, { backgroundColor: colors.studio, borderColor: colors.border }]}
+          onLayout={event=>{stageBounds.current=event.nativeEvent.layout;}} accessible
           accessibilityLabel={`${exercise.name} 3D tutorial. Camera and muscle options are available as accessibility actions.`}
           accessibilityActions={cameraActions.map(([name,label])=>({name,label}))}
           onAccessibilityAction={event=>accessibilityAction(event.nativeEvent.actionName)} {...responder.panHandlers}>
           <CanvasBoundary key={revision} onError={()=>{setFailed(true);setPlaying(false);}}>
-            <Stage id={exercise.id} model={model} camera={camera} position={position} height={Math.max(260,Math.min(height*.53,540))} overlay={overlay}/>
+            <Stage id={exercise.id} model={model} camera={camera} position={position} height={viewportHeight} overlay={overlay}/>
           </CanvasBoundary>
         </View>
-        <View style={styles.header}>
+        <View style={[styles.transport, { borderColor: colors.divider }]}>
           <IconAction name={playing?'pause':'play'} label={playing?'Pause tutorial':'Play tutorial'} playing={playing}
             onPress={()=>{if(positionRef.current===1){positionRef.current=0;setPosition(0);}setPlaying(v=>!v);}}/>
-          {hint && <Text style={{color:colors.secondary,flex:1}}>Drag to orbit. Pinch to zoom. Two fingers pan. Double-tap to reset. Hold to show muscles.</Text>}
+          {hint && <Text style={[styles.hint, {color:colors.secondary}]}>Drag to orbit. Pinch to zoom. Two fingers pan. Double-tap to reset. Hold to show muscles.</Text>}
         </View>
         {overlay && <Text style={{color:colors.secondary}}>Primary · {exercise.primary.join(', ')}. Secondary · {exercise.secondary.join(', ') || 'None listed'}. Colours show muscle regions.</Text>}
       </>}
@@ -239,10 +249,15 @@ function Player({ exercise, model, onExit }) {
 }
 
 const styles=StyleSheet.create({
-  content:{padding:20,paddingBottom:36,gap:12},
+  content:{width:'100%',maxWidth:760,alignSelf:'center',padding:20,paddingBottom:40,gap:12},
   header:{flexDirection:'row',alignItems:'center',gap:12},
-  title:{flex:1,fontWeight:'800',fontSize:27},
-  label:{fontWeight:'700',fontSize:15},
-  icon:{minHeight:48,minWidth:48,borderRadius:10,alignItems:'center',justifyContent:'center'},
-  stage:{backgroundColor:'#182023',borderRadius:14,overflow:'hidden'},
+  titleBlock:{flex:1,minWidth:0,gap:4},
+  title:{fontWeight:'700',fontSize:28,letterSpacing:-.65},
+  technical:{fontWeight:'600',fontSize:11,letterSpacing:1.25},
+  metadata:{fontSize:13},
+  label:{fontWeight:'600',fontSize:17},
+  icon:{minHeight:48,minWidth:48,borderWidth:1,borderRadius:8,alignItems:'center',justifyContent:'center'},
+  stage:{borderWidth:1,borderRadius:12,overflow:'hidden'},
+  transport:{flexDirection:'row',alignItems:'center',gap:12,paddingBottom:12,borderBottomWidth:1},
+  hint:{flex:1,fontSize:12,lineHeight:18},
 });
